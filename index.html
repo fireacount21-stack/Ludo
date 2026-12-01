@@ -1388,23 +1388,64 @@
     };
 
     function friendlyAuthError(err) {
-      switch (err?.code || "") {
+      const code = err?.code || "";
+      switch (code) {
         case "auth/invalid-email": return "Please enter a valid email address.";
         case "auth/user-not-found":
         case "auth/wrong-password":
         case "auth/invalid-credential": return "Incorrect email or password.";
         case "auth/email-already-in-use": return "An account with this email already exists.";
         case "auth/weak-password": return "Password must be at least 6 characters.";
-        case "auth/popup-blocked": return "Popup blocked by browser. Trying redirect sign-in...";
+        case "auth/popup-blocked": return "Popup blocked by browser. Switching to redirect sign-in...";
         case "auth/popup-closed-by-user": return "Sign-in was cancelled.";
-        case "auth/network-request-failed": return "No internet connection. You can still play Offline.";
+        case "auth/network-request-failed": return "No internet connection. Use Continue as Guest for instant play.";
+        case "auth/operation-not-allowed": return "Enable this sign-in method in Firebase Console > Authentication > Sign-in method.";
+        case "auth/unauthorized-domain": return "Add this domain in Firebase Console > Authentication > Settings > Authorized domains.";
         case "auth/credential-already-in-use": return "This account is already linked to another profile.";
-        default: return "Unable to complete sign-in right now.";
+        default: return err?.message ? `Sign-in notice: ${err.message}` : "Unable to complete sign-in right now.";
       }
     }
 
+    const LOCAL_GUEST_KEY = "ludogamer_local_guest_profile_v1";
+
     function generateGuestId() {
       return `GUEST-${Math.floor(10000 + Math.random() * 90000)}`;
+    }
+
+    function getOrCreateLocalGuestProfile() {
+      try {
+        const raw = localStorage.getItem(LOCAL_GUEST_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.guestId) {
+            parsed.photoURL = null; // Guest accounts never use a profile photo
+            return parsed;
+          }
+        }
+      } catch {}
+      const guestId = generateGuestId();
+      const fresh = {
+        uid: null,
+        displayName: guestId,
+        email: null,
+        photoURL: null,
+        guestId,
+        accountType: "guest",
+        goldCoins: 0,
+        welcomeRewardClaimed: false,
+        gamesPlayed: 0,
+        gamesWon: 0,
+        gamesLost: 0,
+        totalWins: 0
+      };
+      try { localStorage.setItem(LOCAL_GUEST_KEY, JSON.stringify(fresh)); } catch {}
+      return fresh;
+    }
+
+    function saveLocalGuestProfile(prof) {
+      if (!prof) return;
+      const sanitized = { ...prof, photoURL: null };
+      try { localStorage.setItem(LOCAL_GUEST_KEY, JSON.stringify(sanitized)); } catch {}
     }
 
     async function ensureUserProfile(authUser, preferredDisplayName = "") {
@@ -1413,14 +1454,14 @@
       const userRef = doc(dbInst, "users", authUser.uid);
       const snap = await getDoc(userRef);
       const isAnon = Boolean(authUser.isAnonymous);
+      const localGuest = isAnon ? getOrCreateLocalGuestProfile() : null;
       const existing = snap.exists() ? snap.data() : null;
-      const guestId = existing?.guestId || (isAnon ? generateGuestId() : null);
+      const guestId = existing?.guestId || (isAnon ? localGuest.guestId : null);
 
       const resolvedName =
         (preferredDisplayName && preferredDisplayName.trim()) ||
         existing?.displayName ||
-        authUser.displayName ||
-        (isAnon ? `Guest (${guestId})` : (authUser.email ? authUser.email.split("@")[0] : "Ludo Player"));
+        (isAnon ? (localGuest.displayName || guestId) : (authUser.displayName || (authUser.email ? authUser.email.split("@")[0] : "Ludo Player")));
 
       const accountType = isAnon
         ? "guest"
@@ -1432,7 +1473,7 @@
           uid: authUser.uid,
           displayName: resolvedName,
           email: isAnon ? null : (authUser.email || null),
-          photoURL: authUser.photoURL || null,
+          photoURL: isAnon ? null : (authUser.photoURL || null),
           guestId,
           accountType,
           goldCoins: welcomeCoins,
@@ -1489,7 +1530,11 @@
       }
 
       const updates = { lastSeen: serverTimestamp(), updatedAt: serverTimestamp(), accountType };
-      if (authUser.photoURL && authUser.photoURL !== existing.photoURL) updates.photoURL = authUser.photoURL;
+      if (isAnon) {
+        updates.photoURL = null;
+      } else if (authUser.photoURL && authUser.photoURL !== existing.photoURL) {
+        updates.photoURL = authUser.photoURL;
+      }
       if (!isAnon && authUser.email && authUser.email !== existing.email) updates.email = authUser.email;
       if (preferredDisplayName && preferredDisplayName.trim()) updates.displayName = preferredDisplayName.trim();
 
@@ -1604,8 +1649,11 @@
       document.getElementById("home-coin-balance").textContent = `${Number(p?.goldCoins || 0)}`;
 
       const avatarEl = document.getElementById("home-avatar");
-      if (p?.photoURL) avatarEl.innerHTML = `<img src="${escapeHtml(p.photoURL)}" alt="Player" />`;
-      else avatarEl.textContent = displayName.charAt(0).toUpperCase();
+      if (!AppState.isGuest && p?.photoURL) {
+        avatarEl.innerHTML = `<img src="${escapeHtml(p.photoURL)}" alt="Player" />`;
+      } else {
+        avatarEl.textContent = AppState.isGuest ? "🎲" : displayName.charAt(0).toUpperCase();
+      }
 
       const upgradeStrip = document.getElementById("guest-link-strip");
       if (upgradeStrip) upgradeStrip.style.display = AppState.isGuest && AppState.authUser ? "flex" : "none";
@@ -1758,15 +1806,35 @@
     }
 
     async function handleGuestSignIn() {
-      SoundAndFX.unlock(); SoundAndFX.play("click"); setAuthFeedback("");
+      SoundAndFX.unlock();
+      SoundAndFX.play("click");
+      setAuthFeedback("");
+
+      // Instant Guest ID entry — zero wait, no profile photo
+      const localGuest = getOrCreateLocalGuestProfile();
+      AppState.isGuest = true;
+      AppState.profile = localGuest;
+      renderHomeHeaderAndResume();
+      await showScreen("screen-home");
+
+      // Silently bind Firebase Anonymous UID + Firestore profile in background
       try {
         await initFirebase();
-        const user = authInst.currentUser?.isAnonymous ? authInst.currentUser : (await signInAnonymously(authInst)).user;
-        AppState.profile = await ensureUserProfile(user);
-        AppState.isGuest = true;
-        await showScreen("screen-home");
+        const user = authInst.currentUser?.isAnonymous
+          ? authInst.currentUser
+          : (await signInAnonymously(authInst)).user;
+        if (user) {
+          AppState.authUser = user;
+          const synced = await ensureUserProfile(user, localGuest.displayName);
+          if (synced) {
+            synced.photoURL = null;
+            AppState.profile = synced;
+            saveLocalGuestProfile(synced);
+            renderHomeHeaderAndResume();
+          }
+        }
       } catch (err) {
-        setAuthFeedback(friendlyAuthError(err));
+        console.warn("[LudoGamer] Guest cloud sync notice:", err?.code || err?.message);
       }
     }
 
@@ -1851,7 +1919,11 @@
           AppState.profile = { ...AppState.profile, displayName: nextName.slice(0, 24) };
         } catch {}
       } else {
-        AppState.profile = { ...(AppState.profile || {}), displayName: nextName.slice(0, 24) };
+        AppState.profile = { ...(AppState.profile || {}), displayName: nextName.slice(0, 24), photoURL: null };
+      }
+      if (AppState.isGuest && AppState.profile) {
+        AppState.profile.photoURL = null;
+        saveLocalGuestProfile(AppState.profile);
       }
       renderHomeHeaderAndResume();
       closeProfilePanel();
@@ -2738,7 +2810,8 @@
       }, 150);
 
       let initialResolved = false;
-      let initialUser = null;
+      let resolveFirstAuth = null;
+      const firstAuthPromise = new Promise((res) => { resolveFirstAuth = res; });
 
       try {
         await initFirebase();
@@ -2747,32 +2820,51 @@
           AppState.authUser = user || null;
           AppState.isGuest = Boolean(user?.isAnonymous);
           if (user) {
-            try { AppState.profile = await ensureUserProfile(user); }
-            catch { AppState.profile = { uid: user.uid, displayName: user.isAnonymous ? "Guest Player" : (user.displayName || "Player"), photoURL: user.photoURL || null, goldCoins: 0 }; }
+            try {
+              AppState.profile = await ensureUserProfile(user);
+              if (AppState.isGuest && AppState.profile) {
+                AppState.profile.photoURL = null;
+                saveLocalGuestProfile(AppState.profile);
+              }
+            } catch {
+              const fallbackGuest = user.isAnonymous ? getOrCreateLocalGuestProfile() : null;
+              AppState.profile = user.isAnonymous
+                ? { ...fallbackGuest, uid: user.uid, photoURL: null }
+                : { uid: user.uid, displayName: user.displayName || "Player", photoURL: user.photoURL || null, goldCoins: 0 };
+            }
           } else {
             AppState.profile = null;
           }
 
-          if (!initialResolved) { initialResolved = true; initialUser = user; }
-          else renderHomeHeaderAndResume();
+          if (!initialResolved) {
+            initialResolved = true;
+            if (resolveFirstAuth) resolveFirstAuth(user);
+          } else {
+            renderHomeHeaderAndResume();
+          }
         });
       } catch (err) {
         console.warn("[LudoGamer] Startup notice:", err?.message || err);
         initialResolved = true;
+        if (resolveFirstAuth) resolveFirstAuth(null);
       }
 
-      setTimeout(async () => {
-        clearInterval(meterTimer);
-        if (bar) bar.style.width = "100%";
-        await sleep(220);
-        if (initialUser) {
-          renderHomeHeaderAndResume();
-          await showScreen("screen-home");
-          maybeShowWelcomeReward(AppState.profile);
-        } else {
-          await showScreen("screen-login");
-        }
-      }, 600);
+      const initialUser = await Promise.race([
+        firstAuthPromise,
+        sleep(2500).then(() => authInst?.currentUser || null)
+      ]);
+
+      clearInterval(meterTimer);
+      if (bar) bar.style.width = "100%";
+      await sleep(220);
+
+      if (initialUser) {
+        renderHomeHeaderAndResume();
+        await showScreen("screen-home");
+        maybeShowWelcomeReward(AppState.profile);
+      } else {
+        await showScreen("screen-login");
+      }
     });
   </script>
 </body>
