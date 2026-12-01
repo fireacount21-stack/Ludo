@@ -3409,5 +3409,64 @@
       })();
     });
   </script>
+
+<script>
+  // Failsafe non-module splash & screen switcher so loading never spins forever
+  (function () {
+    function openFallbackScreen(id) {
+      var screens = document.querySelectorAll(".lobby-screen");
+      for (var i = 0; i < screens.length; i++) {
+        screens[i].classList.remove("active");
+      }
+      var target = document.getElementById(id);
+      if (target) target.classList.add("active");
+      var nav = document.getElementById("lobby-bottom-nav");
+      if (nav) {
+        var isLobbyTab = (id === "screen-home" || id === "screen-events" || id === "screen-social" || id === "screen-inventory" || id === "screen-profile");
+        if (isLobbyTab) nav.classList.add("visible");
+        else nav.classList.remove("visible");
+      }
+    }
+
+    if (!window.LudoApp) {
+      window.LudoApp = {
+        showScreen: function (id) { openFallbackScreen(id); return Promise.resolve(); },
+        toggleTheme: function () {
+          var cur = document.documentElement.getAttribute("data-theme") === "night" ? "day" : "night";
+          document.documentElement.setAttribute("data-theme", cur);
+        },
+        handleGuestSignIn: function () {
+          var gKey = "ludogamer_lobby_guest_v4";
+          var g = null;
+          try { g = JSON.parse(localStorage.getItem(gKey) || "null"); } catch (e) {}
+          if (!g || !g.guestId) {
+            g = { guestId: "GUEST-" + Math.floor(10000 + Math.random() * 90000), displayName: "", goldCoins: 0, accountType: "guest", photoURL: null };
+            g.displayName = g.guestId;
+            try { localStorage.setItem(gKey, JSON.stringify(g)); } catch (e) {}
+          }
+          var nameEl = document.getElementById("home-player-name");
+          if (nameEl) nameEl.textContent = g.displayName || g.guestId;
+          var coinEl = document.getElementById("home-coin-balance");
+          if (coinEl) coinEl.textContent = String(g.goldCoins || 0);
+          openFallbackScreen("screen-home");
+        }
+      };
+    }
+
+    setTimeout(function () {
+      var splash = document.getElementById("screen-splash");
+      if (splash && splash.classList.contains("active")) {
+        var bar = document.getElementById("splash-bar-fill");
+        if (bar) bar.style.width = "100%";
+        setTimeout(function () {
+          if (splash.classList.contains("active")) {
+            openFallbackScreen("screen-login");
+          }
+        }, 160);
+      }
+    }, 1500);
+  })();
+</script>
+
 </body>
 </html>
