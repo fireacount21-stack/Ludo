@@ -3319,64 +3319,94 @@
       updateSettings: () => SoundAndFX.updateFromControls()
     };
 
-    window.addEventListener("DOMContentLoaded", async () => {
-      SoundAndFX.init();
-      buildBoardMatrix();
-      renderInventoryView();
+    function transitionFromSplash(targetUser) {
+      const bar = document.getElementById("splash-bar-fill");
+      if (bar) bar.style.width = "100%";
+      setTimeout(async () => {
+        if (targetUser) {
+          renderHomeHeaderAndResume();
+          await showScreen("screen-home");
+          maybeShowWelcomeReward(AppState.profile);
+        } else {
+          await showScreen("screen-login");
+        }
+      }, 180);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      try { SoundAndFX.init(); } catch {}
+      try { buildBoardMatrix(); } catch {}
+      try { renderInventoryView(); } catch {}
 
       const bar = document.getElementById("splash-bar-fill");
-      let progress = 14;
+      let progress = 18;
+      let hasTransitioned = false;
+
+      const finishOnce = (userObj) => {
+        if (hasTransitioned) return;
+        hasTransitioned = true;
+        clearInterval(meterTimer);
+        clearTimeout(hardCapTimer);
+        transitionFromSplash(userObj || authInst?.currentUser || null);
+      };
+
       const meterTimer = setInterval(() => {
-        progress = Math.min(progress + 18, 86);
+        progress = Math.min(progress + 22, 92);
         if (bar) bar.style.width = `${progress}%`;
-      }, 150);
+      }, 140);
 
-      let initialResolved = false;
-      let resolveFirstAuth = null;
-      const firstAuthPromise = new Promise((res) => { resolveFirstAuth = res; });
+      // Guaranteed upper bound so the splash screen never hangs on slow networks or blocked SDKs
+      const hardCapTimer = setTimeout(() => {
+        finishOnce(authInst?.currentUser || null);
+      }, 1800);
 
-      try {
-        await initFirebase();
-        try { await getRedirectResult(authInst); } catch {}
-        onAuthStateChanged(authInst, async (user) => {
-          AppState.authUser = user || null;
-          AppState.isGuest = Boolean(user?.isAnonymous);
-          if (user) {
-            try {
-              AppState.profile = await ensureUserProfile(user);
-              if (AppState.isGuest && AppState.profile) { AppState.profile.photoURL = null; saveLocalGuestProfile(AppState.profile); }
-            } catch {
-              const fallbackGuest = user.isAnonymous ? getOrCreateLocalGuestProfile() : null;
-              AppState.profile = user.isAnonymous
-                ? { ...fallbackGuest, uid: user.uid, photoURL: null }
-                : { uid: user.uid, displayName: user.displayName || "Player", photoURL: user.photoURL || null, goldCoins: 0 };
+      (async () => {
+        try {
+          await Promise.race([initFirebase(), sleep(1100)]);
+          try { await Promise.race([getRedirectResult(authInst), sleep(700)]); } catch {}
+
+          onAuthStateChanged(authInst, async (user) => {
+            AppState.authUser = user || null;
+            AppState.isGuest = Boolean(user?.isAnonymous);
+
+            if (user) {
+              try {
+                AppState.profile = await Promise.race([
+                  ensureUserProfile(user),
+                  sleep(1200).then(() => ({
+                    uid: user.uid,
+                    displayName: user.isAnonymous ? getOrCreateLocalGuestProfile().displayName : (user.displayName || "Player"),
+                    photoURL: user.isAnonymous ? null : (user.photoURL || null),
+                    guestId: user.isAnonymous ? getOrCreateLocalGuestProfile().guestId : null,
+                    accountType: user.isAnonymous ? "guest" : "account",
+                    goldCoins: 0
+                  }))
+                ]);
+                if (AppState.isGuest && AppState.profile) {
+                  AppState.profile.photoURL = null;
+                  saveLocalGuestProfile(AppState.profile);
+                }
+              } catch {
+                const fallbackGuest = user.isAnonymous ? getOrCreateLocalGuestProfile() : null;
+                AppState.profile = user.isAnonymous
+                  ? { ...fallbackGuest, uid: user.uid, photoURL: null }
+                  : { uid: user.uid, displayName: user.displayName || "Player", photoURL: user.photoURL || null, goldCoins: 0 };
+              }
+            } else {
+              AppState.profile = null;
             }
-          } else {
-            AppState.profile = null;
-          }
 
-          if (!initialResolved) { initialResolved = true; if (resolveFirstAuth) resolveFirstAuth(user); }
-          else renderHomeHeaderAndResume();
-        });
-      } catch (err) {
-        console.warn("[LudoGamer] Startup notice:", err?.message || err);
-        initialResolved = true;
-        if (resolveFirstAuth) resolveFirstAuth(null);
-      }
-
-      const initialUser = await Promise.race([firstAuthPromise, sleep(2500).then(() => authInst?.currentUser || null)]);
-
-      clearInterval(meterTimer);
-      if (bar) bar.style.width = "100%";
-      await sleep(220);
-
-      if (initialUser) {
-        renderHomeHeaderAndResume();
-        await showScreen("screen-home");
-        maybeShowWelcomeReward(AppState.profile);
-      } else {
-        await showScreen("screen-login");
-      }
+            if (!hasTransitioned) {
+              finishOnce(user);
+            } else {
+              renderHomeHeaderAndResume();
+            }
+          });
+        } catch (err) {
+          console.warn("[LudoGamer] Startup notice:", err?.message || err);
+          finishOnce(null);
+        }
+      })();
     });
   </script>
 </body>
