@@ -618,85 +618,141 @@
       padding: 5px 10px; font-size: 0.78rem; font-weight: 700; text-align: center;
     }
 
-    .seat-cards-grid { display: grid; gap: 6px; }
-    .seat-cards-grid.count-2 { grid-template-columns: repeat(2, 1fr); }
-    .seat-cards-grid.count-3, .seat-cards-grid.count-4 { grid-template-columns: repeat(2, 1fr); }
+    .corner-row-top,
+    .corner-row-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
 
     .seat-card {
-      background: var(--surface-glass); border: 1.5px solid var(--border-hair); border-radius: 14px;
-      padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      background: var(--surface-glass);
+      border: 2px solid var(--border-hair);
+      border-radius: 16px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
     }
-    .seat-card.is-turn { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22); }
-    .seat-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+
+    .seat-card.turn-red { border-color: #ef4444; box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.28), 0 10px 22px rgba(239, 68, 68, 0.35); transform: translateY(-1px); }
+    .seat-card.turn-green { border-color: #10b981; box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.28), 0 10px 22px rgba(16, 185, 129, 0.35); transform: translateY(-1px); }
+    .seat-card.turn-blue { border-color: #2563eb; box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.28), 0 10px 22px rgba(37, 99, 235, 0.35); transform: translateY(-1px); }
+    .seat-card.turn-yellow { border-color: #eab308; box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.32), 0 10px 22px rgba(234, 179, 8, 0.38); transform: translateY(-1px); }
 
     .seat-pawn-badge {
-      width: 28px; height: 28px; border-radius: 9px; color: #ffffff; font-family: 'Outfit', sans-serif;
-      font-weight: 800; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45);
+      width: 32px; height: 32px; border-radius: 11px; color: #ffffff; font-family: 'Outfit', sans-serif;
+      font-weight: 800; font-size: 0.85rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.22), inset 0 2px 4px rgba(255, 255, 255, 0.55);
+      overflow: hidden;
     }
-    .seat-player-name { font-size: 0.78rem; font-weight: 800; line-height: 1.15; word-break: break-word; }
+    .seat-pawn-badge img { width: 100%; height: 100%; object-fit: cover; }
+
+    .seat-player-name {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
     .seat-dots { display: flex; gap: 3px; margin-top: 3px; }
     .seat-tok-dot { width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid var(--border-glow); }
     .seat-tok-dot.done { background: #10b981; border-color: #10b981; }
     .seat-tok-dot.out { background: #f59e0b; border-color: #f59e0b; }
 
     .ludo-board-outer {
-      width: 100%; max-width: min(94vw, 444px); aspect-ratio: 1 / 1; margin: 0 auto;
-      padding: 6px; border-radius: 22px; background: var(--board-frame); box-shadow: var(--shadow-hero); position: relative;
+      width: 100%; max-width: min(95vw, 452px); aspect-ratio: 1 / 1; margin: 0 auto;
+      padding: 7px; border-radius: 24px; background: var(--board-frame); box-shadow: var(--shadow-hero); position: relative;
     }
 
     .ludo-matrix {
       width: 100%; height: 100%; display: grid; grid-template-columns: repeat(15, 1fr); grid-template-rows: repeat(15, 1fr);
-      background: var(--board-surface); border-radius: 16px; overflow: hidden; position: relative;
+      background: var(--board-surface); border-radius: 18px; overflow: hidden; position: relative;
+      box-shadow: inset 0 2px 8px rgba(15, 23, 42, 0.14);
     }
 
-    .matrix-tile { border: 0.6px solid var(--tile-line); background: var(--tile-bg); display: flex; align-items: center; justify-content: center; }
-    .matrix-tile.tile-red { background: rgba(239, 68, 68, 0.84); }
-    .matrix-tile.tile-green { background: rgba(16, 185, 129, 0.84); }
-    .matrix-tile.tile-blue { background: rgba(37, 99, 235, 0.84); }
-    .matrix-tile.tile-yellow { background: rgba(234, 179, 8, 0.86); }
-    .matrix-tile.safe-tile::after { content: '★'; font-size: clamp(11px, 2.8vw, 15px); color: #ffffff; text-shadow: 0 1px 3px rgba(15, 23, 42, 0.45); }
-    .matrix-tile.start-tile::after { content: '➔'; font-size: clamp(9px, 2.3vw, 13px); color: #ffffff; font-weight: 900; }
+    .matrix-tile { border: 0.7px solid var(--tile-line); background: var(--tile-bg); display: flex; align-items: center; justify-content: center; position: relative; }
+    .matrix-tile.tile-red { background: linear-gradient(145deg, #ff7b7b, #ef4444); }
+    .matrix-tile.tile-green { background: linear-gradient(145deg, #34d399, #10b981); }
+    .matrix-tile.tile-blue { background: linear-gradient(145deg, #60a5fa, #2563eb); }
+    .matrix-tile.tile-yellow { background: linear-gradient(145deg, #fde047, #eab308); }
+    .matrix-tile.safe-tile::after { content: '★'; font-size: clamp(12px, 3vw, 16px); color: #ffffff; filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.45)); }
+    .matrix-tile.start-tile::after { content: '➔'; font-size: clamp(10px, 2.5vw, 14px); color: #ffffff; font-weight: 900; filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.45)); }
 
-    .home-corner-box { position: absolute; width: 40%; height: 40%; padding: 8%; z-index: 2; transition: filter 0.2s ease; }
-    .home-corner-box.red { top: 0; left: 0; background: linear-gradient(145deg, #ff6b6b 0%, #ef4444 55%, #991b1b 100%); border-top-left-radius: 14px; }
-    .home-corner-box.green { top: 0; right: 0; background: linear-gradient(145deg, #34d399 0%, #10b981 55%, #065f46 100%); border-top-right-radius: 14px; }
-    .home-corner-box.yellow { bottom: 0; left: 0; background: linear-gradient(145deg, #fde047 0%, #eab308 55%, #854d0e 100%); border-bottom-left-radius: 14px; }
-    .home-corner-box.blue { bottom: 0; right: 0; background: linear-gradient(145deg, #60a5fa 0%, #2563eb 55%, #1e3a8a 100%); border-bottom-right-radius: 14px; }
-    .home-corner-box.dormant-yard { filter: saturate(0.45) brightness(0.84); }
+    .home-corner-box { position: absolute; width: 40%; height: 40%; padding: 7.5%; z-index: 2; transition: filter 0.22s ease, box-shadow 0.22s ease; }
+    .home-corner-box.red { top: 0; left: 0; background: linear-gradient(145deg, #ff7b7b 0%, #ef4444 52%, #991b1b 100%); border-top-left-radius: 16px; }
+    .home-corner-box.green { top: 0; right: 0; background: linear-gradient(145deg, #34d399 0%, #10b981 52%, #065f46 100%); border-top-right-radius: 16px; }
+    .home-corner-box.yellow { bottom: 0; left: 0; background: linear-gradient(145deg, #fef08a 0%, #eab308 52%, #854d0e 100%); border-bottom-left-radius: 16px; }
+    .home-corner-box.blue { bottom: 0; right: 0; background: linear-gradient(145deg, #60a5fa 0%, #2563eb 52%, #1e3a8a 100%); border-bottom-right-radius: 16px; }
+    .home-corner-box.dormant-yard { filter: saturate(0.42) brightness(0.84); }
 
     .corner-well {
       width: 100%; height: 100%; background: var(--surface-solid); border-radius: 22%;
-      border: 2px solid rgba(255, 255, 255, 0.72); box-shadow: inset 0 4px 10px rgba(15, 23, 42, 0.16);
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.2), inset 0 4px 10px rgba(15, 23, 42, 0.16);
       display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); place-items: center; padding: 12%; gap: 14%;
     }
-    .well-ring { width: 100%; height: 100%; border-radius: 50%; border: 2px dashed var(--border-glow); background: var(--surface-soft); }
+    .well-ring {
+      width: 100%; height: 100%; border-radius: 50%;
+      border: 2px solid rgba(148, 163, 184, 0.35);
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.6), rgba(148,163,184,0.16));
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.14);
+    }
 
-    .finish-podium { position: absolute; top: 40%; left: 40%; width: 20%; height: 20%; z-index: 2; border: 1.5px solid #ffffff; overflow: hidden; }
+    .finish-podium {
+      position: absolute; top: 40%; left: 40%; width: 20%; height: 20%; z-index: 2;
+      border: 2px solid #ffffff; border-radius: 4px; overflow: hidden;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.28);
+    }
     .finish-podium svg { width: 100%; height: 100%; display: block; }
 
     .pieces-layer { position: absolute; inset: 0; z-index: 10; pointer-events: none; }
 
     .ludo-piece {
-      position: absolute; width: 6.1%; height: 6.1%; border-radius: 50%;
-      transform: translate(-50%, -50%); border: 2.4px solid #ffffff; pointer-events: auto;
+      position: absolute; width: 6.2%; height: 6.2%; border-radius: 50%;
+      transform: translate(-50%, -50%); border: 2.5px solid #ffffff; pointer-events: auto;
       transition: left 0.14s ease-out, top 0.14s ease-out, transform 0.16s ease;
     }
-    .ludo-piece::before { content: ''; position: absolute; inset: 16%; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.65); background: rgba(255, 255, 255, 0.25); }
-    .ludo-piece.piece-red { background: radial-gradient(circle at 30% 26%, #fca5a5 0%, #ef4444 52%, #7f1d1d 100%); box-shadow: 0 5px 10px rgba(127, 29, 29, 0.45); }
-    .ludo-piece.piece-green { background: radial-gradient(circle at 30% 26%, #6ee7b7 0%, #10b981 52%, #064e3b 100%); box-shadow: 0 5px 10px rgba(6, 78, 59, 0.45); }
-    .ludo-piece.piece-blue { background: radial-gradient(circle at 30% 26%, #93c5fd 0%, #2563eb 52%, #1e3a8a 100%); box-shadow: 0 5px 10px rgba(30, 58, 138, 0.45); }
-    .ludo-piece.piece-yellow { background: radial-gradient(circle at 30% 26%, #fef08a 0%, #eab308 55%, #713f12 100%); box-shadow: 0 5px 10px rgba(113, 63, 18, 0.45); }
+    .ludo-piece::before {
+      content: ''; position: absolute; top: 14%; left: 18%; width: 42%; height: 28%;
+      border-radius: 50%; background: rgba(255, 255, 255, 0.72); transform: rotate(-18deg);
+    }
+    .ludo-piece::after {
+      content: ''; position: absolute; inset: 24%; border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.55); background: rgba(15, 23, 42, 0.14);
+    }
+
+    .ludo-piece.piece-red {
+      background: radial-gradient(circle at 32% 26%, #fca5a5 0%, #ef4444 48%, #7f1d1d 100%);
+      box-shadow: 0 6px 12px rgba(127, 29, 29, 0.52), inset 0 -3px 5px rgba(69, 10, 10, 0.55);
+    }
+    .ludo-piece.piece-green {
+      background: radial-gradient(circle at 32% 26%, #6ee7b7 0%, #10b981 48%, #064e3b 100%);
+      box-shadow: 0 6px 12px rgba(6, 78, 59, 0.52), inset 0 -3px 5px rgba(6, 78, 59, 0.6);
+    }
+    .ludo-piece.piece-blue {
+      background: radial-gradient(circle at 32% 26%, #93c5fd 0%, #2563eb 48%, #1e3a8a 100%);
+      box-shadow: 0 6px 12px rgba(30, 58, 138, 0.52), inset 0 -3px 5px rgba(23, 37, 84, 0.6);
+    }
+    .ludo-piece.piece-yellow {
+      background: radial-gradient(circle at 32% 26%, #fef08a 0%, #eab308 50%, #713f12 100%);
+      box-shadow: 0 6px 12px rgba(113, 63, 18, 0.52), inset 0 -3px 5px rgba(113, 63, 18, 0.55);
+    }
     .ludo-piece.done-piece { width: 4.5%; height: 4.5%; }
 
     .ludo-piece.movable-piece {
       cursor: pointer; z-index: 28 !important;
       animation: pieceLift 0.65s infinite alternate ease-in-out;
-      box-shadow: 0 0 0 3px #ffffff, 0 0 16px #f59e0b;
+      box-shadow: 0 0 0 3px #ffffff, 0 0 18px #fde047;
     }
     @keyframes pieceLift {
       from { transform: translate(-50%, -50%) scale(1.06); }
-      to { transform: translate(-50%, -70%) scale(1.25); }
+      to { transform: translate(-50%, -70%) scale(1.26); }
     }
 
     .ludo-piece.six-hop { animation: sixBounce 0.48s ease-in-out 2; }
@@ -711,17 +767,43 @@
     }
 
     .cube-3d-die {
-      width: 56px; height: 56px; border-radius: 15px; background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 65%, #cbd5e1 100%);
-      border: 2px solid #cbd5e1; box-shadow: 0 8px 16px rgba(15, 23, 42, 0.2), inset 0 2px 3px #ffffff, inset 0 -4px 6px rgba(15, 23, 42, 0.16);
-      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 8px; gap: 3px; cursor: pointer;
+      width: 58px; height: 58px; border-radius: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.85);
+      display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);
+      padding: 8px; gap: 3px; cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
-    .cube-3d-die.active-die { border-color: var(--accent-gold); box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.28), 0 8px 20px rgba(245, 158, 11, 0.28); }
+
+    .cube-3d-die.die-red {
+      background: radial-gradient(circle at 28% 24%, #fca5a5 0%, #ef4444 55%, #991b1b 100%);
+      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.42), inset 0 2px 3px rgba(255,255,255,0.65), inset 0 -4px 6px rgba(127,29,29,0.5);
+    }
+    .cube-3d-die.die-green {
+      background: radial-gradient(circle at 28% 24%, #6ee7b7 0%, #10b981 55%, #065f46 100%);
+      box-shadow: 0 8px 18px rgba(16, 185, 129, 0.42), inset 0 2px 3px rgba(255,255,255,0.65), inset 0 -4px 6px rgba(6,78,59,0.5);
+    }
+    .cube-3d-die.die-blue {
+      background: radial-gradient(circle at 28% 24%, #93c5fd 0%, #2563eb 55%, #1e3a8a 100%);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.42), inset 0 2px 3px rgba(255,255,255,0.65), inset 0 -4px 6px rgba(30,58,138,0.5);
+    }
+    .cube-3d-die.die-yellow {
+      background: radial-gradient(circle at 28% 24%, #fef08a 0%, #eab308 58%, #854d0e 100%);
+      box-shadow: 0 8px 18px rgba(234, 179, 8, 0.45), inset 0 2px 3px rgba(255,255,255,0.75), inset 0 -4px 6px rgba(113,63,18,0.45);
+    }
+
+    .cube-3d-die.active-die { transform: scale(1.06); }
     .cube-3d-die.rolling-die { animation: dieTumble 0.44s linear infinite; }
-    @keyframes dieTumble { 0% { transform: rotate(0deg) scale(1.1); } 50% { transform: rotate(180deg) scale(1.16); } 100% { transform: rotate(360deg) scale(1.1); } }
+    @keyframes dieTumble { 0% { transform: rotate(0deg) scale(1.12); } 50% { transform: rotate(180deg) scale(1.18); } 100% { transform: rotate(360deg) scale(1.12); } }
 
     .die-pip { border-radius: 50%; background: transparent; }
-    .die-pip.lit { background: #0f172a; box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25); }
-    .die-pip.lit.crimson { background: #ef4444; }
+    .die-pip.lit {
+      background: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.55), inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+    .die-pip.lit.crimson {
+      background: #fef08a;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.65);
+    }
 
     #confetti-layer { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 45; display: none; }
     #confetti-layer.active { display: block; }
@@ -1151,12 +1233,6 @@
           <div class="option-box" data-lineup="2h-2c" onclick="window.LudoApp.selectAILineup('2h-2c')">2P + 2 Bots</div>
         </div>
 
-        <div style="font-size:0.8rem; font-weight:700; color:var(--text-sub); margin-top:14px;">AI Difficulty</div>
-        <div class="option-grid-3" id="ai-diff-options">
-          <div class="option-box" data-diff="easy" onclick="window.LudoApp.selectAIDifficulty('easy')">Easy</div>
-          <div class="option-box selected" data-diff="medium" onclick="window.LudoApp.selectAIDifficulty('medium')">Medium</div>
-          <div class="option-box" data-diff="hard" onclick="window.LudoApp.selectAIDifficulty('hard')">Hard</div>
-        </div>
       </div>
       <button class="game-btn btn-grad-teal" style="width:100%;" onclick="window.LudoApp.startComputerGame()">Start Match</button>
     </div>
@@ -1223,18 +1299,15 @@
     <div class="match-top-bar">
       <button class="circle-icon-btn" onclick="window.LudoApp.openPauseDialog()">⏸️</button>
       <div class="turn-status-bar" id="turn-status-bar">
-        <div>
-          <div id="hud-active-turn" class="display-font" style="font-size:0.9rem; font-weight:800;">Player • RED</div>
-          <div id="hud-dice-value" style="font-size:0.74rem; color:var(--text-sub); font-weight:700;">Dice: 1</div>
-        </div>
+        <div id="hud-active-turn" class="display-font" style="font-size:0.92rem; font-weight:800;">Player</div>
         <div class="turn-progress-track" aria-hidden="true"><div class="turn-progress-fill" id="turn-yellow-fill"></div></div>
       </div>
       <button class="circle-icon-btn" id="btn-game-sfx" onclick="window.LudoApp.toggleGameSFX()">🔊</button>
     </div>
 
-    <div class="match-notice-bar" id="match-notice-bar">Roll the dice to begin!</div>
+    <div class="match-notice-bar" id="match-notice-bar">Tap the dice to roll</div>
 
-    <div class="seat-cards-grid count-2" id="seat-cards-grid"></div>
+    <div class="corner-row-top" id="corner-row-top"></div>
 
     <div class="ludo-board-outer">
       <div class="ludo-matrix" id="ludo-board-matrix">
@@ -1244,12 +1317,31 @@
         <div class="home-corner-box blue" id="corner-blue"><div class="corner-well"><span class="well-ring"></span><span class="well-ring"></span><span class="well-ring"></span><span class="well-ring"></span></div></div>
 
         <div class="finish-podium" aria-hidden="true">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
-            <polygon points="0,0 50,50 0,100" fill="#ef4444" />
-            <polygon points="0,0 100,0 50,50" fill="#10b981" />
-            <polygon points="100,0 100,100 50,50" fill="#2563eb" />
-            <polygon points="0,100 100,100 50,50" fill="#eab308" />
-            <circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="gRedTri" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ff6b6b"/>
+                <stop offset="100%" stop-color="#b91c1c"/>
+              </linearGradient>
+              <linearGradient id="gGrnTri" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#34d399"/>
+                <stop offset="100%" stop-color="#047857"/>
+              </linearGradient>
+              <linearGradient id="gBluTri" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#60a5fa"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+              <linearGradient id="gYelTri" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#fde047"/>
+                <stop offset="100%" stop-color="#ca8a04"/>
+              </linearGradient>
+            </defs>
+            <polygon points="0,0 60,60 0,120" fill="url(#gRedTri)"/>
+            <polygon points="0,0 120,0 60,60" fill="url(#gGrnTri)"/>
+            <polygon points="120,0 120,120 60,60" fill="url(#gBluTri)"/>
+            <polygon points="0,120 120,120 60,60" fill="url(#gYelTri)"/>
+            <circle cx="60" cy="60" r="18" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+            <polygon points="60,47 63.5,55.5 72.5,56.2 65.6,62 67.8,71 60,66.2 52.2,71 54.4,62 47.5,56.2 56.5,55.5" fill="#f59e0b"/>
           </svg>
         </div>
 
@@ -1257,14 +1349,16 @@
       </div>
     </div>
 
+    <div class="corner-row-bottom" id="corner-row-bottom"></div>
+
     <div class="dice-console-bar">
       <div id="dock-player-name" class="display-font" style="font-weight:800; font-size:0.92rem;">Player</div>
-      <div class="cube-3d-die active-die" id="board-3d-die" onclick="window.LudoApp.onDiceTap()" role="button" aria-label="Roll Dice">
+      <div class="cube-3d-die die-red active-die" id="board-3d-die" onclick="window.LudoApp.onDiceTap()" role="button" aria-label="Roll Dice">
         <span class="die-pip"></span><span class="die-pip"></span><span class="die-pip"></span>
-        <span class="die-pip"></span><span class="die-pip lit crimson"></span><span class="die-pip"></span>
+        <span class="die-pip"></span><span class="die-pip lit"></span><span class="die-pip"></span>
         <span class="die-pip"></span><span class="die-pip"></span><span class="die-pip"></span>
       </div>
-      <button class="game-btn btn-grad-gold" id="btn-roll-die" style="min-height:40px; padding:8px 14px;" onclick="window.LudoApp.onDiceTap()">ROLL</button>
+      <button class="game-btn btn-grad-gold" id="btn-roll-die" style="min-height:40px; padding:8px 16px;" onclick="window.LudoApp.onDiceTap()">ROLL</button>
     </div>
   </section>
 
@@ -2466,7 +2560,7 @@
       const colors = n === 2 ? ["red", "yellow"] : n === 3 ? ["red", "green", "yellow"] : ["red", "green", "blue", "yellow"];
       const baseName = AppState.profile?.displayName || "Player 1";
       SetupState.offlinePlayers = colors.map((color, idx) => ({
-        uid: idx === 0 ? (AppState.authUser?.uid || null) : null,
+        uid: idx === 0 ? (AppState.authUser?.uid || null) : null, photoURL: idx === 0 && !AppState.isGuest ? (AppState.profile?.photoURL || null) : null,
         color, name: idx === 0 ? baseName : `Player ${idx + 1}`, isAI: false, difficulty: "medium"
       }));
       SetupState.offlineStarter = "random";
@@ -2508,22 +2602,21 @@
       startMatchEngine({ mode: "offline", players, turnIndex });
     }
 
-    function openComputerSetup() { SoundAndFX.play("click"); selectAILineup("1h-1c"); selectAIDifficulty("medium"); showScreen("screen-computer-setup"); }
+    function openComputerSetup() { SoundAndFX.play("click"); selectAILineup("1h-1c"); showScreen("screen-computer-setup"); }
 
     function selectAILineup(lineup) {
       SetupState.aiLineup = lineup;
       document.querySelectorAll("#ai-lineup-options .option-box").forEach((el) => el.classList.toggle("selected", el.dataset.lineup === lineup));
       const myName = AppState.profile?.displayName || "Player 1"; const myUid = AppState.authUser?.uid || null;
-      if (lineup === "1h-1c") SetupState.aiPlayers = [{ uid: myUid, color: "red", name: myName, isAI: false }, { uid: null, color: "yellow", name: "Computer", isAI: true }];
-      else if (lineup === "1h-3c") SetupState.aiPlayers = [{ uid: myUid, color: "red", name: myName, isAI: false }, { uid: null, color: "green", name: "Computer", isAI: true }, { uid: null, color: "blue", name: "Computer", isAI: true }, { uid: null, color: "yellow", name: "Computer", isAI: true }];
-      else SetupState.aiPlayers = [{ uid: myUid, color: "red", name: myName, isAI: false }, { uid: null, color: "green", name: "Player 2", isAI: false }, { uid: null, color: "blue", name: "Computer", isAI: true }, { uid: null, color: "yellow", name: "Computer", isAI: true }];
+      const myPhoto = !AppState.isGuest ? (AppState.profile?.photoURL || null) : null;
+      if (lineup === "1h-1c") SetupState.aiPlayers = [{ uid: myUid, color: "red", name: myName, photoURL: myPhoto, isAI: false }, { uid: null, color: "yellow", name: "Computer", photoURL: null, isAI: true }];
+      else if (lineup === "1h-3c") SetupState.aiPlayers = [{ uid: myUid, color: "red", name: myName, photoURL: myPhoto, isAI: false }, { uid: null, color: "green", name: "Computer", photoURL: null, isAI: true }, { uid: null, color: "blue", name: "Computer", photoURL: null, isAI: true }, { uid: null, color: "yellow", name: "Computer", photoURL: null, isAI: true }];
+      else SetupState.aiPlayers = [{ uid: myUid, color: "red", name: myName, photoURL: myPhoto, isAI: false }, { uid: null, color: "green", name: "Player 2", photoURL: null, isAI: false }, { uid: null, color: "blue", name: "Computer", photoURL: null, isAI: true }, { uid: null, color: "yellow", name: "Computer", photoURL: null, isAI: true }];
     }
-
-    function selectAIDifficulty(diff) { SetupState.aiDifficulty = diff; document.querySelectorAll("#ai-diff-options .option-box").forEach((el) => el.classList.toggle("selected", el.dataset.diff === diff)); }
 
     function startComputerGame() {
       SoundAndFX.play("click");
-      const players = SetupState.aiPlayers.map((p) => ({ ...p, difficulty: SetupState.aiDifficulty, tokens: [-1, -1, -1, -1], stats: { rolls: 0, sixes: 0, captures: 0 } }));
+      const players = SetupState.aiPlayers.map((p) => ({ ...p, difficulty: "medium", tokens: [-1, -1, -1, -1], stats: { rolls: 0, sixes: 0, captures: 0 } }));
       startMatchEngine({ mode: "computer", players, turnIndex: 0 });
     }
 
@@ -3014,12 +3107,31 @@
       });
     }
 
+    function renderSingleSeatCard(p, isTurn) {
+      const finished = p.tokens.filter((s) => s === 56).length;
+      const dots = p.tokens.map((st) => `<span class="seat-tok-dot ${st === 56 ? "done" : (st >= 0 ? "out" : "")}"></span>`).join("");
+      const avatarContent = (!p.isAI && p.photoURL)
+        ? `<img src="${escapeHtml(p.photoURL)}" alt="${escapeHtml(p.name)}" />`
+        : escapeHtml(p.name.charAt(0).toUpperCase());
+
+      return `
+        <div class="seat-card ${isTurn ? `is-turn turn-${p.color}` : ""}">
+          <div class="seat-pawn-badge" style="background:${BoardRules.COLOR_HEX[p.color]};">${avatarContent}</div>
+          <div style="min-width:0; flex:1;">
+            <div class="seat-player-name">${escapeHtml(p.name)}</div>
+            <div class="seat-dots">${dots}</div>
+          </div>
+          <span style="font-size:0.74rem; font-weight:800; color:${BoardRules.COLOR_HEX[p.color]};">${finished === 4 ? "★" : ""}</span>
+        </div>
+      `;
+    }
+
     function renderGameScreen() {
       const m = AppState.match; if (!m) return;
       const cur = m.players[m.turnIndex]; const hex = BoardRules.COLOR_HEX[cur.color];
       document.getElementById("turn-status-bar").style.borderColor = hex;
-      document.getElementById("hud-active-turn").textContent = `${cur.name} • ${cur.color.toUpperCase()}`;
-      document.getElementById("hud-dice-value").textContent = `Dice: ${m.diceValue}`;
+      document.getElementById("hud-active-turn").textContent = cur.name;
+      document.getElementById("hud-active-turn").style.color = hex;
 
       const activeColors = new Set(m.players.map((p) => p.color));
       BoardRules.COLORS.forEach((c) => {
@@ -3027,32 +3139,28 @@
         if (yard) yard.classList.toggle("dormant-yard", !activeColors.has(c));
       });
 
-      const strip = document.getElementById("seat-cards-grid");
-      strip.className = `seat-cards-grid count-${m.players.length}`;
-      strip.innerHTML = m.players.map((p) => {
-        const isTurn = p.color === cur.color; const finished = p.tokens.filter((s) => s === 56).length;
-        const dots = p.tokens.map((st) => `<span class="seat-tok-dot ${st === 56 ? "done" : (st >= 0 ? "out" : "")}"></span>`).join("");
-        return `
-          <div class="seat-card ${isTurn ? "is-turn" : ""}" style="${isTurn ? `border-color:${BoardRules.COLOR_HEX[p.color]};` : ""}">
-            <div class="seat-left">
-              <div class="seat-pawn-badge" style="background:${BoardRules.COLOR_HEX[p.color]};">${escapeHtml(p.name.charAt(0).toUpperCase())}</div>
-              <div>
-                <div class="seat-player-name">${escapeHtml(p.name)}</div>
-                <div class="seat-dots">${dots}</div>
-              </div>
-            </div>
-            <div style="text-align:right;">
-              <div style="font-size:0.68rem; font-weight:800; color:${BoardRules.COLOR_HEX[p.color]};">${p.color.toUpperCase()}</div>
-              <div style="font-size:0.72rem; font-weight:700;">${finished}/4</div>
-            </div>
-          </div>
-        `;
-      }).join("");
+      const topRow = document.getElementById("corner-row-top");
+      const botRow = document.getElementById("corner-row-bottom");
+      const topPlayers = m.players.filter((p) => p.color === "red" || p.color === "green");
+      const botPlayers = m.players.filter((p) => p.color === "yellow" || p.color === "blue");
 
+      topRow.style.gridTemplateColumns = topPlayers.length === 1 ? "1fr" : "repeat(2, 1fr)";
+      botRow.style.gridTemplateColumns = botPlayers.length === 1 ? "1fr" : "repeat(2, 1fr)";
+
+      topRow.innerHTML = topPlayers.map((p) => renderSingleSeatCard(p, p.color === cur.color)).join("");
+      botRow.innerHTML = botPlayers.map((p) => renderSingleSeatCard(p, p.color === cur.color)).join("");
+
+      const dieBox = document.getElementById("board-3d-die");
+      if (dieBox) {
+        BoardRules.COLORS.forEach((c) => dieBox.classList.remove(`die-${c}`));
+        dieBox.classList.add(`die-${cur.color}`);
+      }
       renderDieFace("board-3d-die", m.diceValue);
+
       const canRoll = !AppState.busy && !AppState.paused && m.phase === "ROLL" && !cur.isAI && (!m.isOnline || cur.uid === AppState.authUser?.uid);
-      const rollBtn = document.getElementById("btn-roll-die"); const dieBox = document.getElementById("board-3d-die");
-      if (rollBtn) rollBtn.disabled = !canRoll; if (dieBox) dieBox.classList.toggle("active-die", canRoll);
+      const rollBtn = document.getElementById("btn-roll-die");
+      if (rollBtn) rollBtn.disabled = !canRoll;
+      if (dieBox) dieBox.classList.toggle("active-die", canRoll);
       document.getElementById("dock-player-name").textContent = cur.name;
       renderBoardPieces();
     }
