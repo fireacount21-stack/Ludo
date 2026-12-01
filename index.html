@@ -1,47 +1,85 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>LUDO GAMER — Premium Dark Edition</title>
+  <title>LUDO GAMER — Gamer Panel</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-deep: #07090f;
-      --bg-surface: #0f1422;
-      --bg-card: rgba(20, 27, 45, 0.85);
-      --border-glow: rgba(255, 255, 255, 0.12);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+    :root,
+    html[data-theme="day"] {
+      --bg-gradient: linear-gradient(155deg, #eef6ff 0%, #f5f0ff 48%, #fff8eb 100%);
+      --surface-bg: #ffffff;
+      --surface-soft: #f8faff;
+      --surface-elevated: rgba(255, 255, 255, 0.92);
+      --border-subtle: rgba(79, 70, 229, 0.14);
+      --border-strong: rgba(79, 70, 229, 0.26);
+      --text-primary: #13182b;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --royal: #4f46e5;
+      --royal-deep: #3730a3;
+      --purple: #7c3aed;
+      --sky: #0ea5e9;
       --gold: #f59e0b;
-      --gold-glow: rgba(245, 158, 11, 0.45);
-      --cyan: #06b6d4;
+      --gold-bright: #fbbf24;
 
       --red: #ef4444;
-      --red-dark: #991b1b;
-      --red-light: #fca5a5;
-      --red-glow: rgba(239, 68, 68, 0.55);
+      --red-grad: linear-gradient(145deg, #ff6b6b 0%, #ef4444 55%, #b91c1c 100%);
+      --red-soft: #fef2f2;
 
       --green: #10b981;
-      --green-dark: #065f46;
-      --green-light: #6ee7b7;
-      --green-glow: rgba(16, 185, 129, 0.55);
+      --green-grad: linear-gradient(145deg, #34d399 0%, #10b981 55%, #047857 100%);
+      --green-soft: #ecfdf5;
 
       --yellow: #eab308;
-      --yellow-dark: #854d0e;
-      --yellow-light: #fde047;
-      --yellow-glow: rgba(234, 179, 8, 0.55);
+      --yellow-grad: linear-gradient(145deg, #fde047 0%, #eab308 58%, #ca8a04 100%);
+      --yellow-soft: #fefce8;
 
-      --blue: #3b82f6;
-      --blue-dark: #1e40af;
-      --blue-light: #93c5fd;
-      --blue-glow: rgba(59, 130, 246, 0.55);
+      --blue: #2563eb;
+      --blue-grad: linear-gradient(145deg, #60a5fa 0%, #2563eb 55%, #1d4ed8 100%);
+      --blue-soft: #eff6ff;
 
-      --board-bg: #131929;
-      --cell-bg: #1c253b;
-      --cell-border: rgba(255, 255, 255, 0.09);
+      --board-frame: linear-gradient(145deg, #4f46e5 0%, #7c3aed 50%, #0ea5e9 100%);
+      --board-bg: #ffffff;
+      --cell-bg: #f8fafc;
+      --cell-grid: #cbd5e1;
+      --shadow-card: 0 12px 30px rgba(79, 70, 229, 0.11);
+      --shadow-float: 0 18px 40px rgba(30, 41, 59, 0.16);
+    }
+
+    html[data-theme="night"] {
+      --bg-gradient: linear-gradient(155deg, #12172d 0%, #1d1638 52%, #102038 100%);
+      --surface-bg: #1a213b;
+      --surface-soft: #222b4b;
+      --surface-elevated: rgba(26, 33, 59, 0.92);
+      --border-subtle: rgba(165, 180, 252, 0.16);
+      --border-strong: rgba(129, 140, 248, 0.36);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --royal: #6366f1;
+      --royal-deep: #4338ca;
+      --purple: #8b5cf6;
+      --sky: #38bdf8;
+      --gold: #fbbf24;
+      --gold-bright: #fde047;
+
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --green-soft: rgba(16, 185, 129, 0.16);
+      --yellow-soft: rgba(234, 179, 8, 0.16);
+      --blue-soft: rgba(59, 130, 246, 0.16);
+
+      --board-frame: linear-gradient(145deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+      --board-bg: #161d34;
+      --cell-bg: #1f2847;
+      --cell-grid: rgba(148, 163, 184, 0.22);
+      --shadow-card: 0 14px 34px rgba(4, 7, 20, 0.45);
+      --shadow-float: 0 20px 44px rgba(4, 7, 20, 0.6);
     }
 
     * {
@@ -53,133 +91,137 @@
     }
 
     html, body {
+      min-height: 100%;
       width: 100%;
-      height: 100%;
-      background: radial-gradient(circle at 50% 0%, #162038 0%, var(--bg-deep) 70%);
-      color: var(--text-main);
+      background: var(--bg-gradient);
+      color: var(--text-primary);
       font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
+      transition: background 0.3s ease, color 0.25s ease;
     }
 
-    h1, h2, h3, .brand-font {
+    h1, h2, h3, .display-font {
       font-family: 'Outfit', sans-serif;
     }
 
-    /* Screens Architecture */
+    .brand-title-font {
+      font-family: 'Fredoka', 'Outfit', sans-serif;
+    }
+
+    /* Screen Container */
     .screen {
       display: none;
       min-height: 100dvh;
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       padding: 16px;
       flex-direction: column;
       position: relative;
-      animation: screenFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+      animation: fadeUp 0.28s ease-out;
     }
 
     .screen.active {
       display: flex;
     }
 
-    @keyframes screenFadeIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Glass Panels & Buttons */
-    .glass-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid var(--border-glow);
-      border-radius: 20px;
+    /* Cards & Buttons */
+    .card {
+      background: var(--surface-elevated);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
       padding: 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--shadow-card);
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
+      min-height: 46px;
+      padding: 12px 18px;
+      border-radius: 15px;
       border: none;
-      border-radius: 14px;
-      padding: 14px 20px;
       font-family: 'Outfit', sans-serif;
       font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.4px;
+      font-size: 0.98rem;
       cursor: pointer;
-      color: #fff;
-      transition: transform 0.14s ease, box-shadow 0.2s ease, filter 0.2s ease;
-      position: relative;
-      overflow: hidden;
+      color: #ffffff;
+      transition: transform 0.14s ease, box-shadow 0.2s ease, opacity 0.2s ease;
     }
 
-    .btn:active {
+    .btn:active:not(:disabled) {
       transform: scale(0.96);
     }
 
     .btn:disabled {
       opacity: 0.45;
       cursor: not-allowed;
-      transform: none;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
-      box-shadow: 0 6px 22px rgba(245, 158, 11, 0.35);
-      color: #090d16;
+    .btn-royal {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.32);
     }
 
-    .btn-cyan {
-      background: linear-gradient(135deg, #06b6d4 0%, #0284c7 100%);
-      box-shadow: 0 6px 22px rgba(6, 182, 212, 0.3);
+    .btn-sky {
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+      box-shadow: 0 8px 20px rgba(14, 165, 233, 0.32);
     }
 
     .btn-emerald {
       background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      box-shadow: 0 6px 22px rgba(16, 185, 129, 0.3);
+      box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
     }
 
-    .btn-purple {
-      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
-      box-shadow: 0 6px 22px rgba(139, 92, 246, 0.3);
+    .btn-gold {
+      background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+      color: #18181b;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
     }
 
-    .btn-dark {
-      background: rgba(30, 41, 59, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-main);
+    .btn-soft {
+      background: var(--surface-soft);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
     }
 
     .btn-danger {
-      background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-      box-shadow: 0 6px 20px rgba(239, 68, 68, 0.3);
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      box-shadow: 0 8px 18px rgba(239, 68, 68, 0.28);
     }
 
     .icon-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      border: 1px solid var(--border-glow);
-      background: rgba(20, 27, 45, 0.9);
-      color: var(--text-main);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-elevated);
+      color: var(--text-primary);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 1.15rem;
       cursor: pointer;
-      transition: 0.15s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease, background 0.2s ease;
+      flex-shrink: 0;
     }
 
     .icon-btn:active {
-      transform: scale(0.92);
+      transform: scale(0.93);
     }
 
-    /* Top Header Bar */
-    .top-bar {
+    .top-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -187,13 +229,10 @@
       margin-bottom: 16px;
     }
 
-    .screen-title {
-      font-size: 1.35rem;
+    .page-title {
+      font-size: 1.3rem;
       font-weight: 800;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #fff, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.3px;
     }
 
     /* ================= 1. LOADING SCREEN ================= */
@@ -201,505 +240,569 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 26px;
+      gap: 24px;
+      background: linear-gradient(155deg, #3730a3 0%, #6d28d9 48%, #0284c7 100%);
+      color: #ffffff;
+      max-width: 100%;
     }
 
-    .loader-orbit {
-      width: 140px;
-      height: 140px;
+    .loader-stage {
+      width: 176px;
+      height: 176px;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    .orbit-ring {
+    .loader-track-ring {
       position: absolute;
-      inset: 0;
+      inset: 6px;
       border-radius: 50%;
-      border: 2px dashed rgba(255, 255, 255, 0.16);
-      animation: spinSlow 6s linear infinite;
+      border: 3px dashed rgba(255, 255, 255, 0.45);
+      animation: orbitSpin 5.5s linear infinite;
     }
 
-    .orbit-dot {
+    .loader-token {
       position: absolute;
-      width: 22px;
-      height: 22px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
-      box-shadow: 0 0 14px currentColor, inset 0 2px 4px rgba(255,255,255,0.65);
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.32), inset 0 3px 5px rgba(255, 255, 255, 0.6);
     }
-    .orbit-dot.red { top: -11px; left: 50%; transform: translateX(-50%); background: var(--red); color: var(--red); }
-    .orbit-dot.green { right: -11px; top: 50%; transform: translateY(-50%); background: var(--green); color: var(--green); }
-    .orbit-dot.blue { bottom: -11px; left: 50%; transform: translateX(-50%); background: var(--blue); color: var(--blue); }
-    .orbit-dot.yellow { left: -11px; top: 50%; transform: translateY(-50%); background: var(--yellow); color: var(--yellow); }
+    .loader-token.t-red { top: -8px; left: 50%; transform: translateX(-50%); background: var(--red-grad); }
+    .loader-token.t-green { right: -8px; top: 50%; transform: translateY(-50%); background: var(--green-grad); }
+    .loader-token.t-blue { bottom: -8px; left: 50%; transform: translateX(-50%); background: var(--blue-grad); }
+    .loader-token.t-yellow { left: -8px; top: 50%; transform: translateY(-50%); background: var(--yellow-grad); }
 
-    .loader-dice {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #ffffff, #cbd5e1);
-      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.4), inset 0 -4px 8px rgba(0,0,0,0.2);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 9px;
-      gap: 4px;
-      animation: bounceDice 1.4s ease-in-out infinite;
-    }
-
-    .loader-pip {
-      background: #0f172a;
-      border-radius: 50%;
-    }
-    .loader-pip.red-pip { background: #dc2626; }
-
-    @keyframes spinSlow {
+    @keyframes orbitSpin {
       to { transform: rotate(360deg); }
     }
 
-    @keyframes bounceDice {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(12deg); }
+    .loader-dice-cube {
+      width: 66px;
+      height: 66px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35), inset 0 -4px 8px rgba(15, 23, 42, 0.15);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 11px;
+      gap: 4px;
+      animation: diceFloat 1.5s ease-in-out infinite;
     }
 
-    .brand-logo-wrap h1 {
-      font-size: 2.4rem;
-      font-weight: 900;
-      letter-spacing: 2px;
-      background: linear-gradient(135deg, #fde047 0%, #f59e0b 45%, #ef4444 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 8px 30px rgba(245, 158, 11, 0.25);
+    .l-pip { border-radius: 50%; background: transparent; }
+    .l-pip.on { background: #1e293b; }
+    .l-pip.on.hot { background: #ef4444; }
+
+    @keyframes diceFloat {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-9px) rotate(8deg); }
     }
 
-    .brand-badge {
-      display: inline-block;
-      margin-top: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fbbf24;
-    }
-
-    .progress-track {
+    .loader-bar-wrap {
       width: 100%;
-      max-width: 280px;
-      height: 8px;
-      background: rgba(255, 255, 255, 0.08);
+      max-width: 290px;
+      height: 10px;
       border-radius: 999px;
+      background: rgba(255, 255, 255, 0.25);
       overflow: hidden;
       margin: 0 auto;
     }
 
-    .progress-fill {
+    .loader-bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--red), var(--yellow), var(--green), var(--blue));
       border-radius: 999px;
+      background: linear-gradient(90deg, #fde047, #34d399, #38bdf8);
       transition: width 0.2s ease;
     }
 
-    /* ================= 2. HOME SCREEN ================= */
+    /* ================= 2. HOME PAGE ================= */
     #screen-home {
-      justify-content: space-between;
-      padding-top: 14px;
-      padding-bottom: 20px;
+      gap: 14px;
+      padding-bottom: 24px;
     }
 
-    .home-header {
+    .home-top-bar {
       display: flex;
+      align-items: center;
       justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-chip {
+      display: flex;
       align-items: center;
       gap: 8px;
     }
 
-    .guest-pill {
+    .brand-badge-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--royal), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.2rem;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3);
+    }
+
+    .header-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .player-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 40px;
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: var(--shadow-card);
     }
 
-    .guest-avatar {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--cyan), var(--blue));
+    .hero-card {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 55%, #0ea5e9 100%);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow-float);
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 0.75rem;
-    }
-
-    .hero-emblem {
-      text-align: center;
-      margin: 14px 0 8px;
-    }
-
-    .mini-board-icon {
-      width: 74px;
-      height: 74px;
-      margin: 0 auto 12px;
-      border-radius: 20px;
-      padding: 8px;
-      background: #131929;
-      border: 2px solid rgba(245, 158, 11, 0.45);
-      box-shadow: 0 12px 30px rgba(245, 158, 11, 0.22);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .mini-quad {
-      border-radius: 8px;
-      box-shadow: inset 0 2px 5px rgba(255,255,255,0.35);
-    }
-
-    .menu-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin: 12px 0;
-    }
-
-    .menu-btn-large {
-      width: 100%;
-      padding: 16px 20px;
       justify-content: space-between;
-      text-align: left;
-      border-radius: 18px;
-    }
-
-    .menu-btn-left {
-      display: flex;
-      align-items: center;
       gap: 14px;
+      position: relative;
+      overflow: hidden;
     }
 
-    .menu-icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(0, 0, 0, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
+    .hero-card::after {
+      content: '';
+      position: absolute;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      right: -40px;
+      top: -45px;
+      pointer-events: none;
     }
 
-    .menu-btn-title {
-      font-size: 1.08rem;
-      font-weight: 800;
-      display: block;
-    }
-
-    .menu-btn-sub {
-      font-size: 0.76rem;
-      font-weight: 500;
-      opacity: 0.85;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-    }
-
-    .home-footer-grid {
+    .hero-art {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
+      grid-template-columns: repeat(2, 34px);
+      gap: 8px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
     }
 
-    .home-footer-grid .btn {
-      padding: 12px 8px;
-      font-size: 0.85rem;
-      flex-direction: column;
-      gap: 4px;
+    .hero-piece {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
     }
 
-    .resume-banner {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(6, 182, 212, 0.15));
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      border-radius: 16px;
-      padding: 12px 14px;
+    .mode-card {
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
+      gap: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    /* ================= 3. SETUP SCREENS ================= */
-    .mode-cards {
+    .mode-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .mode-card:active {
+      transform: scale(0.98);
+    }
+
+    .mode-art {
+      width: 54px;
+      height: 54px;
+      border-radius: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: #ffffff;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .home-quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .quick-tile {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.14s ease;
+    }
+
+    .quick-tile:active {
+      transform: scale(0.96);
+    }
+
+    .quick-tile.full-span {
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+
+    .resume-strip {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(14, 165, 233, 0.16));
+      border: 1.5px solid rgba(16, 185, 129, 0.45);
+      border-radius: 18px;
+      padding: 12px 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .resume-strip.visible {
+      display: flex;
+    }
+
+    /* ================= 3. SETUP & NAME SCREENS ================= */
+    .count-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-top: 8px;
     }
 
-    .select-card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 2px solid rgba(255, 255, 255, 0.1);
-      border-radius: 16px;
+    .choice-card {
+      background: var(--surface-soft);
+      border: 2px solid var(--border-subtle);
+      border-radius: 18px;
       padding: 14px 8px;
       text-align: center;
       cursor: pointer;
-      transition: 0.2s ease;
+      transition: all 0.18s ease;
     }
 
-    .select-card.selected {
-      border-color: var(--gold);
-      background: rgba(245, 158, 11, 0.14);
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.22);
+    .choice-card.selected {
+      border-color: var(--royal);
+      background: rgba(79, 70, 229, 0.12);
+      box-shadow: 0 8px 20px rgba(79, 70, 229, 0.18);
     }
 
-    .color-dots-row {
+    .dot-group {
       display: flex;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       margin-bottom: 8px;
     }
 
-    .mini-dot {
+    .color-dot {
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      box-shadow: 0 0 8px currentColor;
+      border: 2px solid #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
     }
 
-    .player-config-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .player-row {
+    .name-row {
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
       padding: 10px 12px;
-      border-radius: 14px;
+      margin-bottom: 10px;
     }
 
-    .color-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+    .color-tag {
+      width: 58px;
+      height: 36px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
+      font-family: 'Outfit', sans-serif;
       font-weight: 800;
-      font-size: 0.75rem;
-      color: #fff;
+      font-size: 0.78rem;
+      color: #ffffff;
       flex-shrink: 0;
-      box-shadow: inset 0 2px 4px rgba(255,255,255,0.4);
     }
 
-    .player-input {
+    .text-input {
       flex: 1;
-      background: rgba(7, 9, 15, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 10px;
+      min-height: 42px;
       padding: 9px 12px;
-      color: #fff;
-      font-family: inherit;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-bg);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.92rem;
+      font-weight: 600;
       outline: none;
-      min-width: 0;
     }
 
-    .player-input:focus {
-      border-color: var(--gold);
+    .text-input:focus {
+      border-color: var(--royal);
     }
 
-    .type-pill {
+    .role-badge {
       padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.75rem;
+      border-radius: 10px;
+      font-size: 0.76rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-muted);
+      background: rgba(79, 70, 229, 0.12);
+      color: var(--royal);
       flex-shrink: 0;
     }
 
-    .starter-pills {
+    .starter-chip-row {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 8px;
     }
 
-    .starter-pill {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(15, 23, 42, 0.8);
-      color: var(--text-main);
-      font-size: 0.82rem;
-      font-weight: 600;
+    .starter-chip {
+      min-height: 38px;
+      padding: 7px 13px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-primary);
+      font-size: 0.84rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .starter-pill.active {
-      background: var(--gold);
-      color: #090d16;
-      border-color: var(--gold);
-      font-weight: 800;
+    .starter-chip.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: transparent;
     }
 
-    /* ================= 4. GAME BOARD SCREEN ================= */
+    /* ================= 4. GAME BOARD & STATUS ================= */
     #screen-game {
       padding: 10px 10px 14px;
+      gap: 8px;
       justify-content: space-between;
-      max-width: 520px;
     }
 
-    .game-hud-top {
+    .game-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
     }
 
-    .turn-banner {
+    .status-spotlight {
       flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 14px;
-      padding: 8px 12px;
+      background: var(--surface-elevated);
+      border: 2px solid var(--royal);
+      border-radius: 18px;
+      padding: 9px 13px;
+      box-shadow: var(--shadow-card);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .turn-dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      margin-right: 8px;
-      box-shadow: 0 0 12px currentColor;
-    }
-
-    .status-toast {
-      text-align: center;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      background: rgba(30, 41, 59, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 6px 10px;
-      margin: 6px 0;
-      min-height: 30px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Player Pods Row (Top & Bottom of Board) */
-    .pods-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin: 4px 0;
-    }
-
-    .player-pod {
+    .status-main-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1.5px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .turn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .turn-role-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.14);
+      color: var(--royal);
+    }
+
+    .status-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-top: 4px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .action-banner {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 7px 10px;
-      transition: all 0.25s ease;
-      opacity: 0.55;
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
     }
 
-    .player-pod.participating {
-      opacity: 0.88;
+    .active-players-strip {
+      display: grid;
+      gap: 8px;
     }
 
-    .player-pod.active-turn {
-      opacity: 1;
-      transform: scale(1.02);
-      background: rgba(24, 34, 58, 0.98);
+    .active-players-strip.cols-2 {
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .pod-info {
+    .active-players-strip.cols-3,
+    .active-players-strip.cols-4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .player-slot-card {
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .player-slot-card.is-turn {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.24);
+    }
+
+    .slot-left {
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
     }
 
-    .pod-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+    .slot-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #ffffff;
+      font-family: 'Outfit', sans-serif;
       font-weight: 800;
-      font-size: 0.78rem;
-      color: #fff;
+      font-size: 0.85rem;
       flex-shrink: 0;
-      box-shadow: inset 0 2px 4px rgba(255,255,255,0.45);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45);
     }
 
-    .pod-name {
+    .slot-name {
       font-size: 0.82rem;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .pod-score {
-      font-size: 0.7rem;
-      color: var(--text-muted);
+    .slot-pips {
+      display: flex;
+      gap: 3px;
+      margin-top: 3px;
     }
 
-    /* 15x15 LUDO BOARD */
-    .board-wrapper {
+    .token-mini-pip {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+    }
+
+    .token-mini-pip.done {
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .token-mini-pip.active-field {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* 15x15 Colorful Ludo Board */
+    .board-outer {
       width: 100%;
+      max-width: min(94vw, 446px);
       aspect-ratio: 1 / 1;
-      max-width: min(94vw, 450px);
-      margin: 4px auto;
+      margin: 0 auto;
       padding: 6px;
-      border-radius: 18px;
-      background: linear-gradient(145deg, #1e293b, #0b0f19);
-      border: 2px solid rgba(245, 158, 11, 0.35);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65), 0 0 25px rgba(245, 158, 11, 0.12);
+      border-radius: 22px;
+      background: var(--board-frame);
+      box-shadow: var(--shadow-float);
       position: relative;
     }
 
-    .ludo-board {
+    .ludo-grid {
       width: 100%;
       height: 100%;
       display: grid;
       grid-template-columns: repeat(15, 1fr);
       grid-template-rows: repeat(15, 1fr);
       background: var(--board-bg);
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
       position: relative;
-      border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    .cell {
-      border: 0.5px solid var(--cell-border);
+    .board-cell {
+      border: 0.6px solid var(--cell-grid);
       background: var(--cell-bg);
       position: relative;
       display: flex;
@@ -707,922 +810,969 @@
       justify-content: center;
     }
 
-    /* Colored Tracks & Safe Cells */
-    .cell.path-red { background: rgba(239, 68, 68, 0.78); }
-    .cell.path-green { background: rgba(16, 185, 129, 0.78); }
-    .cell.path-yellow { background: rgba(234, 179, 8, 0.78); }
-    .cell.path-blue { background: rgba(59, 130, 246, 0.78); }
+    .board-cell.c-red { background: rgba(239, 68, 68, 0.82); }
+    .board-cell.c-green { background: rgba(16, 185, 129, 0.82); }
+    .board-cell.c-yellow { background: rgba(234, 179, 8, 0.84); }
+    .board-cell.c-blue { background: rgba(37, 99, 235, 0.82); }
 
-    .cell.safe-star::after {
+    .board-cell.safe-star::after {
       content: '★';
       font-size: clamp(10px, 2.7vw, 15px);
-      color: rgba(255, 255, 255, 0.78);
-      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
       pointer-events: none;
     }
 
-    .cell.start-cell::after {
+    .board-cell.start-arrow::after {
       content: '➔';
-      font-size: clamp(9px, 2.5vw, 14px);
-      color: #fff;
+      font-size: clamp(9px, 2.4vw, 13px);
+      color: #ffffff;
       font-weight: 900;
       pointer-events: none;
     }
 
-    /* 4 Corner Home Bases (6x6 overlays aligned to grid) */
-    .home-base {
+    .home-yard {
       position: absolute;
       width: 40%;
       height: 40%;
-      padding: 9%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 8.5%;
       z-index: 2;
-      transition: box-shadow 0.3s ease;
+      transition: filter 0.25s ease;
     }
 
-    .home-base.red { top: 0; left: 0; background: linear-gradient(135deg, #ef4444, #991b1b); }
-    .home-base.green { top: 0; right: 0; background: linear-gradient(135deg, #10b981, #065f46); }
-    .home-base.yellow { bottom: 0; left: 0; background: linear-gradient(135deg, #eab308, #854d0e); }
-    .home-base.blue { bottom: 0; right: 0; background: linear-gradient(135deg, #3b82f6, #1e40af); }
+    .home-yard.red { top: 0; left: 0; background: var(--red-grad); }
+    .home-yard.green { top: 0; right: 0; background: var(--green-grad); }
+    .home-yard.yellow { bottom: 0; left: 0; background: var(--yellow-grad); }
+    .home-yard.blue { bottom: 0; right: 0; background: var(--blue-grad); }
 
-    .home-base.active-base {
-      animation: basePulse 1.4s infinite alternate;
+    .home-yard.dimmed {
+      filter: saturate(0.55) brightness(0.88);
     }
 
-    @keyframes basePulse {
-      from { filter: brightness(1); }
-      to { filter: brightness(1.22); }
+    .home-yard.current-yard {
+      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85);
     }
 
-    .home-inner-box {
+    .yard-box {
       width: 100%;
       height: 100%;
-      background: #0f172a;
-      border-radius: 18%;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.7);
+      background: var(--surface-bg);
+      border-radius: 20%;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.16);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: 1fr 1fr;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
       place-items: center;
       padding: 12%;
       gap: 14%;
     }
 
-    .yard-slot {
+    .yard-socket {
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      border: 2px dashed rgba(255, 255, 255, 0.25);
-      background: rgba(255, 255, 255, 0.04);
+      border: 2px dashed var(--border-strong);
+      background: var(--surface-soft);
     }
 
-    /* Center 3x3 Finishing Triangles */
-    .center-home {
+    .center-crown {
       position: absolute;
       top: 40%;
       left: 40%;
       width: 20%;
       height: 20%;
       z-index: 2;
+      border: 1.5px solid #ffffff;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.3);
     }
 
-    .center-home svg {
+    .center-crown svg {
       width: 100%;
       height: 100%;
       display: block;
     }
 
-    /* Tokens Layer */
-    .tokens-layer {
+    .tokens-overlay {
       position: absolute;
       inset: 0;
       z-index: 10;
       pointer-events: none;
     }
 
-    .token {
+    .game-token {
       position: absolute;
-      width: 5.4%;
-      height: 5.4%;
+      width: 5.5%;
+      height: 5.5%;
       border-radius: 50%;
       transform: translate(-50%, -50%);
-      transition: left 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.18s ease;
+      border: 2.2px solid #ffffff;
       pointer-events: auto;
       cursor: default;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #ffffff;
+      transition: left 0.15s ease-out, top 0.15s ease-out, transform 0.18s ease;
     }
 
-    .token::after {
+    .game-token::after {
       content: '';
-      width: 44%;
-      height: 44%;
+      position: absolute;
+      inset: 24%;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
+      background: rgba(255, 255, 255, 0.55);
     }
 
-    .token.red {
-      background: radial-gradient(circle at 32% 28%, #fca5a5 0%, #ef4444 45%, #7f1d1d 100%);
-      box-shadow: 0 4px 8px rgba(0,0,0,0.65), 0 0 10px var(--red-glow);
-    }
-    .token.green {
-      background: radial-gradient(circle at 32% 28%, #6ee7b7 0%, #10b981 45%, #064e3b 100%);
-      box-shadow: 0 4px 8px rgba(0,0,0,0.65), 0 0 10px var(--green-glow);
-    }
-    .token.yellow {
-      background: radial-gradient(circle at 32% 28%, #fef08a 0%, #eab308 45%, #713f12 100%);
-      box-shadow: 0 4px 8px rgba(0,0,0,0.65), 0 0 10px var(--yellow-glow);
-    }
-    .token.blue {
-      background: radial-gradient(circle at 32% 28%, #93c5fd 0%, #3b82f6 45%, #1e3a8a 100%);
-      box-shadow: 0 4px 8px rgba(0,0,0,0.65), 0 0 10px var(--blue-glow);
-    }
+    .game-token.red { background: var(--red-grad); box-shadow: 0 4px 10px rgba(239, 68, 68, 0.45); }
+    .game-token.green { background: var(--green-grad); box-shadow: 0 4px 10px rgba(16, 185, 129, 0.45); }
+    .game-token.yellow { background: var(--yellow-grad); box-shadow: 0 4px 10px rgba(234, 179, 8, 0.45); }
+    .game-token.blue { background: var(--blue-grad); box-shadow: 0 4px 10px rgba(37, 99, 235, 0.45); }
 
-    .token.selectable {
+    .game-token.can-move {
       cursor: pointer;
-      z-index: 25 !important;
-      animation: tokenBounceSelect 0.7s infinite alternate ease-in-out;
-      box-shadow: 0 0 0 3px #fff, 0 0 18px #fde047;
+      z-index: 28 !important;
+      animation: hopSelect 0.65s infinite alternate ease-in-out;
+      box-shadow: 0 0 0 3px #ffffff, 0 0 16px #f59e0b;
     }
 
-    @keyframes tokenBounceSelect {
-      0% { transform: translate(-50%, -50%) scale(1.08); }
-      100% { transform: translate(-50%, -68%) scale(1.26); }
+    @keyframes hopSelect {
+      0% { transform: translate(-50%, -50%) scale(1.06); }
+      100% { transform: translate(-50%, -68%) scale(1.24); }
     }
 
-    .token.celebrate-six {
-      animation: sixCelebrate 0.55s ease-in-out 2;
+    .game-token.six-bounce {
+      animation: sixHop 0.5s ease-in-out 2;
     }
 
-    @keyframes sixCelebrate {
+    @keyframes sixHop {
       0%, 100% { transform: translate(-50%, -50%) scale(1); }
-      50% { transform: translate(-50%, -70%) scale(1.25) rotate(15deg); }
+      50% { transform: translate(-50%, -72%) scale(1.25); }
     }
 
-    .token.finished-token {
-      opacity: 0.92;
-      width: 4.2%;
-      height: 4.2%;
+    .game-token.finished-piece {
+      width: 4.3%;
+      height: 4.3%;
     }
 
-    /* ================= 3D DICE CONSOLE ================= */
-    .dice-dock {
+    /* Dice Dock */
+    .dice-console {
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
-      padding: 10px 16px;
-      margin-top: 6px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      gap: 12px;
+      box-shadow: var(--shadow-card);
     }
 
-    .dice-stage {
-      width: 62px;
-      height: 62px;
-      perspective: 400px;
+    .dice-click-zone {
+      width: 64px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
     }
 
-    .dice-3d {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      background: linear-gradient(145deg, #ffffff 0%, #e2e8f0 65%, #94a3b8 100%);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 2px 4px #fff, inset 0 -4px 6px rgba(0, 0, 0, 0.25);
+    .dice-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+      border: 2px solid #cbd5e1;
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18), inset 0 -3px 5px rgba(15, 23, 42, 0.12);
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       grid-template-rows: repeat(3, 1fr);
       padding: 8px;
       gap: 3px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .dice-3d.ready-glow {
-      box-shadow: 0 0 0 3px var(--gold), 0 0 22px var(--gold-glow);
-      animation: diceReadyPulse 1.1s infinite alternate;
+    .dice-box.inviting {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.3), 0 8px 20px rgba(245, 158, 11, 0.3);
+      animation: dicePulse 1.1s infinite alternate;
     }
 
-    @keyframes diceReadyPulse {
+    @keyframes dicePulse {
       from { transform: scale(1); }
-      to { transform: scale(1.07); }
+      to { transform: scale(1.06); }
     }
 
-    .dice-3d.rolling {
-      animation: diceRoll3D 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+    .dice-box.spinning {
+      animation: diceSpinAnim 0.45s linear infinite;
     }
 
-    @keyframes diceRoll3D {
-      0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.1); }
-      25% { transform: rotateX(140deg) rotateY(70deg) rotateZ(45deg) scale(1.18); }
-      50% { transform: rotateX(260deg) rotateY(190deg) rotateZ(120deg) scale(1.12); }
-      75% { transform: rotateX(320deg) rotateY(290deg) rotateZ(220deg) scale(1.18); }
-      100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg) scale(1.1); }
+    @keyframes diceSpinAnim {
+      0% { transform: rotate(0deg) scale(1.1); }
+      50% { transform: rotate(180deg) scale(1.16); }
+      100% { transform: rotate(360deg) scale(1.1); }
     }
 
-    .pip {
-      width: 100%;
-      height: 100%;
+    .d-pip {
       border-radius: 50%;
-      background: #0f172a;
-      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
-      opacity: 0;
+      background: transparent;
     }
+    .d-pip.on { background: #1e293b; }
+    .d-pip.on.red-dot { background: #ef4444; }
 
-    .pip.show {
-      opacity: 1;
-    }
-
-    .pip.ace {
-      background: #dc2626;
-    }
-
-    /* ================= MODALS & OVERLAYS ================= */
-    .modal-overlay {
-      display: none;
+    /* ================= 5. WINNER CELEBRATION & MATCH RESULTS ================= */
+    #celebration-canvas {
       position: fixed;
       inset: 0;
-      background: rgba(5, 8, 15, 0.82);
-      backdrop-filter: blur(8px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .modal-overlay.active {
-      display: flex;
-    }
-
-    .modal-box {
       width: 100%;
-      max-width: 400px;
-      background: #111827;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-      animation: screenFadeIn 0.22s ease;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+      display: none;
     }
 
-    /* Settings & Rules Lists */
-    .setting-item {
+    #celebration-canvas.active {
+      display: block;
+    }
+
+    #screen-winner {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      z-index: 55;
+    }
+
+    .trophy-bounce {
+      font-size: 3.6rem;
+      display: inline-block;
+      animation: trophyPop 1.1s ease-in-out infinite alternate;
+    }
+
+    @keyframes trophyPop {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-8px) scale(1.1); }
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0;
+      text-align: left;
+    }
+
+    .rank-row {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 15px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 10px;
     }
 
-    .setting-item:last-child {
+    /* ================= 6. SETTINGS, RULES, SUPPORT & MODALS ================= */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .setting-row:last-child {
       border-bottom: none;
     }
 
-    .switch {
+    .toggle-switch {
       position: relative;
-      width: 48px;
-      height: 26px;
+      width: 50px;
+      height: 28px;
+      flex-shrink: 0;
     }
 
-    .switch input {
+    .toggle-switch input {
       opacity: 0;
       width: 0;
       height: 0;
     }
 
-    .slider {
+    .toggle-track {
       position: absolute;
       inset: 0;
-      background: #334155;
       border-radius: 999px;
+      background: #cbd5e1;
       cursor: pointer;
       transition: 0.25s;
     }
 
-    .slider::before {
+    .toggle-track::before {
       content: '';
       position: absolute;
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       left: 3px;
       top: 3px;
-      background: #fff;
       border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
       transition: 0.25s;
     }
 
-    .switch input:checked + .slider {
-      background: var(--green);
+    .toggle-switch input:checked + .toggle-track {
+      background: var(--royal);
     }
 
-    .switch input:checked + .slider::before {
+    .toggle-switch input:checked + .toggle-track::before {
       transform: translateX(22px);
     }
 
-    .rule-card {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 12px 14px;
+    .info-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 13px 15px;
       margin-bottom: 10px;
     }
 
-    .rule-card h4 {
-      color: var(--gold);
-      font-size: 0.95rem;
+    .info-box h4 {
+      color: var(--royal);
+      font-size: 0.96rem;
       margin-bottom: 4px;
     }
 
-    .rule-card p {
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      line-height: 1.45;
+    .info-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
     }
 
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 14px 0;
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px);
+      z-index: 120;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
     }
 
-    .stat-box {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: center;
+    .modal-backdrop.active {
+      display: flex;
     }
 
-    .stat-val {
-      font-family: 'Outfit', sans-serif;
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--gold);
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: var(--surface-bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow-float);
     }
 
-    .stat-lbl {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-    }
-
-    @media (max-height: 670px) {
-      .board-wrapper { max-width: 350px; }
-      .pods-row { margin: 2px 0; }
-      .dice-dock { padding: 7px 12px; }
+    @media (max-height: 680px) {
+      .board-outer { max-width: 344px; }
+      .dice-console { padding: 8px 12px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Celebration Canvas for Winner Screen -->
+  <canvas id="celebration-canvas"></canvas>
+
   <!-- ==================== 1. LOADING SCREEN ==================== -->
   <section id="screen-loading" class="screen active">
-    <div class="loader-orbit">
-      <div class="orbit-ring">
-        <span class="orbit-dot red"></span>
-        <span class="orbit-dot green"></span>
-        <span class="orbit-dot blue"></span>
-        <span class="orbit-dot yellow"></span>
+    <div class="loader-stage">
+      <div class="loader-track-ring">
+        <span class="loader-token t-red"></span>
+        <span class="loader-token t-green"></span>
+        <span class="loader-token t-blue"></span>
+        <span class="loader-token t-yellow"></span>
       </div>
-      <div class="loader-dice">
-        <span class="loader-pip red-pip"></span><span></span><span class="loader-pip red-pip"></span>
-        <span></span><span class="loader-pip red-pip"></span><span></span>
-        <span class="loader-pip red-pip"></span><span></span><span class="loader-pip red-pip"></span>
+      <div class="loader-dice-cube" aria-hidden="true">
+        <span class="l-pip on hot"></span><span class="l-pip"></span><span class="l-pip on hot"></span>
+        <span class="l-pip"></span><span class="l-pip on hot"></span><span class="l-pip"></span>
+        <span class="l-pip on hot"></span><span class="l-pip"></span><span class="l-pip on hot"></span>
       </div>
     </div>
 
-    <div class="brand-logo-wrap">
-      <h1>LUDO GAMER</h1>
-      <span class="brand-badge">Royal Dark Edition</span>
+    <div>
+      <h1 class="brand-title-font" style="font-size:2.3rem; letter-spacing:1.2px;">LUDO GAMER</h1>
+      <p style="font-size:1rem; font-weight:700; margin-top:4px; color:#fef08a;">Welcome to LUDO GAMER</p>
+      <p style="font-size:0.84rem; opacity:0.9; margin-top:3px;">Roll Smart • Capture Bold • Claim the Crown</p>
     </div>
 
     <div style="width:100%;">
-      <div class="progress-track">
-        <div id="loader-bar" class="progress-fill"></div>
+      <div class="loader-bar-wrap">
+        <div id="splash-progress" class="loader-bar-fill"></div>
       </div>
-      <p id="loader-text" style="margin-top:10px; font-size:0.88rem; color:var(--text-muted);">Loading Your Game...</p>
-      <button id="loader-retry" class="btn btn-primary" style="display:none; margin:14px auto 0;" onclick="BootManager.start()">Retry Loading</button>
+      <p id="splash-status" style="font-size:0.84rem; margin-top:10px; opacity:0.92;">Preparing board &amp; sound studio...</p>
     </div>
   </section>
 
-  <!-- ==================== 2. HOME SCREEN ==================== -->
+  <!-- ==================== 2. HOME PAGE ==================== -->
   <section id="screen-home" class="screen">
-    <div class="home-header">
-      <div class="guest-pill" onclick="UI.openGuestModal()" title="Edit Guest Profile">
-        <div class="guest-avatar" id="guest-avatar-letter">G</div>
+    <div class="home-top-bar">
+      <div class="brand-chip">
+        <div class="brand-badge-icon">🎲</div>
         <div>
-          <div id="guest-name-label" style="font-weight:700; color:#fff;">Guest_Player</div>
-          <div id="guest-id-label" style="font-size:0.65rem; color:var(--cyan);">ID: LG-000000</div>
+          <div class="brand-title-font" style="font-size:1.15rem; line-height:1;">LUDO GAMER</div>
+          <div style="font-size:0.68rem; color:var(--text-muted); font-weight:600;">Gamer Edition</div>
         </div>
       </div>
-      <button class="icon-btn" id="home-sound-btn" onclick="SettingsManager.toggleQuickSound()" title="Toggle Sound">🔊</button>
-    </div>
 
-    <div class="hero-emblem">
-      <div class="mini-board-icon">
-        <div class="mini-quad" style="background:var(--red);"></div>
-        <div class="mini-quad" style="background:var(--green);"></div>
-        <div class="mini-quad" style="background:var(--yellow);"></div>
-        <div class="mini-quad" style="background:var(--blue);"></div>
-      </div>
-      <div class="brand-logo-wrap">
-        <h1 style="font-size:2.1rem;">LUDO GAMER</h1>
-        <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">Classic Strategy • Instant Guest Play • Zero Lag</p>
+      <div class="header-actions">
+        <div class="player-pill" onclick="UI.openProfileModal()" title="Edit Player Name">
+          <span>👤</span>
+          <span id="home-player-name">Player</span>
+        </div>
+        <button class="icon-btn" id="theme-toggle-btn" onclick="ThemeManager.toggle()" title="Switch Day / Night Mode">🌙</button>
+        <button class="icon-btn" onclick="UI.showScreen('screen-settings')" title="Settings">⚙️</button>
       </div>
     </div>
 
-    <div id="resume-match-card" class="resume-banner" style="display:none;">
+    <div class="hero-card">
+      <div style="position:relative; z-index:1;">
+        <div style="font-size:0.74rem; font-weight:800; letter-spacing:1.2px; text-transform:uppercase; opacity:0.9;">Classic Tabletop Action</div>
+        <h2 class="brand-title-font" style="font-size:1.75rem; line-height:1.12; margin-top:4px;">LET'S PLAY LUDO!</h2>
+        <p style="font-size:0.82rem; opacity:0.92; margin-top:6px;">Bright arena, crisp 3D tokens &amp; smooth turns.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-piece" style="background:var(--red-grad);"></div>
+        <div class="hero-piece" style="background:var(--green-grad);"></div>
+        <div class="hero-piece" style="background:var(--yellow-grad);"></div>
+        <div class="hero-piece" style="background:var(--blue-grad);"></div>
+      </div>
+    </div>
+
+    <div id="home-resume-strip" class="resume-strip">
       <div>
-        <div style="font-size:0.82rem; font-weight:800; color:#6ee7b7;">⚡ Unfinished Match Found</div>
-        <div id="resume-match-desc" style="font-size:0.74rem; color:#cbd5e1;">Continue your previous offline game</div>
+        <div style="font-size:0.82rem; font-weight:800; color:var(--green);">Match in Progress</div>
+        <div id="home-resume-summary" style="font-size:0.75rem; color:var(--text-secondary);">Resume your saved match</div>
       </div>
-      <button class="btn btn-emerald" style="padding:9px 14px; font-size:0.82rem;" onclick="GameEngine.resumeSavedMatch()">Resume</button>
+      <button class="btn btn-emerald" style="min-height:38px; padding:8px 14px; font-size:0.84rem;" onclick="GameEngine.resumeMatch()">Resume</button>
     </div>
 
-    <div class="menu-stack">
-      <button class="btn btn-primary menu-btn-large" onclick="SetupController.openOfflineSetup()">
-        <span class="menu-btn-left">
-          <span class="menu-icon-box">🎲</span>
-          <span>
-            <span class="menu-btn-title">Offline Game (Pass &amp; Play)</span>
-            <span class="menu-btn-sub">2, 3, or 4 Players on same device</span>
-          </span>
-        </span>
-        <span style="font-size:1.2rem;">➔</span>
-      </button>
-
-      <button class="btn btn-cyan menu-btn-large" onclick="SetupController.openComputerSetup()">
-        <span class="menu-btn-left">
-          <span class="menu-icon-box">🤖</span>
-          <span>
-            <span class="menu-btn-title">Play With Computer</span>
-            <span class="menu-btn-sub">Smart AI • Easy, Medium &amp; Hard</span>
-          </span>
-        </span>
-        <span style="font-size:1.2rem;">➔</span>
-      </button>
-
-      <button class="btn btn-purple menu-btn-large" onclick="UI.showScreen('screen-online')">
-        <span class="menu-btn-left">
-          <span class="menu-icon-box">🌐</span>
-          <span>
-            <span class="menu-btn-title">Online Multiplayer</span>
-            <span class="menu-btn-sub">Guest ID Lobby &amp; Firebase Ready</span>
-          </span>
-        </span>
-        <span style="font-size:0.72rem; background:rgba(0,0,0,0.35); padding:4px 8px; border-radius:8px;">SOON</span>
-      </button>
-    </div>
-
-    <div class="home-footer-grid">
-      <button class="btn btn-dark" onclick="UI.showScreen('screen-rules')">
-        <span>📖</span>
-        <span>How to Play</span>
-      </button>
-      <button class="btn btn-dark" onclick="UI.showScreen('screen-settings')">
-        <span>⚙️</span>
-        <span>Settings</span>
-      </button>
-      <button class="btn btn-dark" onclick="UI.showScreen('screen-about')">
-        <span>🏆</span>
-        <span>About Game</span>
-      </button>
-    </div>
-  </section>
-
-  <!-- ==================== 3. OFFLINE & AI SETUP SCREEN ==================== -->
-  <section id="screen-setup" class="screen">
-    <div class="top-bar">
-      <button class="icon-btn" onclick="UI.showScreen('screen-home')">←</button>
-      <h2 class="screen-title" id="setup-screen-title">OFFLINE SETUP</h2>
-      <div style="width:42px;"></div>
-    </div>
-
-    <div class="glass-card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
-      <div>
-        <label style="font-size:0.78rem; font-weight:700; color:var(--gold); letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:8px;">
-          Select Number of Players
-        </label>
-        <div class="mode-cards" id="player-count-cards">
-          <div class="select-card selected" data-count="2" onclick="SetupController.setPlayerCount(2)">
-            <div class="color-dots-row">
-              <span class="mini-dot" style="background:var(--red); color:var(--red);"></span>
-              <span class="mini-dot" style="background:var(--yellow); color:var(--yellow);"></span>
-            </div>
-            <div style="font-weight:800; font-size:0.95rem;">2 Players</div>
-            <div style="font-size:0.7rem; color:var(--text-muted);">Red vs Yellow</div>
-          </div>
-          <div class="select-card" data-count="3" onclick="SetupController.setPlayerCount(3)">
-            <div class="color-dots-row">
-              <span class="mini-dot" style="background:var(--red); color:var(--red);"></span>
-              <span class="mini-dot" style="background:var(--green); color:var(--green);"></span>
-              <span class="mini-dot" style="background:var(--yellow); color:var(--yellow);"></span>
-            </div>
-            <div style="font-weight:800; font-size:0.95rem;">3 Players</div>
-            <div style="font-size:0.7rem; color:var(--text-muted);">3-Way Battle</div>
-          </div>
-          <div class="select-card" data-count="4" onclick="SetupController.setPlayerCount(4)">
-            <div class="color-dots-row">
-              <span class="mini-dot" style="background:var(--red); color:var(--red);"></span>
-              <span class="mini-dot" style="background:var(--green); color:var(--green);"></span>
-              <span class="mini-dot" style="background:var(--blue); color:var(--blue);"></span>
-              <span class="mini-dot" style="background:var(--yellow); color:var(--yellow);"></span>
-            </div>
-            <div style="font-weight:800; font-size:0.95rem;">4 Players</div>
-            <div style="font-size:0.7rem; color:var(--text-muted);">Full Arena</div>
-          </div>
-        </div>
-
-        <!-- Computer Difficulty (Only visible in Computer Mode) -->
-        <div id="ai-difficulty-section" style="display:none; margin-bottom:14px;">
-          <label style="font-size:0.78rem; font-weight:700; color:var(--cyan); letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:8px;">
-            Computer AI Difficulty
-          </label>
-          <div class="mode-cards" style="margin-bottom:0;">
-            <div class="select-card" data-diff="easy" onclick="SetupController.setDifficulty('easy')">
-              <div style="font-weight:800; font-size:0.9rem;">Easy</div>
-              <div style="font-size:0.68rem; color:var(--text-muted);">Casual AI</div>
-            </div>
-            <div class="select-card selected" data-diff="medium" onclick="SetupController.setDifficulty('medium')">
-              <div style="font-weight:800; font-size:0.9rem;">Medium</div>
-              <div style="font-size:0.68rem; color:var(--text-muted);">Tactical AI</div>
-            </div>
-            <div class="select-card" data-diff="hard" onclick="SetupController.setDifficulty('hard')">
-              <div style="font-weight:800; font-size:0.9rem;">Hard</div>
-              <div style="font-size:0.68rem; color:var(--text-muted);">Master AI</div>
-            </div>
-          </div>
-        </div>
-
-        <label style="font-size:0.78rem; font-weight:700; color:var(--gold); letter-spacing:1px; text-transform:uppercase; display:block; margin-bottom:8px;">
-          Player Names &amp; Roles
-        </label>
-        <div class="player-config-list" id="player-config-list"></div>
-
-        <label style="font-size:0.78rem; font-weight:700; color:var(--gold); letter-spacing:1px; text-transform:uppercase; display:block;">
-          First Turn Selection
-        </label>
-        <div class="starter-pills" id="starter-pills"></div>
-      </div>
-
-      <button class="btn btn-primary" style="width:100%; padding:16px; font-size:1.08rem;" onclick="SetupController.startGame()">
-        🚀 START GAME
-      </button>
-    </div>
-  </section>
-
-  <!-- ==================== 4. MAIN GAME BOARD SCREEN ==================== -->
-  <section id="screen-game" class="screen">
-    <div class="game-hud-top">
-      <button class="icon-btn" onclick="UI.openPauseModal()" title="Pause Game">⏸️</button>
-      <div class="turn-banner" id="turn-banner">
-        <div style="display:flex; align-items:center;">
-          <span class="turn-dot" id="turn-color-dot"></span>
+    <div style="display:flex; flex-direction:column; gap:11px;">
+      <div class="mode-card" onclick="SetupWizard.openOffline()">
+        <div style="display:flex; align-items:center; gap:13px;">
+          <div class="mode-art" style="background:linear-gradient(135deg, #f59e0b, #ef4444);">👥</div>
           <div>
-            <div id="turn-player-name" style="font-weight:800; font-size:0.92rem;">RED'S TURN</div>
-            <div id="turn-sub-label" style="font-size:0.72rem; color:var(--text-muted);">Tap dice to roll</div>
+            <div class="display-font" style="font-size:1.1rem; font-weight:800;">OFFLINE PLAY</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">2, 3, or 4 players on one screen</div>
           </div>
         </div>
-        <span id="six-streak-badge" style="display:none; font-size:0.72rem; font-weight:800; background:rgba(245,158,11,0.2); color:#fbbf24; padding:3px 8px; border-radius:8px;">6x1</span>
-      </div>
-      <button class="icon-btn" id="game-sound-btn" onclick="SettingsManager.toggleQuickSound()" title="Sound">🔊</button>
-    </div>
-
-    <div class="status-toast" id="game-status-toast">Welcome to LUDO GAMER! Roll the dice to begin.</div>
-
-    <!-- Top Player Pods (RED & GREEN) -->
-    <div class="pods-row">
-      <div class="player-pod" id="pod-red">
-        <div class="pod-info">
-          <div class="pod-avatar" style="background:var(--red);">R</div>
-          <div style="min-width:0;">
-            <div class="pod-name" id="pod-name-red">Red</div>
-            <div class="pod-score" id="pod-score-red">Inactive</div>
-          </div>
-        </div>
-        <span id="pod-tag-red" style="font-size:0.72rem;"></span>
+        <button class="btn btn-gold" style="min-height:40px; padding:8px 14px; font-size:0.86rem;">Play</button>
       </div>
 
-      <div class="player-pod" id="pod-green">
-        <div class="pod-info">
-          <div class="pod-avatar" style="background:var(--green);">G</div>
-          <div style="min-width:0;">
-            <div class="pod-name" id="pod-name-green">Green</div>
-            <div class="pod-score" id="pod-score-green">Inactive</div>
+      <div class="mode-card" onclick="SetupWizard.openComputer()">
+        <div style="display:flex; align-items:center; gap:13px;">
+          <div class="mode-art" style="background:linear-gradient(135deg, #0ea5e9, #4f46e5);">🤖</div>
+          <div>
+            <div class="display-font" style="font-size:1.1rem; font-weight:800;">PLAY WITH COMPUTER</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">Easy, Medium &amp; Hard AI opponents</div>
           </div>
         </div>
-        <span id="pod-tag-green" style="font-size:0.72rem;"></span>
+        <button class="btn btn-sky" style="min-height:40px; padding:8px 14px; font-size:0.86rem;">Play</button>
+      </div>
+
+      <div class="mode-card" onclick="UI.showScreen('screen-online')">
+        <div style="display:flex; align-items:center; gap:13px;">
+          <div class="mode-art" style="background:linear-gradient(135deg, #7c3aed, #ec4899);">🌐</div>
+          <div>
+            <div class="display-font" style="font-size:1.1rem; font-weight:800;">ONLINE MULTIPLAYER</div>
+            <div style="font-size:0.8rem; color:var(--text-secondary);">Multiplayer rooms &amp; live sync</div>
+          </div>
+        </div>
+        <span class="role-badge">Coming Soon</span>
       </div>
     </div>
 
-    <!-- 15x15 LUDO BOARD -->
-    <div class="board-wrapper">
-      <div class="ludo-board" id="ludo-board">
-        <!-- 4 Corner Home Bases -->
-        <div class="home-base red" id="base-red">
-          <div class="home-inner-box">
-            <div class="yard-slot"></div><div class="yard-slot"></div>
-            <div class="yard-slot"></div><div class="yard-slot"></div>
+    <div class="home-quick-grid">
+      <button class="quick-tile" onclick="UI.showScreen('screen-howto')">
+        <span>🎯</span><span>How to Play</span>
+      </button>
+      <button class="quick-tile" onclick="UI.showScreen('screen-rules')">
+        <span>📜</span><span>Game Rules</span>
+      </button>
+      <button class="quick-tile" onclick="UI.showScreen('screen-settings')">
+        <span>🔊</span><span>Sound Settings</span>
+      </button>
+      <button class="quick-tile" onclick="UI.showScreen('screen-support')">
+        <span>🎧</span><span>Customer Support</span>
+      </button>
+      <button class="quick-tile full-span" onclick="UI.showScreen('screen-about')">
+        <span>✨</span><span>About LUDO GAMER</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 3A. OFFLINE PLAYER COUNT SELECTION ==================== -->
+  <section id="screen-player-count" class="screen">
+    <div class="top-header">
+      <button class="icon-btn" onclick="UI.showScreen('screen-home')">←</button>
+      <h2 class="page-title">SELECT PLAYERS</h2>
+      <div style="width:44px;"></div>
+    </div>
+
+    <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:18px;">
+      <div>
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text-secondary);">How many players are in this match?</div>
+        <div class="count-grid" id="offline-count-grid">
+          <div class="choice-card selected" data-count="2" onclick="SetupWizard.chooseOfflineCount(2)">
+            <div class="dot-group">
+              <span class="color-dot" style="background:var(--red);"></span>
+              <span class="color-dot" style="background:var(--yellow);"></span>
+            </div>
+            <div class="display-font" style="font-weight:800;">2 Players</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">Red &amp; Yellow</div>
           </div>
-        </div>
-        <div class="home-base green" id="base-green">
-          <div class="home-inner-box">
-            <div class="yard-slot"></div><div class="yard-slot"></div>
-            <div class="yard-slot"></div><div class="yard-slot"></div>
+          <div class="choice-card" data-count="3" onclick="SetupWizard.chooseOfflineCount(3)">
+            <div class="dot-group">
+              <span class="color-dot" style="background:var(--red);"></span>
+              <span class="color-dot" style="background:var(--green);"></span>
+              <span class="color-dot" style="background:var(--yellow);"></span>
+            </div>
+            <div class="display-font" style="font-weight:800;">3 Players</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">Red, Green, Yellow</div>
           </div>
-        </div>
-        <div class="home-base yellow" id="base-yellow">
-          <div class="home-inner-box">
-            <div class="yard-slot"></div><div class="yard-slot"></div>
-            <div class="yard-slot"></div><div class="yard-slot"></div>
-          </div>
-        </div>
-        <div class="home-base blue" id="base-blue">
-          <div class="home-inner-box">
-            <div class="yard-slot"></div><div class="yard-slot"></div>
-            <div class="yard-slot"></div><div class="yard-slot"></div>
+          <div class="choice-card" data-count="4" onclick="SetupWizard.chooseOfflineCount(4)">
+            <div class="dot-group">
+              <span class="color-dot" style="background:var(--red);"></span>
+              <span class="color-dot" style="background:var(--green);"></span>
+              <span class="color-dot" style="background:var(--blue);"></span>
+              <span class="color-dot" style="background:var(--yellow);"></span>
+            </div>
+            <div class="display-font" style="font-weight:800;">4 Players</div>
+            <div style="font-size:0.74rem; color:var(--text-muted);">All 4 Colors</div>
           </div>
         </div>
 
-        <!-- Center Finishing Crown -->
-        <div class="center-home">
+        <div class="info-box" style="margin-top:16px;">
+          <h4>Clean Active Seats</h4>
+          <p>Only your selected players join the match and take turns. Unused player sections stay completely hidden.</p>
+        </div>
+      </div>
+
+      <button class="btn btn-royal" style="width:100%;" onclick="SetupWizard.goToNameSetup()">
+        Continue to Player Names →
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 3B. PLAYER NAME & STARTER SETUP ==================== -->
+  <section id="screen-player-names" class="screen">
+    <div class="top-header">
+      <button class="icon-btn" onclick="UI.showScreen('screen-player-count')">←</button>
+      <h2 class="page-title">PLAYER NAMES</h2>
+      <div style="width:44px;"></div>
+    </div>
+
+    <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+      <div>
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text-secondary); margin-bottom:10px;">Enter a name for each active player</div>
+        <div id="offline-name-rows"></div>
+
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text-secondary); margin-top:12px;">Who Starts First?</div>
+        <div class="starter-chip-row" id="offline-starter-chips"></div>
+      </div>
+
+      <button class="btn btn-gold" style="width:100%; font-size:1.05rem;" onclick="SetupWizard.launchOfflineGame()">
+        🎲 START MATCH
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 3C. COMPUTER MODE SETUP ==================== -->
+  <section id="screen-computer-setup" class="screen">
+    <div class="top-header">
+      <button class="icon-btn" onclick="UI.showScreen('screen-home')">←</button>
+      <h2 class="page-title">COMPUTER MODE</h2>
+      <div style="width:44px;"></div>
+    </div>
+
+    <div class="card" style="flex:1; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+      <div>
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text-secondary);">Match Lineup</div>
+        <div class="count-grid" id="ai-lineup-grid">
+          <div class="choice-card selected" data-lineup="1h-1c" onclick="SetupWizard.chooseAILineup('1h-1c')">
+            <div class="display-font" style="font-weight:800; font-size:0.9rem;">1 Human + 1 AI</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Duel Match</div>
+          </div>
+          <div class="choice-card" data-lineup="1h-3c" onclick="SetupWizard.chooseAILineup('1h-3c')">
+            <div class="display-font" style="font-weight:800; font-size:0.9rem;">1 Human + 3 AI</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">4-Way Battle</div>
+          </div>
+          <div class="choice-card" data-lineup="2h-2c" onclick="SetupWizard.chooseAILineup('2h-2c')">
+            <div class="display-font" style="font-weight:800; font-size:0.9rem;">2 Humans + 2 AI</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Team &amp; Bots</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text-secondary); margin-top:14px;">Computer Difficulty</div>
+        <div class="count-grid" id="ai-level-grid">
+          <div class="choice-card" data-level="easy" onclick="SetupWizard.chooseAILevel('easy')">
+            <div class="display-font" style="font-weight:800;">Easy</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Relaxed moves</div>
+          </div>
+          <div class="choice-card selected" data-level="medium" onclick="SetupWizard.chooseAILevel('medium')">
+            <div class="display-font" style="font-weight:800;">Medium</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Smart &amp; safe</div>
+          </div>
+          <div class="choice-card" data-level="hard" onclick="SetupWizard.chooseAILevel('hard')">
+            <div class="display-font" style="font-weight:800;">Hard</div>
+            <div style="font-size:0.72rem; color:var(--text-muted);">Sharp captures</div>
+          </div>
+        </div>
+
+        <div style="font-size:0.84rem; font-weight:700; color:var(--text-secondary); margin-top:14px; margin-bottom:8px;">Players in Match</div>
+        <div id="ai-name-rows"></div>
+      </div>
+
+      <button class="btn btn-sky" style="width:100%; font-size:1.05rem;" onclick="SetupWizard.launchComputerGame()">
+        🤖 START VS COMPUTER
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== 4. GAME BOARD SCREEN ==================== -->
+  <section id="screen-game" class="screen">
+    <div class="game-top-bar">
+      <button class="icon-btn" onclick="UI.openPauseModal()" title="Pause Game">⏸️</button>
+
+      <div class="status-spotlight" id="status-spotlight">
+        <div class="status-main-row">
+          <div class="turn-badge">
+            <span id="status-color-dot" style="width:13px; height:13px; border-radius:50%; display:inline-block;"></span>
+            <span id="status-turn-headline">PLAYER'S TURN</span>
+          </div>
+          <span class="turn-role-tag" id="status-turn-subtag">YOUR TURN</span>
+        </div>
+        <div class="status-meta-row">
+          <span id="status-color-label">RED PLAYER</span>
+          <span id="status-dice-readout">Dice Result: —</span>
+          <span id="status-yard-home">Home: 4 • Done: 0</span>
+        </div>
+      </div>
+
+      <button class="icon-btn" id="game-sfx-btn" onclick="AudioStudio.toggleSFX()" title="Toggle Sound Effects">🔊</button>
+    </div>
+
+    <div class="action-banner" id="action-prompt-bar">Roll the dice to start your move!</div>
+
+    <!-- Active Players Only -->
+    <div class="active-players-strip cols-2" id="active-players-strip"></div>
+
+    <!-- 15x15 Ludo Board -->
+    <div class="board-outer">
+      <div class="ludo-grid" id="ludo-grid">
+        <div class="home-yard red" id="yard-red">
+          <div class="yard-box">
+            <div class="yard-socket"></div><div class="yard-socket"></div>
+            <div class="yard-socket"></div><div class="yard-socket"></div>
+          </div>
+        </div>
+        <div class="home-yard green" id="yard-green">
+          <div class="yard-box">
+            <div class="yard-socket"></div><div class="yard-socket"></div>
+            <div class="yard-socket"></div><div class="yard-socket"></div>
+          </div>
+        </div>
+        <div class="home-yard yellow" id="yard-yellow">
+          <div class="yard-box">
+            <div class="yard-socket"></div><div class="yard-socket"></div>
+            <div class="yard-socket"></div><div class="yard-socket"></div>
+          </div>
+        </div>
+        <div class="home-yard blue" id="yard-blue">
+          <div class="yard-box">
+            <div class="yard-socket"></div><div class="yard-socket"></div>
+            <div class="yard-socket"></div><div class="yard-socket"></div>
+          </div>
+        </div>
+
+        <div class="center-crown" aria-hidden="true">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none">
             <polygon points="0,0 50,50 0,100" fill="#ef4444" />
             <polygon points="0,0 100,0 50,50" fill="#10b981" />
-            <polygon points="100,0 100,100 50,50" fill="#3b82f6" />
+            <polygon points="100,0 100,100 50,50" fill="#2563eb" />
             <polygon points="0,100 100,100 50,50" fill="#eab308" />
-            <circle cx="50" cy="50" r="14" fill="#0f172a" stroke="#fff" stroke-width="2.5" />
+            <circle cx="50" cy="50" r="15" fill="#ffffff" stroke="#1e293b" stroke-width="3" />
           </svg>
         </div>
 
-        <!-- Dynamic Tokens Layer -->
-        <div class="tokens-layer" id="tokens-layer"></div>
+        <div class="tokens-overlay" id="tokens-overlay"></div>
       </div>
     </div>
 
-    <!-- Bottom Player Pods (YELLOW & BLUE) -->
-    <div class="pods-row">
-      <div class="player-pod" id="pod-yellow">
-        <div class="pod-info">
-          <div class="pod-avatar" style="background:var(--yellow); color:#090d16;">Y</div>
-          <div style="min-width:0;">
-            <div class="pod-name" id="pod-name-yellow">Yellow</div>
-            <div class="pod-score" id="pod-score-yellow">Inactive</div>
-          </div>
-        </div>
-        <span id="pod-tag-yellow" style="font-size:0.72rem;"></span>
+    <!-- Dice Console -->
+    <div class="dice-console">
+      <div style="min-width:0;">
+        <div id="dice-turn-owner" style="font-family:'Outfit',sans-serif; font-weight:800; font-size:0.95rem;">Player</div>
+        <div id="dice-move-hint" style="font-size:0.76rem; color:var(--text-secondary);">Tap dice to roll</div>
       </div>
 
-      <div class="player-pod" id="pod-blue">
-        <div class="pod-info">
-          <div class="pod-avatar" style="background:var(--blue);">B</div>
-          <div style="min-width:0;">
-            <div class="pod-name" id="pod-name-blue">Blue</div>
-            <div class="pod-score" id="pod-score-blue">Inactive</div>
-          </div>
-        </div>
-        <span id="pod-tag-blue" style="font-size:0.72rem;"></span>
-      </div>
-    </div>
-
-    <!-- Interactive 3D Dice Dock -->
-    <div class="dice-dock">
-      <div>
-        <div style="font-size:0.74rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.8px;">Active Roller</div>
-        <div id="dock-player-label" style="font-weight:800; font-size:1rem;">Red</div>
-        <div id="dock-hint" style="font-size:0.76rem; color:var(--gold);">Tap the dice to roll!</div>
-      </div>
-
-      <div class="dice-stage" onclick="GameEngine.handleDiceClick()" role="button" aria-label="Roll Dice">
-        <div class="dice-3d ready-glow" id="dice-3d">
-          <span class="pip" id="pip-0"></span><span class="pip" id="pip-1"></span><span class="pip" id="pip-2"></span>
-          <span class="pip" id="pip-3"></span><span class="pip ace show" id="pip-4"></span><span class="pip" id="pip-5"></span>
-          <span class="pip" id="pip-6"></span><span class="pip" id="pip-7"></span><span class="pip" id="pip-8"></span>
+      <div class="dice-click-zone" onclick="GameEngine.onDicePressed()" role="button" aria-label="Roll Dice">
+        <div class="dice-box inviting" id="dice-box">
+          <span class="d-pip" id="dp-0"></span><span class="d-pip" id="dp-1"></span><span class="d-pip" id="dp-2"></span>
+          <span class="d-pip" id="dp-3"></span><span class="d-pip on red-dot" id="dp-4"></span><span class="d-pip" id="dp-5"></span>
+          <span class="d-pip" id="dp-6"></span><span class="d-pip" id="dp-7"></span><span class="d-pip" id="dp-8"></span>
         </div>
       </div>
 
-      <button class="btn btn-primary" id="roll-action-btn" style="padding:11px 16px; font-size:0.9rem;" onclick="GameEngine.handleDiceClick()">
+      <button class="btn btn-gold" id="btn-roll-dice" style="min-height:42px; padding:10px 16px;" onclick="GameEngine.onDicePressed()">
         ROLL
       </button>
     </div>
   </section>
 
-  <!-- ==================== 5. WINNER & STATS SCREEN ==================== -->
-  <section id="screen-winner" class="screen" style="justify-content:center; text-align:center;">
-    <div class="glass-card">
-      <div style="font-size:3.2rem; margin-bottom:6px;">👑</div>
-      <div class="brand-badge" id="winner-color-badge">CHAMPION</div>
-      <h2 id="winner-name-display" style="font-size:2rem; font-weight:900; margin-top:8px;">Player Wins!</h2>
-      <p style="color:var(--text-muted); font-size:0.86rem; margin-top:4px;">All 4 tokens brought safely to the Royal Center!</p>
+  <!-- ==================== 5A. WINNER CELEBRATION SCREEN ==================== -->
+  <section id="screen-winner" class="screen">
+    <div class="card" style="width:100%;">
+      <div class="trophy-bounce" id="winner-trophy-icon">🏆</div>
+      <div id="winner-color-pill" style="display:inline-block; margin-top:6px; padding:4px 12px; border-radius:999px; font-size:0.75rem; font-weight:800; background:rgba(245,158,11,0.18); color:var(--gold);">1ST PLACE CHAMPION</div>
+      <h2 class="brand-title-font" id="winner-headline" style="font-size:1.95rem; margin-top:8px;">Winner Name!</h2>
+      <p id="winner-subtitle" style="font-size:0.84rem; color:var(--text-secondary); margin-top:3px;">All 4 tokens reached the finish crown!</p>
 
-      <div class="stat-grid" id="winner-stats-grid"></div>
+      <div class="rank-list" id="winner-standings-list"></div>
 
-      <div style="display:flex; flex-direction:column; gap:10px; margin-top:16px;">
-        <button class="btn btn-primary" onclick="GameEngine.playAgain()">🔄 Play Again</button>
-        <button class="btn btn-dark" onclick="UI.showScreen('screen-home')">🏠 Back to Home</button>
+      <div style="display:flex; flex-direction:column; gap:9px; margin-top:14px;">
+        <button class="btn btn-gold" onclick="GameEngine.replaySameSetup()">🔄 Play Again</button>
+        <button class="btn btn-royal" onclick="ResultsScreen.openLatest()">📊 View Match Results</button>
+        <button class="btn btn-soft" onclick="CelebrationFX.stop(); UI.showScreen('screen-home')">🏠 Return to Home</button>
       </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5B. MATCH RESULTS SCREEN ==================== -->
+  <section id="screen-results" class="screen">
+    <div class="top-header">
+      <button class="icon-btn" onclick="UI.showScreen('screen-home')">←</button>
+      <h2 class="page-title">MATCH RESULTS</h2>
+      <div style="width:44px;"></div>
+    </div>
+
+    <div class="card" id="results-content-box" style="margin-bottom:12px;"></div>
+
+    <div class="card">
+      <div class="display-font" style="font-weight:800; font-size:1rem; margin-bottom:10px;">Recent Match History</div>
+      <div id="match-history-list" style="display:flex; flex-direction:column; gap:8px;"></div>
     </div>
   </section>
 
   <!-- ==================== 6. SETTINGS SCREEN ==================== -->
   <section id="screen-settings" class="screen">
-    <div class="top-bar">
+    <div class="top-header">
       <button class="icon-btn" onclick="UI.showScreen('screen-home')">←</button>
-      <h2 class="screen-title">GAME SETTINGS</h2>
-      <div style="width:42px;"></div>
+      <h2 class="page-title">SETTINGS</h2>
+      <div style="width:44px;"></div>
     </div>
 
-    <div class="glass-card">
-      <div class="setting-item">
+    <div class="card">
+      <div class="setting-row">
+        <div>
+          <div style="font-weight:700;">Day / Night Theme</div>
+          <div id="set-theme-desc" style="font-size:0.78rem; color:var(--text-muted);">Currently: Day Mode</div>
+        </div>
+        <button class="btn btn-soft" style="min-height:38px; padding:6px 12px; font-size:0.84rem;" onclick="ThemeManager.toggle()">Switch Theme</button>
+      </div>
+
+      <div class="setting-row">
         <div>
           <div style="font-weight:700;">Sound Effects</div>
-          <div style="font-size:0.76rem; color:var(--text-muted);">Dice roll, step clicks &amp; capture audio</div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">Clicks, dice roll &amp; land, captures &amp; turns</div>
         </div>
-        <label class="switch">
-          <input type="checkbox" id="set-sound" onchange="SettingsManager.updateFromUI()">
-          <span class="slider"></span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="opt-sfx" onchange="AudioStudio.syncFromSettings()">
+          <span class="toggle-track"></span>
         </label>
       </div>
 
-      <div class="setting-item">
+      <div class="setting-row">
+        <div>
+          <div style="font-weight:700;">Background Music</div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">Calm ambient melody during gameplay</div>
+        </div>
+        <label class="toggle-switch">
+          <input type="checkbox" id="opt-music" onchange="AudioStudio.syncFromSettings()">
+          <span class="toggle-track"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div style="flex:1;">
+          <div style="font-weight:700;">Master Volume (<span id="vol-readout">75%</span>)</div>
+          <input type="range" id="opt-volume" min="0" max="100" value="75" oninput="AudioStudio.syncFromSettings()" style="width:100%; margin-top:6px; accent-color:var(--royal);">
+        </div>
+      </div>
+
+      <div class="setting-row">
         <div>
           <div style="font-weight:700;">Smooth Animations</div>
-          <div style="font-size:0.76rem; color:var(--text-muted);">Step-by-step hops &amp; 3D dice spin</div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">Step hops, dice spin &amp; celebrations</div>
         </div>
-        <label class="switch">
-          <input type="checkbox" id="set-anim" onchange="SettingsManager.updateFromUI()">
-          <span class="slider"></span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="opt-anim" onchange="AudioStudio.syncFromSettings()">
+          <span class="toggle-track"></span>
         </label>
       </div>
 
-      <div class="setting-item">
+      <div class="setting-row">
         <div>
-          <div style="font-weight:700;">Haptic Vibration</div>
-          <div style="font-size:0.76rem; color:var(--text-muted);">Vibrate on 6s, captures &amp; wins</div>
+          <div style="font-weight:700;">Vibration</div>
+          <div style="font-size:0.78rem; color:var(--text-muted);">Gentle tap feedback on mobile devices</div>
         </div>
-        <label class="switch">
-          <input type="checkbox" id="set-vibe" onchange="SettingsManager.updateFromUI()">
-          <span class="slider"></span>
+        <label class="toggle-switch">
+          <input type="checkbox" id="opt-vibe" onchange="AudioStudio.syncFromSettings()">
+          <span class="toggle-track"></span>
         </label>
       </div>
 
-      <div class="setting-item">
-        <div>
-          <div style="font-weight:700;">Three 6s Penalty Rule</div>
-          <div style="font-size:0.76rem; color:var(--text-muted);">3rd consecutive 6 forfeits turn</div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="set-three6" onchange="SettingsManager.updateFromUI()">
-          <span class="slider"></span>
-        </label>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:14px;">
+        <button class="btn btn-soft" onclick="UI.showScreen('screen-rules')">📜 Rules</button>
+        <button class="btn btn-soft" onclick="UI.showScreen('screen-support')">🎧 Support</button>
+        <button class="btn btn-soft" onclick="UI.showScreen('screen-privacy')">🔒 Privacy</button>
+        <button class="btn btn-soft" onclick="UI.showScreen('screen-about')">✨ About</button>
       </div>
-
-      <div class="setting-item">
-        <div>
-          <div style="font-weight:700;">Bonus Roll on Capture</div>
-          <div style="font-size:0.76rem; color:var(--text-muted);">Extra turn when sending opponent home</div>
-        </div>
-        <label class="switch">
-          <input type="checkbox" id="set-capbonus" onchange="SettingsManager.updateFromUI()">
-          <span class="slider"></span>
-        </label>
-      </div>
-
-      <button class="btn btn-danger" style="width:100%; margin-top:18px;" onclick="SettingsManager.resetDefaults()">
-        Reset Default Settings
-      </button>
     </div>
   </section>
 
-  <!-- ==================== 7. HOW TO PLAY SCREEN ==================== -->
-  <section id="screen-rules" class="screen">
-    <div class="top-bar">
+  <!-- ==================== 7. HOW TO PLAY & GAME RULES ==================== -->
+  <section id="screen-howto" class="screen">
+    <div class="top-header">
       <button class="icon-btn" onclick="UI.showScreen('screen-home')">←</button>
-      <h2 class="screen-title">HOW TO PLAY</h2>
-      <div style="width:42px;"></div>
+      <h2 class="page-title">HOW TO PLAY</h2>
+      <div style="width:44px;"></div>
+    </div>
+    <div style="overflow-y:auto; padding-bottom:18px;">
+      <div class="info-box"><h4>1. Roll &amp; Watch Your Turn</h4><p>Tap the Dice or ROLL button when your player card is highlighted. Each token moves step-by-step around the track.</p></div>
+      <div class="info-box"><h4>2. Start With a 6</h4><p>Tokens start in your home yard. Roll a 6 to bring a token onto your starting arrow square and earn a bonus roll.</p></div>
+      <div class="info-box"><h4>3. Capture Rivals</h4><p>Land on an opponent's token on a normal square to send it back home and earn an extra turn.</p></div>
+      <div class="info-box"><h4>4. Safe Star Squares (★)</h4><p>Star squares and colored start squares protect tokens from capture.</p></div>
+      <div class="info-box"><h4>5. Exact Roll to Finish</h4><p>Enter your colored home lane and roll the exact number needed to reach the center crown. Bring all 4 tokens home to win!</p></div>
+    </div>
+  </section>
+
+  <section id="screen-rules" class="screen">
+    <div class="top-header">
+      <button class="icon-btn" onclick="UI.showScreen('screen-home')">←</button>
+      <h2 class="page-title">GAME RULES</h2>
+      <div style="width:44px;"></div>
+    </div>
+    <div style="overflow-y:auto; padding-bottom:18px;">
+      <div class="info-box"><h4>Triple-Six Rule</h4><p>Rolling three 6s in a row on the same turn cancels the third move and passes the turn to the next player.</p></div>
+      <div class="info-box"><h4>Exact Finish Requirement</h4><p>If a token needs 2 steps to finish and you roll 4, that token cannot move on that roll.</p></div>
+      <div class="info-box"><h4>Active Players Only</h4><p>In 2-player or 3-player matches, only selected colors participate in turn rotation.</p></div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. CUSTOMER SUPPORT (GAMER PANEL) ==================== -->
+  <section id="screen-support" class="screen">
+    <div class="top-header">
+      <button class="icon-btn" onclick="UI.showScreen('screen-home')">←</button>
+      <h2 class="page-title">CUSTOMER SUPPORT</h2>
+      <div style="width:44px;"></div>
     </div>
 
     <div style="overflow-y:auto; padding-bottom:20px;">
-      <div class="rule-card">
-        <h4>1. Leaving Your Home Yard</h4>
-        <p>All 4 tokens start inside your colored corner base. Roll a <strong>6</strong> to deploy a token onto your starting arrow square.</p>
+      <div class="card" style="margin-bottom:12px;">
+        <div class="display-font" style="font-weight:800; font-size:1.05rem; margin-bottom:8px;">Help Center &amp; Quick FAQ</div>
+        <div class="info-box"><h4>Token won't leave home?</h4><p>A token needs a roll of 6 to move out of the home yard onto its starting arrow.</p></div>
+        <div class="info-box"><h4>No sound or music?</h4><p>Tap once on the screen so browser audio unlocks, then check Sound Effects and Background Music in Settings.</p></div>
       </div>
-      <div class="rule-card">
-        <h4>2. Extra Turns &amp; Triple-6 Rule</h4>
-        <p>Rolling a <strong>6</strong> awards a bonus roll after your move. Rolling three 6s in a row cancels the third roll and passes the turn (configurable in Settings).</p>
-      </div>
-      <div class="rule-card">
-        <h4>3. Capturing Opponents</h4>
-        <p>Land on an opponent's token on any regular square to capture it, sending it back to its home yard and earning a bonus roll!</p>
-      </div>
-      <div class="rule-card">
-        <h4>4. Safe Star Squares (★)</h4>
-        <p>Tokens resting on colored starting squares or starred safe squares cannot be captured. Multiple tokens can share a safe square peacefully.</p>
-      </div>
-      <div class="rule-card">
-        <h4>5. Exact Roll to Win</h4>
-        <p>Complete one full lap around the board and enter your colored home stretch. You must roll the <strong>exact number</strong> required to enter the central triangle. First player to finish all 4 tokens wins!</p>
+
+      <div class="card">
+        <div class="display-font" style="font-weight:800; font-size:1.05rem; margin-bottom:10px;">Report a Problem</div>
+        <label style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Issue Category</label>
+        <select id="support-category" class="text-input" style="width:100%; margin:6px 0 12px;">
+          <option value="Gameplay Issue">Gameplay Issue</option>
+          <option value="Sound Issue">Sound Issue</option>
+          <option value="Technical Problem">Technical Problem</option>
+          <option value="Contact Support">Contact Support</option>
+        </select>
+
+        <label style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Your Name (Optional)</label>
+        <input type="text" id="support-name" class="text-input" style="width:100%; margin:6px 0 12px;" placeholder="Enter your name" />
+
+        <label style="font-size:0.78rem; font-weight:700; color:var(--text-secondary);">Describe the Issue</label>
+        <textarea id="support-desc" class="text-input" rows="3" style="width:100%; margin:6px 0 12px; resize:vertical;" placeholder="Tell us what happened..."></textarea>
+
+        <button class="btn btn-royal" style="width:100%;" onclick="SupportManager.submitTicket()">Submit Support Note</button>
+        <div id="support-feedback" style="font-size:0.82rem; font-weight:700; margin-top:10px; text-align:center;"></div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== 8. ONLINE MULTIPLAYER (GUEST + FIREBASE READY) ==================== -->
+  <!-- ==================== 9. ONLINE, PRIVACY & ABOUT SCREENS ==================== -->
   <section id="screen-online" class="screen">
-    <div class="top-bar">
+    <div class="top-header">
       <button class="icon-btn" onclick="UI.showScreen('screen-home')">←</button>
-      <h2 class="screen-title">ONLINE ARENA</h2>
-      <div style="width:42px;"></div>
+      <h2 class="page-title">ONLINE MULTIPLAYER</h2>
+      <div style="width:44px;"></div>
     </div>
-
-    <div class="glass-card" style="text-align:center;">
-      <div style="font-size:2.6rem; margin-bottom:8px;">🌐</div>
-      <span class="brand-badge">Firebase Architecture Ready</span>
-      <h3 style="margin-top:10px; font-size:1.35rem;">Online Multiplayer — Coming Soon</h3>
-      <p style="font-size:0.84rem; color:var(--text-muted); margin-top:8px; line-height:1.5;">
-        Your instant <strong>Guest Profile</strong> is automatically generated and saved locally so you can jump into online rooms as soon as Firebase Realtime / Firestore credentials are linked.
+    <div class="card" style="text-align:center;">
+      <div style="font-size:2.8rem; margin-bottom:8px;">🌐</div>
+      <h3 class="display-font" style="font-size:1.4rem;">Online Rooms Coming Soon</h3>
+      <p style="font-size:0.85rem; color:var(--text-secondary); margin-top:8px; line-height:1.5;">
+        Online matchmaking and real-time room sync are not active yet in this build. Enjoy instant Offline Play or Play With Computer right now!
       </p>
-
-      <div style="background:rgba(15,23,42,0.85); border:1px solid rgba(255,255,255,0.1); border-radius:14px; padding:14px; margin:16px 0; text-align:left;">
-        <div style="font-size:0.75rem; color:var(--cyan); font-weight:700;">ACTIVE GUEST CREDENTIALS</div>
-        <div style="font-size:0.92rem; font-weight:700; margin-top:4px;" id="online-guest-name">Guest_Player</div>
-        <div style="font-size:0.8rem; color:var(--text-muted);" id="online-guest-id">Guest ID: LG-000000</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px;">
+        <button class="btn btn-gold" onclick="SetupWizard.openOffline()">Offline Play</button>
+        <button class="btn btn-sky" onclick="SetupWizard.openComputer()">Vs Computer</button>
       </div>
-
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; opacity:0.6;">
-        <button class="btn btn-purple" disabled>Create Room</button>
-        <button class="btn btn-cyan" disabled>Join Room</button>
-      </div>
-      <p style="font-size:0.74rem; color:var(--gold); margin-top:12px;">
-        Offline Pass &amp; Play and Computer AI modes are 100% unlocked right now!
-      </p>
     </div>
   </section>
 
-  <!-- ==================== 9. ABOUT SCREEN ==================== -->
+  <section id="screen-privacy" class="screen">
+    <div class="top-header">
+      <button class="icon-btn" onclick="UI.showScreen('screen-settings')">←</button>
+      <h2 class="page-title">PRIVACY INFO</h2>
+      <div style="width:44px;"></div>
+    </div>
+    <div class="card">
+      <div class="info-box"><h4>Local Storage Only</h4><p>Your display name, Day/Night theme, sound preferences, and recent match results are stored locally on your device.</p></div>
+      <div class="info-box"><h4>No Forced Sign-In</h4><p>You can play offline and against the computer immediately without creating an account.</p></div>
+    </div>
+  </section>
+
   <section id="screen-about" class="screen">
-    <div class="top-bar">
+    <div class="top-header">
       <button class="icon-btn" onclick="UI.showScreen('screen-home')">←</button>
-      <h2 class="screen-title">ABOUT GAME</h2>
-      <div style="width:42px;"></div>
+      <h2 class="page-title">ABOUT LUDO GAMER</h2>
+      <div style="width:44px;"></div>
     </div>
-
-    <div class="glass-card" style="text-align:center;">
-      <h3 style="font-size:1.5rem; color:var(--gold);">LUDO GAMER</h3>
-      <p style="font-size:0.8rem; color:var(--cyan); margin-bottom:12px;">Version 1.0 • Single-File HTML5 Engine</p>
-      <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.55; margin-bottom:16px;">
-        Crafted with a deterministic 52-tile perimeter state machine, step-by-step token choreography, tactical 3-tier AI, Web Audio synthesizer sound effects, auto-save crash recovery, and instant Guest ID support.
+    <div class="card" style="text-align:center;">
+      <h3 class="brand-title-font" style="font-size:1.6rem; color:var(--royal);">LUDO GAMER</h3>
+      <p style="font-size:0.84rem; color:var(--text-secondary); margin-top:8px; line-height:1.55;">
+        Designed for vibrant Day and Night play with responsive touch controls, clear turn indicators, multi-stage sound effects, ambient music, and celebratory victory screens.
       </p>
-      <button class="btn btn-primary" style="width:100%;" onclick="UI.showScreen('screen-home')">Back to Main Menu</button>
+      <button class="btn btn-royal" style="width:100%; margin-top:16px;" onclick="UI.showScreen('screen-home')">Back to Home</button>
     </div>
   </section>
 
-  <!-- ==================== PAUSE MODAL ==================== -->
-  <div class="modal-overlay" id="modal-pause">
-    <div class="modal-box" style="text-align:center;">
-      <h3 style="font-size:1.45rem; margin-bottom:6px;">GAME PAUSED</h3>
-      <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:18px;">Match progress is safely auto-saved.</p>
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <button class="btn btn-emerald" onclick="UI.closePauseModal()">▶ Resume Match</button>
-        <button class="btn btn-dark" onclick="UI.confirmAction('Restart this match from the beginning?', () => { UI.closePauseModal(); GameEngine.playAgain(); })">🔄 Restart Match</button>
-        <button class="btn btn-danger" onclick="UI.confirmAction('Exit to Home Screen? Your progress stays saved.', () => { UI.closePauseModal(); UI.showScreen('screen-home'); })">🏠 Exit to Home</button>
+  <!-- ==================== MODALS (PROFILE & PAUSE) ==================== -->
+  <div class="modal-backdrop" id="modal-profile">
+    <div class="modal-card">
+      <h3 class="display-font" style="font-size:1.25rem; margin-bottom:6px;">Player Profile</h3>
+      <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:12px;">Set the name shown on your Gamer Panel.</p>
+      <input type="text" id="profile-name-input" class="text-input" style="width:100%; margin-bottom:14px;" maxlength="16" placeholder="Your display name" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button class="btn btn-soft" onclick="UI.closeProfileModal()">Cancel</button>
+        <button class="btn btn-royal" onclick="ProfileManager.save()">Save Name</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== CONFIRMATION MODAL ==================== -->
-  <div class="modal-overlay" id="modal-confirm">
-    <div class="modal-box" style="text-align:center;">
-      <h3 style="font-size:1.25rem; margin-bottom:8px;">Are You Sure?</h3>
-      <p id="confirm-message" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px;"></p>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <button class="btn btn-dark" onclick="UI.closeConfirm()">Cancel</button>
-        <button class="btn btn-danger" id="confirm-yes-btn">Confirm</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== GUEST PROFILE MODAL ==================== -->
-  <div class="modal-overlay" id="modal-guest">
-    <div class="modal-box">
-      <h3 style="font-size:1.3rem; margin-bottom:6px;">Guest Player Profile</h3>
-      <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:14px;">Play instantly without registration. Your Guest ID persists on this device.</p>
-      <label style="font-size:0.75rem; color:var(--gold); font-weight:700;">GUEST DISPLAY NAME</label>
-      <input type="text" id="guest-edit-input" class="player-input" style="width:100%; margin:6px 0 14px;" maxlength="16" placeholder="Enter your gamer tag" />
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <button class="btn btn-dark" onclick="UI.closeGuestModal()">Cancel</button>
-        <button class="btn btn-primary" onclick="GuestManager.saveNameFromModal()">Save Profile</button>
+  <div class="modal-backdrop" id="modal-pause">
+    <div class="modal-card" style="text-align:center;">
+      <h3 class="display-font" style="font-size:1.35rem; margin-bottom:6px;">Match Paused</h3>
+      <p style="font-size:0.82rem; color:var(--text-secondary); margin-bottom:16px;">Your match state is saved locally.</p>
+      <div style="display:flex; flex-direction:column; gap:9px;">
+        <button class="btn btn-emerald" onclick="UI.resumeFromPause()">▶ Resume Game</button>
+        <button class="btn btn-soft" onclick="UI.closePause(); GameEngine.replaySameSetup();">🔄 Restart Match</button>
+        <button class="btn btn-danger" onclick="UI.closePause(); CelebrationFX.stop(); UI.showScreen('screen-home');">🏠 Exit to Home</button>
       </div>
     </div>
   </div>
@@ -1630,471 +1780,507 @@
   <script>
     'use strict';
 
-    /* ==========================================================================
-       1. GUEST PROFILE & LOCAL STORAGE MANAGER
-       ========================================================================== */
-    const StorageManager = {
+    /* ==================== STORAGE & PROFILE ==================== */
+    const Store = {
       KEYS: {
-        GUEST: 'ludogamer_guest_v1',
-        SETTINGS: 'ludogamer_settings_v1',
-        SAVE_STATE: 'ludogamer_autosave_v1'
+        THEME: 'lg_theme_v2',
+        PLAYER: 'lg_player_name_v2',
+        SETTINGS: 'lg_settings_v2',
+        MATCH: 'lg_active_match_v2',
+        HISTORY: 'lg_match_history_v2',
+        TICKETS: 'lg_support_notes_v2'
       },
-      get(key, fallback = null) {
+      read(k, fb = null) {
         try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (e) {
-          return fallback;
-        }
+          const v = localStorage.getItem(k);
+          return v ? JSON.parse(v) : fb;
+        } catch { return fb; }
       },
-      set(key, value) {
-        try {
-          localStorage.setItem(key, JSON.stringify(value));
-        } catch (e) { /* Ignore quota errors */ }
+      write(k, v) {
+        try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
       },
-      remove(key) {
-        try { localStorage.removeItem(key); } catch (e) {}
+      remove(k) {
+        try { localStorage.removeItem(k); } catch {}
       }
     };
 
-    const GuestManager = {
-      profile: null,
+    const ThemeManager = {
+      current: 'day',
       init() {
-        let saved = StorageManager.get(StorageManager.KEYS.GUEST);
-        if (!saved || !saved.id) {
-          const randNum = Math.floor(100000 + Math.random() * 900000);
-          saved = {
-            id: `LG-${randNum}`,
-            name: `Guest_${String(randNum).slice(-4)}`,
-            createdAt: Date.now()
-          };
-          StorageManager.set(StorageManager.KEYS.GUEST, saved);
-        }
-        this.profile = saved;
+        const saved = Store.read(Store.KEYS.THEME, 'day');
+        this.apply(saved === 'night' ? 'night' : 'day', false);
+      },
+      toggle() {
+        this.apply(this.current === 'day' ? 'night' : 'day', true);
+        AudioStudio.play('click');
+      },
+      apply(mode, withSound = false) {
+        this.current = mode;
+        document.documentElement.setAttribute('data-theme', mode);
+        Store.write(Store.KEYS.THEME, mode);
+        const btn = document.getElementById('theme-toggle-btn');
+        if (btn) btn.textContent = mode === 'day' ? '🌙' : '☀️';
+        const desc = document.getElementById('set-theme-desc');
+        if (desc) desc.textContent = `Currently: ${mode === 'day' ? 'Day Mode' : 'Night Mode'}`;
+      }
+    };
+
+    const ProfileManager = {
+      name: 'Player',
+      init() {
+        const saved = Store.read(Store.KEYS.PLAYER, 'Player');
+        this.name = (typeof saved === 'string' && saved.trim()) ? saved.trim() : 'Player';
         this.render();
       },
       render() {
-        if (!this.profile) return;
-        document.getElementById('guest-name-label').textContent = this.profile.name;
-        document.getElementById('guest-id-label').textContent = `ID: ${this.profile.id}`;
-        document.getElementById('guest-avatar-letter').textContent = this.profile.name.charAt(0).toUpperCase();
-        document.getElementById('online-guest-name').textContent = this.profile.name;
-        document.getElementById('online-guest-id').textContent = `Guest ID: ${this.profile.id}`;
+        const el = document.getElementById('home-player-name');
+        if (el) el.textContent = this.name;
       },
-      saveNameFromModal() {
-        const val = document.getElementById('guest-edit-input').value.trim();
-        if (val.length >= 2) {
-          this.profile.name = val;
-          StorageManager.set(StorageManager.KEYS.GUEST, this.profile);
-          this.render();
-        }
-        UI.closeGuestModal();
+      save() {
+        const inp = document.getElementById('profile-name-input');
+        const cleaned = (inp.value || '').trim();
+        this.name = cleaned || 'Player';
+        Store.write(Store.KEYS.PLAYER, this.name);
+        this.render();
+        UI.closeProfileModal();
+        AudioStudio.play('click');
       }
     };
 
-    /* ==========================================================================
-       2. SETTINGS & WEB AUDIO SYNTHESIZER MANAGER
-       ========================================================================== */
-    const SettingsManager = {
-      defaults: {
-        sound: true,
-        animations: true,
-        vibration: true,
-        threeSixesRule: true,
-        captureBonus: true
-      },
-      config: {},
-      init() {
-        this.config = { ...this.defaults, ...(StorageManager.get(StorageManager.KEYS.SETTINGS) || {}) };
-        this.syncUI();
-      },
-      syncUI() {
-        document.getElementById('set-sound').checked = this.config.sound;
-        document.getElementById('set-anim').checked = this.config.animations;
-        document.getElementById('set-vibe').checked = this.config.vibration;
-        document.getElementById('set-three6').checked = this.config.threeSixesRule;
-        document.getElementById('set-capbonus').checked = this.config.captureBonus;
-        const icon = this.config.sound ? '🔊' : '🔇';
-        document.getElementById('home-sound-btn').textContent = icon;
-        document.getElementById('game-sound-btn').textContent = icon;
-      },
-      updateFromUI() {
-        this.config.sound = document.getElementById('set-sound').checked;
-        this.config.animations = document.getElementById('set-anim').checked;
-        this.config.vibration = document.getElementById('set-vibe').checked;
-        this.config.threeSixesRule = document.getElementById('set-three6').checked;
-        this.config.captureBonus = document.getElementById('set-capbonus').checked;
-        StorageManager.set(StorageManager.KEYS.SETTINGS, this.config);
-        this.syncUI();
-      },
-      toggleQuickSound() {
-        this.config.sound = !this.config.sound;
-        StorageManager.set(StorageManager.KEYS.SETTINGS, this.config);
-        this.syncUI();
-        if (this.config.sound) AudioManager.play('click');
-      },
-      resetDefaults() {
-        this.config = { ...this.defaults };
-        StorageManager.set(StorageManager.KEYS.SETTINGS, this.config);
-        this.syncUI();
-        AudioManager.play('click');
-      }
-    };
-
-    const AudioManager = {
+    /* ==================== SOUND EFFECTS & BACKGROUND MUSIC ==================== */
+    const AudioStudio = {
       ctx: null,
-      ensureContext() {
-        if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new Ctx();
-        }
-        if (this.ctx && this.ctx.state === 'suspended') {
-          this.ctx.resume().catch(() => {});
-        }
+      musicTimer: null,
+      musicStep: 0,
+      settings: {
+        sfx: true,
+        music: false,
+        volume: 75,
+        animations: true,
+        vibration: true
       },
-      play(type) {
-        if (!SettingsManager.config.sound) return;
-        try {
-          this.ensureContext();
-          if (!this.ctx) return;
-          const now = this.ctx.currentTime;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
 
-          if (type === 'click') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(520, now);
-            osc.frequency.exponentialRampToValueAtTime(780, now + 0.06);
-            gain.gain.setValueAtTime(0.12, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
-            osc.start(now);
-            osc.stop(now + 0.06);
-          } else if (type === 'dice') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(220 + Math.random() * 180, now);
-            gain.gain.setValueAtTime(0.14, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
-            osc.start(now);
-            osc.stop(now + 0.07);
-          } else if (type === 'step') {
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(440, now);
-            osc.frequency.exponentialRampToValueAtTime(620, now + 0.08);
-            gain.gain.setValueAtTime(0.13, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-            osc.start(now);
-            osc.stop(now + 0.08);
-          } else if (type === 'six') {
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(523.25, now);
-            osc.frequency.setValueAtTime(659.25, now + 0.09);
-            osc.frequency.setValueAtTime(783.99, now + 0.18);
-            gain.gain.setValueAtTime(0.18, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
-            osc.start(now);
-            osc.stop(now + 0.32);
-          } else if (type === 'capture') {
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(480, now);
-            osc.frequency.exponentialRampToValueAtTime(110, now + 0.28);
-            gain.gain.setValueAtTime(0.18, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-            osc.start(now);
-            osc.stop(now + 0.28);
-          } else if (type === 'home' || type === 'win') {
-            const notes = type === 'win' ? [523, 659, 784, 1046] : [587, 740, 880];
-            notes.forEach((freq, i) => {
-              const o = this.ctx.createOscillator();
-              const g = this.ctx.createGain();
-              o.type = 'triangle';
-              o.connect(g);
-              g.connect(this.ctx.destination);
-              o.frequency.setValueAtTime(freq, now + i * 0.11);
-              g.gain.setValueAtTime(0.18, now + i * 0.11);
-              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.28);
-              o.start(now + i * 0.11);
-              o.stop(now + i * 0.11 + 0.28);
-            });
-          }
-        } catch (e) {}
+      init() {
+        const saved = Store.read(Store.KEYS.SETTINGS, {});
+        this.settings = { ...this.settings, ...saved };
+        this.applyToControls();
+        if (this.settings.music) {
+          this.startMusicLoop();
+        }
       },
-      vibrate(ms = 35) {
-        if (SettingsManager.config.vibration && navigator.vibrate) {
-          try { navigator.vibrate(ms); } catch (e) {}
+
+      applyToControls() {
+        document.getElementById('opt-sfx').checked = this.settings.sfx;
+        document.getElementById('opt-music').checked = this.settings.music;
+        document.getElementById('opt-volume').value = this.settings.volume;
+        document.getElementById('opt-anim').checked = this.settings.animations;
+        document.getElementById('opt-vibe').checked = this.settings.vibration;
+        document.getElementById('vol-readout').textContent = `${this.settings.volume}%`;
+        document.getElementById('game-sfx-btn').textContent = this.settings.sfx ? '🔊' : '🔇';
+      },
+
+      syncFromSettings() {
+        this.settings.sfx = document.getElementById('opt-sfx').checked;
+        this.settings.music = document.getElementById('opt-music').checked;
+        this.settings.volume = Number(document.getElementById('opt-volume').value);
+        this.settings.animations = document.getElementById('opt-anim').checked;
+        this.settings.vibration = document.getElementById('opt-vibe').checked;
+        Store.write(Store.KEYS.SETTINGS, this.settings);
+        this.applyToControls();
+
+        if (this.settings.music) {
+          this.startMusicLoop();
+        } else {
+          this.stopMusicLoop();
+        }
+      },
+
+      toggleSFX() {
+        this.settings.sfx = !this.settings.sfx;
+        Store.write(Store.KEYS.SETTINGS, this.settings);
+        this.applyToControls();
+        if (this.settings.sfx) this.play('click');
+      },
+
+      unlock() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        } catch {}
+      },
+
+      gainScale() {
+        return Math.max(0, Math.min(1, this.settings.volume / 100));
+      },
+
+      tone(freq, dur, type = 'sine', peak = 0.14, delay = 0) {
+        if (!this.ctx || this.ctx.state !== 'running') return;
+        const now = this.ctx.currentTime + delay;
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak * this.gainScale()), now + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(g);
+        g.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      },
+
+      play(kind) {
+        if (!this.settings.sfx) return;
+        this.unlock();
+        if (!this.ctx) return;
+
+        switch (kind) {
+          case 'click':
+            this.tone(620, 0.06, 'sine', 0.12);
+            break;
+          case 'diceRoll':
+            this.tone(240 + Math.random() * 140, 0.06, 'triangle', 0.12);
+            break;
+          case 'diceLand':
+            this.tone(190, 0.09, 'triangle', 0.18);
+            this.tone(380, 0.07, 'sine', 0.1);
+            break;
+          case 'step':
+            this.tone(480, 0.07, 'sine', 0.13);
+            break;
+          case 'extraTurn':
+            this.tone(523.25, 0.11, 'triangle', 0.15, 0);
+            this.tone(659.25, 0.11, 'triangle', 0.15, 0.09);
+            this.tone(783.99, 0.16, 'triangle', 0.16, 0.18);
+            break;
+          case 'turnChange':
+            this.tone(420, 0.08, 'sine', 0.11, 0);
+            this.tone(540, 0.09, 'sine', 0.11, 0.07);
+            break;
+          case 'capture':
+            this.tone(440, 0.12, 'sawtooth', 0.16, 0);
+            this.tone(180, 0.22, 'sawtooth', 0.15, 0.09);
+            break;
+          case 'homeIn':
+            this.tone(587.33, 0.12, 'triangle', 0.16, 0);
+            this.tone(880, 0.2, 'triangle', 0.16, 0.1);
+            break;
+          case 'win':
+            [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
+              this.tone(n, 0.24, 'triangle', 0.18, idx * 0.12);
+            });
+            break;
+        }
+      },
+
+      startMusicLoop() {
+        this.stopMusicLoop();
+        const notes = [261.63, 329.63, 392.0, 329.63, 293.66, 349.23, 440.0, 392.0];
+        this.musicTimer = setInterval(() => {
+          if (!this.settings.music || !this.settings.sfx) return;
+          this.unlock();
+          if (this.ctx && this.ctx.state === 'running') {
+            const f = notes[this.musicStep % notes.length];
+            this.tone(f, 0.36, 'sine', 0.045);
+            this.musicStep++;
+          }
+        }, 520);
+      },
+
+      stopMusicLoop() {
+        if (this.musicTimer) {
+          clearInterval(this.musicTimer);
+          this.musicTimer = null;
+        }
+      },
+
+      vibrate(pattern = 30) {
+        if (this.settings.vibration && navigator.vibrate) {
+          try { navigator.vibrate(pattern); } catch {}
         }
       }
     };
 
-    /* ==========================================================================
-       3. BOARD GEOMETRY & DETERMINISTIC 52-TILE COORDINATE ENGINE
-       ========================================================================== */
-    const BoardLayout = {
-      COLORS: ['red', 'green', 'blue', 'yellow'],
-      COLOR_HEX: {
-        red: '#ef4444',
-        green: '#10b981',
-        blue: '#3b82f6',
-        yellow: '#eab308'
-      },
-      // 52-cell outer clockwise perimeter (0-indexed [row, col] on 15x15 grid)
-      MAIN_TRACK: [
-        // Red top arm rightwards (0..4) -> index 0 is Red Start [6,1]
-        [6,1], [6,2], [6,3], [6,4], [6,5],
-        // Up into top arm left column (5..10)
-        [5,6], [4,6], [3,6], [2,6], [1,6], [0,6],
-        // Top tip (11..12)
-        [0,7], [0,8],
-        // Down top arm right column (13..17) -> index 13 is Green Start [1,8]
-        [1,8], [2,8], [3,8], [4,8], [5,8],
-        // Right into right arm top row (18..23)
-        [6,9], [6,10], [6,11], [6,12], [6,13], [6,14],
-        // Right tip (24..25)
-        [7,14], [8,14],
-        // Left along right arm bottom row (26..30) -> index 26 is Blue Start [8,13]
-        [8,13], [8,12], [8,11], [8,10], [8,9],
-        // Down into bottom arm right column (31..36)
-        [9,8], [10,8], [11,8], [12,8], [13,8], [14,8],
-        // Bottom tip (37..38)
-        [14,7], [14,6],
-        // Up bottom arm left column (39..43) -> index 39 is Yellow Start [13,6]
-        [13,6], [12,6], [11,6], [10,6], [9,6],
-        // Left along left arm bottom row (44..49)
-        [8,5], [8,4], [8,3], [8,2], [8,1], [8,0],
-        // Left tip (50..51)
-        [7,0], [6,0]
+    /* ==================== BOARD GEOMETRY ==================== */
+    const BoardSpec = {
+      ORDER: ['red', 'green', 'blue', 'yellow'],
+      NAMES_UPPER: { red: 'RED PLAYER', green: 'GREEN PLAYER', blue: 'BLUE PLAYER', yellow: 'YELLOW PLAYER' },
+      HEX: { red: '#ef4444', green: '#10b981', blue: '#2563eb', yellow: '#eab308' },
+      MAIN_PATH: [
+        [6,1],[6,2],[6,3],[6,4],[6,5],
+        [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+        [0,7],[0,8],
+        [1,8],[2,8],[3,8],[4,8],[5,8],
+        [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+        [7,14],[8,14],
+        [8,13],[8,12],[8,11],[8,10],[8,9],
+        [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+        [14,7],[14,6],
+        [13,6],[12,6],[11,6],[10,6],[9,6],
+        [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+        [7,0],[6,0]
       ],
-      START_OFFSETS: {
-        red: 0,
-        green: 13,
-        blue: 26,
-        yellow: 39
+      START_AT: { red: 0, green: 13, blue: 26, yellow: 39 },
+      SAFE_CELLS: new Set([0, 8, 13, 21, 26, 34, 39, 47]),
+      LANES: {
+        red:    [[7,1],[7,2],[7,3],[7,4],[7,5],[7,6.2]],
+        green:  [[1,7],[2,7],[3,7],[4,7],[5,7],[6.2,7]],
+        blue:   [[7,13],[7,12],[7,11],[7,10],[7,9],[7,7.8]],
+        yellow: [[13,7],[12,7],[11,7],[10,7],[9,7],[7.8,7]]
       },
-      // Safe track indices: 4 starting squares + 4 star squares
-      SAFE_TRACK_INDICES: new Set([0, 8, 13, 21, 26, 34, 39, 47]),
-      // 5 home stretch cells + 1 final center point for each color
-      HOME_LANES: {
-        red:    [[7,1], [7,2], [7,3], [7,4], [7,5], [7, 6.2]],
-        green:  [[1,7], [2,7], [3,7], [4,7], [5,7], [6.2, 7]],
-        blue:   [[7,13], [7,12], [7,11], [7,10], [7,9], [7, 7.8]],
-        yellow: [[13,7], [12,7], [11,7], [10,7], [9,7], [7.8, 7]]
+      YARD_POS: {
+        red:    [[1.95,1.95],[1.95,3.05],[3.05,1.95],[3.05,3.05]],
+        green:  [[1.95,10.95],[1.95,12.05],[3.05,10.95],[3.05,12.05]],
+        yellow: [[10.95,1.95],[10.95,3.05],[12.05,1.95],[12.05,3.05]],
+        blue:   [[10.95,10.95],[10.95,12.05],[12.05,10.95],[12.05,12.05]]
       },
-      // Exact 2x2 yard center coordinates (in 0..14 cell units)
-      YARD_SLOTS: {
-        red:    [[1.95, 1.95], [1.95, 3.05], [3.05, 1.95], [3.05, 3.05]],
-        green:  [[1.95, 10.95], [1.95, 12.05], [3.05, 10.95], [3.05, 12.05]],
-        yellow: [[10.95, 1.95], [10.95, 3.05], [12.05, 1.95], [12.05, 3.05]],
-        blue:   [[10.95, 10.95], [10.95, 12.05], [12.05, 10.95], [12.05, 12.05]]
-      },
-      buildBoardDOM() {
-        const board = document.getElementById('ludo-board');
-        // Remove any previously generated cells
-        board.querySelectorAll('.cell').forEach(el => el.remove());
 
+      buildCells() {
+        const grid = document.getElementById('ludo-grid');
+        grid.querySelectorAll('.board-cell').forEach(e => e.remove());
         const frag = document.createDocumentFragment();
+
         for (let r = 0; r < 15; r++) {
           for (let c = 0; c < 15; c++) {
             const cell = document.createElement('div');
-            cell.className = 'cell';
+            cell.className = 'board-cell';
             cell.style.gridRow = r + 1;
             cell.style.gridColumn = c + 1;
 
-            // Color home stretches & starting cells
-            if (r === 7 && c >= 1 && c <= 5) cell.classList.add('path-red');
-            if (r === 6 && c === 1) cell.classList.add('path-red', 'start-cell');
+            if (r === 7 && c >= 1 && c <= 5) cell.classList.add('c-red');
+            if (r === 6 && c === 1) cell.classList.add('c-red', 'start-arrow');
 
-            if (c === 7 && r >= 1 && r <= 5) cell.classList.add('path-green');
-            if (r === 1 && c === 8) cell.classList.add('path-green', 'start-cell');
+            if (c === 7 && r >= 1 && r <= 5) cell.classList.add('c-green');
+            if (r === 1 && c === 8) cell.classList.add('c-green', 'start-arrow');
 
-            if (r === 7 && c >= 9 && c <= 13) cell.classList.add('path-blue');
-            if (r === 8 && c === 13) cell.classList.add('path-blue', 'start-cell');
+            if (r === 7 && c >= 9 && c <= 13) cell.classList.add('c-blue');
+            if (r === 8 && c === 13) cell.classList.add('c-blue', 'start-arrow');
 
-            if (c === 7 && r >= 9 && r <= 13) cell.classList.add('path-yellow');
-            if (r === 13 && c === 6) cell.classList.add('path-yellow', 'start-cell');
+            if (c === 7 && r >= 9 && r <= 13) cell.classList.add('c-yellow');
+            if (r === 13 && c === 6) cell.classList.add('c-yellow', 'start-arrow');
 
-            // Star safe cells
             if ((r === 2 && c === 6) || (r === 6 && c === 12) || (r === 12 && c === 8) || (r === 8 && c === 2)) {
               cell.classList.add('safe-star');
             }
-
             frag.appendChild(cell);
           }
         }
-        board.insertBefore(frag, board.firstChild);
+        grid.insertBefore(frag, grid.firstChild);
       },
-      // Convert step (-1 = yard, 0..50 = main track, 51..55 = home stretch, 56 = finished) to [row, col]
-      getGridCoord(color, step, tokenIndex) {
-        if (step === -1) {
-          return this.YARD_SLOTS[color][tokenIndex];
-        }
-        if (step >= 0 && step <= 50) {
-          const trackIdx = (this.START_OFFSETS[color] + step) % 52;
-          return this.MAIN_TRACK[trackIdx];
-        }
-        const laneIdx = Math.min(step - 51, 5);
-        return this.HOME_LANES[color][laneIdx];
+
+      coordFor(color, step, idx) {
+        if (step === -1) return this.YARD_POS[color][idx];
+        if (step >= 0 && step <= 50) return this.MAIN_PATH[(this.START_AT[color] + step) % 52];
+        return this.LANES[color][Math.min(step - 51, 5)];
       },
-      getGlobalTrackIndex(color, step) {
+
+      globalTrackIdx(color, step) {
         if (step < 0 || step > 50) return null;
-        return (this.START_OFFSETS[color] + step) % 52;
+        return (this.START_AT[color] + step) % 52;
       }
     };
 
-    /* ==========================================================================
-       4. SETUP CONTROLLER (2P / 3P / 4P & COMPUTER AI CONFIGURATION)
-       ========================================================================== */
-    const SetupController = {
-      mode: 'offline', // 'offline' | 'computer'
-      playerCount: 2,
-      difficulty: 'medium',
-      starterChoice: 'random', // 'random' | color
-      playerConfigs: [],
+    /* ==================== SETUP WIZARD (OFFLINE & COMPUTER) ==================== */
+    const SetupWizard = {
+      offlineCount: 2,
+      offlineStarter: 'random',
+      offlineEntries: [],
 
-      openOfflineSetup() {
-        AudioManager.play('click');
-        this.mode = 'offline';
-        document.getElementById('setup-screen-title').textContent = 'OFFLINE GAME SETUP';
-        document.getElementById('ai-difficulty-section').style.display = 'none';
-        this.setPlayerCount(2);
-        UI.showScreen('screen-setup');
+      aiLineup: '1h-1c',
+      aiLevel: 'medium',
+      aiEntries: [],
+
+      openOffline() {
+        AudioStudio.play('click');
+        this.chooseOfflineCount(2);
+        UI.showScreen('screen-player-count');
       },
 
-      openComputerSetup() {
-        AudioManager.play('click');
-        this.mode = 'computer';
-        document.getElementById('setup-screen-title').textContent = 'PLAY WITH COMPUTER';
-        document.getElementById('ai-difficulty-section').style.display = 'block';
-        this.setPlayerCount(2);
-        UI.showScreen('screen-setup');
-      },
-
-      setPlayerCount(count) {
-        this.playerCount = count;
-        document.querySelectorAll('#player-count-cards .select-card').forEach(card => {
-          card.classList.toggle('selected', Number(card.dataset.count) === count);
+      chooseOfflineCount(n) {
+        this.offlineCount = n;
+        document.querySelectorAll('#offline-count-grid .choice-card').forEach(card => {
+          card.classList.toggle('selected', Number(card.dataset.count) === n);
         });
 
-        // Traditional Ludo seat pairings:
-        // 2P: Opposite corners (Red vs Yellow)
-        // 3P: Red, Green, Yellow
-        // 4P: Red, Green, Blue, Yellow
-        const activeColors = count === 2
-          ? ['red', 'yellow']
-          : count === 3
-            ? ['red', 'green', 'yellow']
-            : ['red', 'green', 'blue', 'yellow'];
+        const colors = n === 2 ? ['red', 'yellow'] : n === 3 ? ['red', 'green', 'yellow'] : ['red', 'green', 'blue', 'yellow'];
+        const defaults = [ProfileManager.name || 'Player 1', 'Player 2', 'Player 3', 'Player 4'];
 
-        const guestName = GuestManager.profile ? GuestManager.profile.name : 'Player 1';
-
-        this.playerConfigs = activeColors.map((color, idx) => {
-          const isBot = this.mode === 'computer' && idx > 0;
-          const defaultName = idx === 0
-            ? guestName
-            : isBot
-              ? `Bot ${color.toUpperCase()}`
-              : `Player ${idx + 1}`;
-          return {
-            color,
-            name: defaultName,
-            isAI: isBot
-          };
-        });
-
-        this.starterChoice = 'random';
-        this.renderPlayerInputs();
-        this.renderStarterPills();
+        this.offlineEntries = colors.map((color, idx) => ({
+          color,
+          name: defaults[idx] || `Player ${idx + 1}`,
+          isAI: false
+        }));
+        this.offlineStarter = 'random';
       },
 
-      setDifficulty(diff) {
-        this.difficulty = diff;
-        document.querySelectorAll('#ai-difficulty-section .select-card').forEach(card => {
-          card.classList.toggle('selected', card.dataset.diff === diff);
-        });
+      goToNameSetup() {
+        AudioStudio.play('click');
+        this.renderOfflineNameInputs();
+        this.renderOfflineStarters();
+        UI.showScreen('screen-player-names');
       },
 
-      renderPlayerInputs() {
-        const container = document.getElementById('player-config-list');
-        container.innerHTML = '';
-        this.playerConfigs.forEach((p, idx) => {
-          const row = document.createElement('div');
-          row.className = 'player-row';
-          row.innerHTML = `
-            <div class="color-badge" style="background:${BoardLayout.COLOR_HEX[p.color]}; color:${p.color === 'yellow' ? '#090d16' : '#fff'};">
-              ${p.color.slice(0, 3).toUpperCase()}
-            </div>
-            <input type="text" class="player-input" maxlength="14" value="${p.name}"
-              oninput="SetupController.updatePlayerName(${idx}, this.value)" />
-            <span class="type-pill">${p.isAI ? '🤖 AI' : '👤 Human'}</span>
+      renderOfflineNameInputs() {
+        const wrap = document.getElementById('offline-name-rows');
+        wrap.innerHTML = '';
+        this.offlineEntries.forEach((p, idx) => {
+          const div = document.createElement('div');
+          div.className = 'name-row';
+          div.innerHTML = `
+            <div class="color-tag" style="background:${BoardSpec.HEX[p.color]};">${p.color.toUpperCase()}</div>
+            <input type="text" class="text-input" maxlength="14" value="${p.name}"
+              oninput="SetupWizard.onOfflineNameEdit(${idx}, this.value)" />
+            <span class="role-badge">HUMAN</span>
           `;
-          container.appendChild(row);
+          wrap.appendChild(div);
         });
       },
 
-      updatePlayerName(idx, val) {
-        const clean = val.trim();
-        this.playerConfigs[idx].name = clean || `Player ${idx + 1}`;
-        this.renderStarterPills();
+      onOfflineNameEdit(idx, val) {
+        this.offlineEntries[idx].name = val.trim() || `Player ${idx + 1}`;
+        this.renderOfflineStarters();
       },
 
-      renderStarterPills() {
-        const box = document.getElementById('starter-pills');
+      renderOfflineStarters() {
+        const box = document.getElementById('offline-starter-chips');
         box.innerHTML = '';
 
-        const randBtn = document.createElement('button');
-        randBtn.className = `starter-pill ${this.starterChoice === 'random' ? 'active' : ''}`;
-        randBtn.textContent = '🎲 Fair Random';
-        randBtn.onclick = () => { this.starterChoice = 'random'; this.renderStarterPills(); };
-        box.appendChild(randBtn);
+        const rnd = document.createElement('button');
+        rnd.className = `starter-chip ${this.offlineStarter === 'random' ? 'active' : ''}`;
+        rnd.textContent = '🎲 Random Starter';
+        rnd.onclick = () => { this.offlineStarter = 'random'; this.renderOfflineStarters(); };
+        box.appendChild(rnd);
 
-        this.playerConfigs.forEach(p => {
-          const btn = document.createElement('button');
-          btn.className = `starter-pill ${this.starterChoice === p.color ? 'active' : ''}`;
-          btn.textContent = p.name;
-          btn.onclick = () => { this.starterChoice = p.color; this.renderStarterPills(); };
-          box.appendChild(btn);
+        this.offlineEntries.forEach(p => {
+          const b = document.createElement('button');
+          b.className = `starter-chip ${this.offlineStarter === p.color ? 'active' : ''}`;
+          b.textContent = `${p.name} (${p.color.toUpperCase()})`;
+          b.onclick = () => { this.offlineStarter = p.color; this.renderOfflineStarters(); };
+          box.appendChild(b);
         });
       },
 
-      startGame() {
-        AudioManager.play('click');
-        const players = this.playerConfigs.map(p => ({
+      launchOfflineGame() {
+        AudioStudio.play('click');
+        const players = this.offlineEntries.map(p => ({
           color: p.color,
           name: p.name,
-          isAI: p.isAI,
-          difficulty: this.difficulty,
-          tokens: [-1, -1, -1, -1], // -1 = home yard, 0..55 = path, 56 = finished
-          stats: { rolls: 0, sixes: 0, captures: 0, lost: 0 }
+          isAI: false,
+          difficulty: this.aiLevel,
+          tokens: [-1, -1, -1, -1],
+          stats: { rolls: 0, sixes: 0, captures: 0 }
         }));
 
         let startIdx = 0;
-        if (this.starterChoice === 'random') {
+        if (this.offlineStarter === 'random') {
           startIdx = Math.floor(Math.random() * players.length);
         } else {
-          const found = players.findIndex(p => p.color === this.starterChoice);
+          const found = players.findIndex(p => p.color === this.offlineStarter);
           startIdx = found >= 0 ? found : 0;
         }
 
-        GameEngine.initMatch({
-          mode: this.mode,
-          difficulty: this.difficulty,
+        GameEngine.startNewMatch({
+          mode: 'offline',
+          difficulty: this.aiLevel,
           players,
-          currentTurnIdx: startIdx
+          startIdx
+        });
+      },
+
+      openComputer() {
+        AudioStudio.play('click');
+        this.chooseAILineup('1h-1c');
+        this.chooseAILevel('medium');
+        UI.showScreen('screen-computer-setup');
+      },
+
+      chooseAILineup(lineup) {
+        this.aiLineup = lineup;
+        document.querySelectorAll('#ai-lineup-grid .choice-card').forEach(c => {
+          c.classList.toggle('selected', c.dataset.lineup === lineup);
+        });
+
+        const baseHuman = ProfileManager.name || 'Player 1';
+        if (lineup === '1h-1c') {
+          this.aiEntries = [
+            { color: 'red', name: baseHuman, isAI: false },
+            { color: 'yellow', name: 'COMPUTER', isAI: true }
+          ];
+        } else if (lineup === '1h-3c') {
+          this.aiEntries = [
+            { color: 'red', name: baseHuman, isAI: false },
+            { color: 'green', name: 'COMPUTER', isAI: true },
+            { color: 'blue', name: 'COMPUTER', isAI: true },
+            { color: 'yellow', name: 'COMPUTER', isAI: true }
+          ];
+        } else {
+          this.aiEntries = [
+            { color: 'red', name: baseHuman, isAI: false },
+            { color: 'green', name: 'Player 2', isAI: false },
+            { color: 'blue', name: 'COMPUTER', isAI: true },
+            { color: 'yellow', name: 'COMPUTER', isAI: true }
+          ];
+        }
+        this.renderAINameRows();
+      },
+
+      chooseAILevel(lvl) {
+        this.aiLevel = lvl;
+        document.querySelectorAll('#ai-level-grid .choice-card').forEach(c => {
+          c.classList.toggle('selected', c.dataset.level === lvl);
+        });
+      },
+
+      renderAINameRows() {
+        const box = document.getElementById('ai-name-rows');
+        box.innerHTML = '';
+        this.aiEntries.forEach((p, idx) => {
+          const row = document.createElement('div');
+          row.className = 'name-row';
+          row.innerHTML = `
+            <div class="color-tag" style="background:${BoardSpec.HEX[p.color]};">${p.color.toUpperCase()}</div>
+            <input type="text" class="text-input" maxlength="14" value="${p.name}"
+              oninput="SetupWizard.aiEntries[${idx}].name = this.value.trim() || '${p.isAI ? 'COMPUTER' : `Player ${idx + 1}`}'" />
+            <span class="role-badge">${p.isAI ? 'COMPUTER' : 'HUMAN'}</span>
+          `;
+          box.appendChild(row);
+        });
+      },
+
+      launchComputerGame() {
+        AudioStudio.play('click');
+        const players = this.aiEntries.map(p => ({
+          color: p.color,
+          name: p.name,
+          isAI: p.isAI,
+          difficulty: this.aiLevel,
+          tokens: [-1, -1, -1, -1],
+          stats: { rolls: 0, sixes: 0, captures: 0 }
+        }));
+
+        GameEngine.startNewMatch({
+          mode: 'computer',
+          difficulty: this.aiLevel,
+          players,
+          startIdx: 0
         });
       }
     };
 
-    /* ==========================================================================
-       5. CORE LUDO GAME ENGINE & AI TACTICAL BRAIN
-       ========================================================================== */
+    /* ==================== GAME ENGINE & AI ==================== */
     const GameEngine = {
       state: null,
-      isAnimating: false,
-      isPaused: false,
+      busy: false,
+      paused: false,
       aiTimer: null,
+      lastResultRecord: null,
 
-      // Dice face pip maps (3x3 grid indices 0..8)
-      DICE_PIPS: {
+      PIPS: {
         1: [4],
         2: [2, 6],
         3: [2, 4, 6],
@@ -2103,282 +2289,267 @@
         6: [0, 2, 3, 5, 6, 8]
       },
 
-      initMatch(config) {
+      startNewMatch(cfg) {
         clearTimeout(this.aiTimer);
-        this.isAnimating = false;
-        this.isPaused = false;
+        CelebrationFX.stop();
+        this.busy = false;
+        this.paused = false;
 
         this.state = {
-          mode: config.mode,
-          difficulty: config.difficulty,
-          players: config.players,
-          currentTurnIdx: config.currentTurnIdx,
-          phase: 'WAIT_ROLL', // 'WAIT_ROLL' | 'SELECT_TOKEN' | 'GAME_OVER'
-          diceValue: 1,
-          consecutiveSixes: 0,
-          validTokenIndices: [],
+          mode: cfg.mode,
+          difficulty: cfg.difficulty,
+          players: cfg.players,
+          turnIdx: cfg.startIdx,
+          phase: 'ROLL', // 'ROLL' | 'PICK_TOKEN' | 'FINISHED'
+          dice: 1,
+          sixStreak: 0,
+          movable: [],
           startedAt: Date.now()
         };
 
-        this.saveState();
+        this.persist();
         UI.showScreen('screen-game');
         this.renderAll();
 
-        const starter = this.getCurrentPlayer();
-        this.setStatus(`${starter.name} (${starter.color.toUpperCase()}) starts first! Roll the dice.`);
-        this.scheduleAIIfNeeded();
+        const cur = this.currentPlayer();
+        this.setActionBanner(`${cur.name} (${cur.color.toUpperCase()}) starts! ${cur.isAI ? "COMPUTER'S TURN" : "YOUR TURN"} — Roll the dice.`);
+        this.queueAI();
       },
 
-      resumeSavedMatch() {
-        const saved = StorageManager.get(StorageManager.KEYS.SAVE_STATE);
-        if (!saved || !saved.players || saved.phase === 'GAME_OVER') return;
-        AudioManager.play('click');
+      resumeMatch() {
+        const saved = Store.read(Store.KEYS.MATCH);
+        if (!saved || !saved.players || saved.phase === 'FINISHED') return;
+        AudioStudio.play('click');
         this.state = saved;
-        this.isAnimating = false;
-        this.isPaused = false;
+        this.busy = false;
+        this.paused = false;
         UI.showScreen('screen-game');
         this.renderAll();
-        const cur = this.getCurrentPlayer();
-        this.setStatus(`Match resumed! ${cur.name}'s turn.`);
-        this.scheduleAIIfNeeded();
+        const cur = this.currentPlayer();
+        this.setActionBanner(`Resumed match — ${cur.name}'s turn.`);
+        this.queueAI();
       },
 
-      playAgain() {
+      replaySameSetup() {
         if (!this.state) return;
-        const resetPlayers = this.state.players.map(p => ({
+        const freshPlayers = this.state.players.map(p => ({
           ...p,
           tokens: [-1, -1, -1, -1],
-          stats: { rolls: 0, sixes: 0, captures: 0, lost: 0 }
+          stats: { rolls: 0, sixes: 0, captures: 0 }
         }));
-        const startIdx = Math.floor(Math.random() * resetPlayers.length);
-        this.initMatch({
+        const nextStart = (this.state.turnIdx + 1) % freshPlayers.length;
+        this.startNewMatch({
           mode: this.state.mode,
           difficulty: this.state.difficulty,
-          players: resetPlayers,
-          currentTurnIdx: startIdx
+          players: freshPlayers,
+          startIdx: nextStart
         });
       },
 
-      saveState() {
+      persist() {
         if (!this.state) return;
-        if (this.state.phase === 'GAME_OVER') {
-          StorageManager.remove(StorageManager.KEYS.SAVE_STATE);
+        if (this.state.phase === 'FINISHED') {
+          Store.remove(Store.KEYS.MATCH);
         } else {
-          StorageManager.set(StorageManager.KEYS.SAVE_STATE, this.state);
+          Store.write(Store.KEYS.MATCH, this.state);
         }
-        UI.refreshResumeBanner();
+        UI.refreshResumeStrip();
       },
 
-      getCurrentPlayer() {
-        return this.state.players[this.state.currentTurnIdx];
+      currentPlayer() {
+        return this.state.players[this.state.turnIdx];
       },
 
-      setStatus(msg) {
-        document.getElementById('game-status-toast').textContent = msg;
+      setActionBanner(text) {
+        document.getElementById('action-prompt-bar').textContent = text;
       },
 
-      // Fair RNG 1..6
-      rollFairDie() {
+      rollDieValue() {
         if (window.crypto && window.crypto.getRandomValues) {
-          const arr = new Uint32Array(1);
-          window.crypto.getRandomValues(arr);
-          return (arr[0] % 6) + 1;
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          return (buf[0] % 6) + 1;
         }
         return Math.floor(Math.random() * 6) + 1;
       },
 
-      handleDiceClick() {
-        if (!this.state || this.isAnimating || this.isPaused) return;
-        if (this.state.phase !== 'WAIT_ROLL') return;
-        const player = this.getCurrentPlayer();
-        if (player.isAI) return; // Prevent human tapping during AI turn
-        this.executeDiceRoll();
+      onDicePressed() {
+        AudioStudio.unlock();
+        if (!this.state || this.busy || this.paused) return;
+        if (this.state.phase !== 'ROLL') return;
+        if (this.currentPlayer().isAI) return;
+        this.performRoll();
       },
 
-      async executeDiceRoll() {
-        if (this.isAnimating || this.isPaused || this.state.phase !== 'WAIT_ROLL') return;
-        this.isAnimating = true;
+      async performRoll() {
+        if (this.busy || this.paused || this.state.phase !== 'ROLL') return;
+        this.busy = true;
 
-        const player = this.getCurrentPlayer();
-        const result = this.rollFairDie();
+        const player = this.currentPlayer();
+        const rolled = this.rollDieValue();
         player.stats.rolls += 1;
-        if (result === 6) player.stats.sixes += 1;
+        if (rolled === 6) player.stats.sixes += 1;
 
-        const diceEl = document.getElementById('dice-3d');
-        diceEl.classList.remove('ready-glow');
-        if (SettingsManager.config.animations) {
-          diceEl.classList.add('rolling');
+        const diceEl = document.getElementById('dice-box');
+        diceEl.classList.remove('inviting');
+        if (AudioStudio.settings.animations) diceEl.classList.add('spinning');
+
+        const spins = AudioStudio.settings.animations ? 6 : 1;
+        for (let i = 0; i < spins; i++) {
+          AudioStudio.play('diceRoll');
+          this.renderDice(1 + ((i + rolled) % 6));
+          await this.wait(AudioStudio.settings.animations ? 70 : 15);
         }
 
-        // Play rolling ticks & cycle faces
-        const ticks = SettingsManager.config.animations ? 6 : 1;
-        for (let i = 0; i < ticks; i++) {
-          AudioManager.play('dice');
-          this.renderDiceFace((i % 6) + 1);
-          await this.sleep(SettingsManager.config.animations ? 75 : 20);
-        }
+        diceEl.classList.remove('spinning');
+        AudioStudio.play('diceLand');
+        this.state.dice = rolled;
+        this.renderDice(rolled);
 
-        diceEl.classList.remove('rolling');
-        this.state.diceValue = result;
-        this.renderDiceFace(result);
-
-        if (result === 6) {
-          AudioManager.play('six');
-          AudioManager.vibrate(45);
-          this.state.consecutiveSixes += 1;
+        if (rolled === 6) {
+          this.state.sixStreak += 1;
+          AudioStudio.vibrate(40);
         } else {
-          this.state.consecutiveSixes = 0;
+          this.state.sixStreak = 0;
         }
 
-        // Check Triple-6 Rule
-        if (SettingsManager.config.threeSixesRule && this.state.consecutiveSixes >= 3) {
-          this.setStatus(`⚠️ Triple 6! ${player.name}'s turn is forfeited!`);
-          this.renderHUD();
-          await this.sleep(1050);
-          this.isAnimating = false;
-          this.advanceToNextPlayer();
+        this.renderStatusHeader();
+
+        if (this.state.sixStreak >= 3) {
+          this.setActionBanner(`Three 6s in a row! ${player.name}'s turn ends.`);
+          await this.wait(950);
+          this.busy = false;
+          this.passTurn();
           return;
         }
 
-        // Determine valid moves
-        const validMoves = this.getValidMoves(player, result);
-        this.state.validTokenIndices = validMoves;
+        const legal = this.getLegalTokens(player, rolled);
+        this.state.movable = legal;
 
-        if (validMoves.length === 0) {
-          this.setStatus(`${player.name} rolled ${result} — No legal moves available.`);
-          this.renderHUD();
-          await this.sleep(950);
-          this.isAnimating = false;
-          if (result === 6) {
-            this.state.phase = 'WAIT_ROLL';
-            this.setStatus(`${player.name} rolled 6! Roll again.`);
-            this.saveState();
-            this.renderHUD();
-            this.scheduleAIIfNeeded();
+        if (legal.length === 0) {
+          this.setActionBanner(`${player.name} rolled ${rolled} — No valid moves.`);
+          await this.wait(850);
+          this.busy = false;
+          if (rolled === 6) {
+            AudioStudio.play('extraTurn');
+            this.state.phase = 'ROLL';
+            this.persist();
+            this.renderAll();
+            this.setActionBanner(`Extra turn for ${player.name} on a 6! Roll again.`);
+            this.queueAI();
           } else {
-            this.advanceToNextPlayer();
+            this.passTurn();
           }
           return;
         }
 
-        // Bounce all 4 tokens inside home if player rolled 6 with all tokens in yard
-        if (result === 6 && player.tokens.every(t => t === -1)) {
-          document.querySelectorAll(`.token.${player.color}`).forEach(el => {
-            el.classList.add('celebrate-six');
-            setTimeout(() => el.classList.remove('celebrate-six'), 1150);
+        if (rolled === 6 && player.tokens.every(t => t === -1)) {
+          document.querySelectorAll(`.game-token.${player.color}`).forEach(el => {
+            el.classList.add('six-bounce');
+            setTimeout(() => el.classList.remove('six-bounce'), 1050);
           });
         }
 
-        this.state.phase = 'SELECT_TOKEN';
-        this.saveState();
+        this.state.phase = 'PICK_TOKEN';
+        this.persist();
         this.renderAll();
-        this.isAnimating = false;
+        this.busy = false;
 
-        // Auto-move if only 1 distinct option exists or AI turn
         if (player.isAI) {
-          this.setStatus(`${player.name} (AI) rolled ${result}...`);
+          this.setActionBanner(`COMPUTER rolled ${rolled} — Choosing a token...`);
           this.aiTimer = setTimeout(() => {
-            const chosenIdx = AIEngine.chooseBestToken(this.state, player, validMoves, result);
-            this.moveToken(chosenIdx);
+            const pick = BotBrain.pickToken(this.state, player, legal, rolled);
+            this.setActionBanner(`COMPUTER selected token #${pick + 1} for roll ${rolled}.`);
+            setTimeout(() => this.moveToken(pick), 280);
           }, 520);
         } else {
-          // Check if all valid tokens are in identical position (e.g. all 4 in home yard)
-          const uniquePositions = new Set(validMoves.map(idx => player.tokens[idx]));
-          if (validMoves.length === 1 || uniquePositions.size === 1) {
-            this.setStatus(`${player.name} rolled ${result} — Moving token...`);
-            await this.sleep(360);
-            this.moveToken(validMoves[0]);
+          const distinctSteps = new Set(legal.map(i => player.tokens[i]));
+          if (legal.length === 1 || distinctSteps.size === 1) {
+            this.setActionBanner(`${player.name} rolled ${rolled} — Moving token...`);
+            await this.wait(320);
+            this.moveToken(legal[0]);
           } else {
-            this.setStatus(`${player.name} rolled ${result}! Tap a glowing token to move.`);
+            this.setActionBanner(`${player.name}: Dice Result: ${rolled} — Choose a token to move.`);
           }
         }
       },
 
-      getValidMoves(player, diceVal) {
-        const moves = [];
+      getLegalTokens(player, diceVal) {
+        const res = [];
         player.tokens.forEach((step, idx) => {
-          if (step === 56) return; // Already finished
+          if (step === 56) return;
           if (step === -1) {
-            if (diceVal === 6) moves.push(idx);
+            if (diceVal === 6) res.push(idx);
           } else if (step + diceVal <= 56) {
-            moves.push(idx);
+            res.push(idx);
           }
         });
-        return moves;
+        return res;
       },
 
-      handleTokenClick(color, tokenIdx) {
-        if (!this.state || this.isAnimating || this.isPaused) return;
-        if (this.state.phase !== 'SELECT_TOKEN') return;
-        const player = this.getCurrentPlayer();
-        if (player.isAI || player.color !== color) return;
-        if (!this.state.validTokenIndices.includes(tokenIdx)) return;
-
-        this.moveToken(tokenIdx);
+      onTokenPressed(color, idx) {
+        AudioStudio.unlock();
+        if (!this.state || this.busy || this.paused) return;
+        if (this.state.phase !== 'PICK_TOKEN') return;
+        const cur = this.currentPlayer();
+        if (cur.isAI || cur.color !== color) return;
+        if (!this.state.movable.includes(idx)) return;
+        this.moveToken(idx);
       },
 
-      async moveToken(tokenIdx) {
-        if (this.isAnimating || this.isPaused) return;
-        const player = this.getCurrentPlayer();
-        if (!this.state.validTokenIndices.includes(tokenIdx)) return;
+      async moveToken(idx) {
+        if (this.busy || this.paused) return;
+        const player = this.currentPlayer();
+        if (!this.state.movable.includes(idx)) return;
 
-        this.isAnimating = true;
-        this.state.validTokenIndices = [];
-        const diceVal = this.state.diceValue;
-        const currentStep = player.tokens[tokenIdx];
+        this.busy = true;
+        this.state.movable = [];
+        const steps = this.state.dice;
+        const prev = player.tokens[idx];
 
-        let bonusTurn = (diceVal === 6);
-        let reachedCenter = false;
-        let capturedOpponent = false;
+        let gotExtraTurn = (steps === 6);
+        let didCapture = false;
+        let reachedFinish = false;
 
-        if (currentStep === -1 && diceVal === 6) {
-          // Deploy from home yard to start cell (step 0)
-          player.tokens[tokenIdx] = 0;
-          AudioManager.play('step');
+        if (prev === -1 && steps === 6) {
+          player.tokens[idx] = 0;
+          AudioStudio.play('step');
           this.renderTokens();
-          await this.sleep(SettingsManager.config.animations ? 220 : 40);
-          this.setStatus(`${player.name} deployed a token onto the board!`);
+          await this.wait(AudioStudio.settings.animations ? 200 : 30);
+          this.setActionBanner(`${player.name} brought a token out onto the start cell!`);
         } else {
-          // Step-by-step cell animation
-          for (let s = 1; s <= diceVal; s++) {
-            player.tokens[tokenIdx] += 1;
-            AudioManager.play('step');
+          for (let s = 1; s <= steps; s++) {
+            player.tokens[idx] += 1;
+            AudioStudio.play('step');
             this.renderTokens();
-            await this.sleep(SettingsManager.config.animations ? 155 : 25);
+            await this.wait(AudioStudio.settings.animations ? 150 : 25);
           }
         }
 
-        const finalStep = player.tokens[tokenIdx];
+        const nowStep = player.tokens[idx];
 
-        // Check if token reached central finishing triangle (step 56)
-        if (finalStep === 56) {
-          reachedCenter = true;
-          bonusTurn = true;
-          AudioManager.play('home');
-          AudioManager.vibrate(60);
-          this.setStatus(`🎯 ${player.name}'s token reached the Royal Center! Bonus roll!`);
-        } else if (finalStep >= 0 && finalStep <= 50) {
-          // Check Capture on main perimeter
-          const trackIdx = BoardLayout.getGlobalTrackIndex(player.color, finalStep);
-          const isSafe = BoardLayout.SAFE_TRACK_INDICES.has(trackIdx);
-
-          if (!isSafe) {
+        if (nowStep === 56) {
+          reachedFinish = true;
+          gotExtraTurn = true;
+          AudioStudio.play('homeIn');
+          AudioStudio.vibrate(55);
+          this.setActionBanner(`${player.name}'s token reached home! Extra turn!`);
+        } else if (nowStep >= 0 && nowStep <= 50) {
+          const gIdx = BoardSpec.globalTrackIdx(player.color, nowStep);
+          if (!BoardSpec.SAFE_CELLS.has(gIdx)) {
             for (const opp of this.state.players) {
               if (opp.color === player.color) continue;
               for (let t = 0; t < 4; t++) {
-                const oppStep = opp.tokens[t];
-                if (oppStep >= 0 && oppStep <= 50) {
-                  const oppTrackIdx = BoardLayout.getGlobalTrackIndex(opp.color, oppStep);
-                  if (oppTrackIdx === trackIdx) {
-                    // Capture! Send opponent token back to yard (-1)
+                const oStep = opp.tokens[t];
+                if (oStep >= 0 && oStep <= 50) {
+                  if (BoardSpec.globalTrackIdx(opp.color, oStep) === gIdx) {
                     opp.tokens[t] = -1;
                     player.stats.captures += 1;
-                    opp.stats.lost += 1;
-                    capturedOpponent = true;
-                    if (SettingsManager.config.captureBonus) bonusTurn = true;
-                    AudioManager.play('capture');
-                    AudioManager.vibrate([50, 40, 80]);
-                    this.setStatus(`💥 ${player.name} captured ${opp.name}'s token!`);
+                    didCapture = true;
+                    gotExtraTurn = true;
+                    AudioStudio.play('capture');
+                    AudioStudio.vibrate([45, 35, 70]);
+                    this.setActionBanner(`Captured ${opp.name}'s token! Extra turn for ${player.name}!`);
                   }
                 }
               }
@@ -2386,425 +2557,528 @@
           }
         }
 
-        this.renderTokens();
-        this.renderPods();
+        this.renderAll();
 
-        // Check Win Condition (all 4 tokens at step 56)
         if (player.tokens.every(s => s === 56)) {
-          this.state.phase = 'GAME_OVER';
-          this.saveState();
-          this.isAnimating = false;
-          AudioManager.play('win');
-          AudioManager.vibrate([80, 50, 120]);
-          UI.showWinnerScreen(player, this.state);
+          this.state.phase = 'FINISHED';
+          this.persist();
+          this.busy = false;
+          AudioStudio.play('win');
+          AudioStudio.vibrate([80, 40, 120]);
+          this.finishMatch(player);
           return;
         }
 
-        await this.sleep(320);
-        this.isAnimating = false;
+        await this.wait(280);
+        this.busy = false;
 
-        if (bonusTurn) {
-          this.state.phase = 'WAIT_ROLL';
-          if (!capturedOpponent && !reachedCenter) {
-            this.setStatus(`🎲 Bonus Roll! ${player.name} rolls again.`);
+        if (gotExtraTurn) {
+          AudioStudio.play('extraTurn');
+          this.state.phase = 'ROLL';
+          this.persist();
+          this.renderAll();
+          if (!didCapture && !reachedFinish) {
+            this.setActionBanner(`Extra turn for ${player.name}! Roll again.`);
           }
-          this.saveState();
-          this.renderHUD();
-          this.scheduleAIIfNeeded();
+          this.queueAI();
         } else {
-          this.advanceToNextPlayer();
+          this.passTurn();
         }
       },
 
-      advanceToNextPlayer() {
-        this.state.consecutiveSixes = 0;
-        this.state.validTokenIndices = [];
-        this.state.phase = 'WAIT_ROLL';
-        this.state.currentTurnIdx = (this.state.currentTurnIdx + 1) % this.state.players.length;
-
-        const nextPlayer = this.getCurrentPlayer();
-        this.setStatus(`👉 ${nextPlayer.name}'s Turn (${nextPlayer.color.toUpperCase()})`);
-        this.saveState();
+      passTurn() {
+        this.state.sixStreak = 0;
+        this.state.movable = [];
+        this.state.phase = 'ROLL';
+        this.state.turnIdx = (this.state.turnIdx + 1) % this.state.players.length;
+        AudioStudio.play('turnChange');
+        this.persist();
         this.renderAll();
-        this.scheduleAIIfNeeded();
+
+        const next = this.currentPlayer();
+        this.setActionBanner(`${next.name}'s Turn (${next.color.toUpperCase()}) — ${next.isAI ? "COMPUTER'S TURN" : "YOUR TURN"}.`);
+        this.queueAI();
       },
 
-      scheduleAIIfNeeded() {
+      queueAI() {
         clearTimeout(this.aiTimer);
-        if (!this.state || this.isPaused || this.state.phase !== 'WAIT_ROLL') return;
-        const player = this.getCurrentPlayer();
-        if (player.isAI) {
+        if (!this.state || this.paused || this.state.phase !== 'ROLL') return;
+        const p = this.currentPlayer();
+        if (p.isAI) {
           this.aiTimer = setTimeout(() => {
-            if (!this.isPaused && this.state && this.state.phase === 'WAIT_ROLL') {
-              this.executeDiceRoll();
+            if (!this.paused && this.state && this.state.phase === 'ROLL') {
+              this.performRoll();
             }
-          }, 680);
+          }, 620);
         }
       },
 
-      /* ---------------- RENDERING PIPELINE ---------------- */
+      finishMatch(winner) {
+        const durationSec = Math.max(1, Math.round((Date.now() - this.state.startedAt) / 1000));
+        const others = this.state.players
+          .filter(p => p.color !== winner.color)
+          .sort((a, b) => {
+            const diff = b.tokens.filter(x => x === 56).length - a.tokens.filter(x => x === 56).length;
+            if (diff !== 0) return diff;
+            return b.tokens.reduce((acc, v) => acc + Math.max(0, v), 0) - a.tokens.reduce((acc, v) => acc + Math.max(0, v), 0);
+          });
+
+        const standings = [
+          {
+            placeLabel: '1st Place — Winner',
+            finishedMatch: true,
+            player: winner
+          },
+          ...others.map((p, idx) => ({
+            placeLabel: `${idx + 2}${idx === 0 ? 'nd' : idx === 1 ? 'rd' : 'th'} Place — Active at Finish`,
+            finishedMatch: p.tokens.every(x => x === 56),
+            player: p
+          }))
+        ];
+
+        const record = {
+          id: `match_${Date.now()}`,
+          dateText: new Date().toLocaleString(),
+          mode: this.state.mode,
+          durationSec,
+          winnerName: winner.name,
+          winnerColor: winner.color,
+          standings: standings.map(s => ({
+            placeLabel: s.placeLabel,
+            name: s.player.name,
+            color: s.player.color,
+            isAI: s.player.isAI,
+            completedTokens: s.player.tokens.filter(x => x === 56).length,
+            rolls: s.player.stats.rolls,
+            captures: s.player.stats.captures
+          }))
+        };
+
+        this.lastResultRecord = record;
+        const hist = Store.read(Store.KEYS.HISTORY, []);
+        hist.unshift(record);
+        Store.write(Store.KEYS.HISTORY, hist.slice(0, 15));
+
+        ResultsScreen.renderWinnerAndResults(record);
+      },
+
+      /* ---------------- RENDERING ---------------- */
       renderAll() {
-        this.renderHUD();
-        this.renderPods();
-        this.renderDiceFace(this.state.diceValue);
+        this.renderStatusHeader();
+        this.renderActivePlayerCards();
+        this.renderDice(this.state.dice);
         this.renderTokens();
       },
 
-      renderHUD() {
-        const player = this.getCurrentPlayer();
-        const hex = BoardLayout.COLOR_HEX[player.color];
+      renderStatusHeader() {
+        const p = this.currentPlayer();
+        const hex = BoardSpec.HEX[p.color];
+        const spot = document.getElementById('status-spotlight');
+        spot.style.borderColor = hex;
 
-        const banner = document.getElementById('turn-banner');
-        banner.style.borderColor = hex;
-        banner.style.boxShadow = `0 0 18px ${hex}44`;
+        document.getElementById('status-color-dot').style.background = hex;
+        document.getElementById('status-turn-headline').textContent = `${p.name.toUpperCase()}'S TURN`;
+        document.getElementById('status-turn-subtag').textContent = p.isAI ? "COMPUTER'S TURN" : "YOUR TURN";
+        document.getElementById('status-color-label').textContent = BoardSpec.NAMES_UPPER[p.color];
+        document.getElementById('status-dice-readout').textContent = `Dice Result: ${this.state.dice}`;
 
-        const dot = document.getElementById('turn-color-dot');
-        dot.style.background = hex;
-        dot.style.color = hex;
+        const inYard = p.tokens.filter(s => s === -1).length;
+        const done = p.tokens.filter(s => s === 56).length;
+        document.getElementById('status-yard-home').textContent = `In Home: ${inYard} • Done: ${done}/4`;
 
-        document.getElementById('turn-player-name').textContent = `${player.name.toUpperCase()}'S TURN`;
-        document.getElementById('turn-sub-label').textContent =
-          this.state.phase === 'WAIT_ROLL'
-            ? (player.isAI ? 'Computer thinking...' : 'Tap dice to roll')
-            : 'Select a highlighted token';
-
-        const streakEl = document.getElementById('six-streak-badge');
-        if (this.state.consecutiveSixes > 0) {
-          streakEl.style.display = 'inline-block';
-          streakEl.textContent = `6×${this.state.consecutiveSixes}`;
-        } else {
-          streakEl.style.display = 'none';
-        }
-
-        // Home base glow
-        BoardLayout.COLORS.forEach(c => {
-          document.getElementById(`base-${c}`).classList.toggle('active-base', c === player.color);
+        const activeColors = new Set(this.state.players.map(pl => pl.color));
+        BoardSpec.ORDER.forEach(c => {
+          const yard = document.getElementById(`yard-${c}`);
+          yard.classList.toggle('dimmed', !activeColors.has(c));
+          yard.classList.toggle('current-yard', c === p.color);
         });
 
-        // Dice dock
-        document.getElementById('dock-player-label').textContent = player.name;
-        document.getElementById('dock-player-label').style.color = hex;
-
-        const canHumanRoll = !player.isAI && this.state.phase === 'WAIT_ROLL' && !this.isAnimating;
-        const rollBtn = document.getElementById('roll-action-btn');
-        const diceEl = document.getElementById('dice-3d');
-
-        rollBtn.disabled = !canHumanRoll;
-        diceEl.classList.toggle('ready-glow', canHumanRoll);
-        document.getElementById('dock-hint').textContent = canHumanRoll
-          ? 'Tap the dice to roll!'
-          : (player.isAI ? 'Computer playing...' : 'Move a glowing token');
+        const canRoll = !p.isAI && this.state.phase === 'ROLL' && !this.busy;
+        document.getElementById('btn-roll-dice').disabled = !canRoll;
+        document.getElementById('dice-box').classList.toggle('inviting', canRoll);
+        document.getElementById('dice-turn-owner').textContent = p.name;
+        document.getElementById('dice-move-hint').textContent = canRoll
+          ? 'Tap dice or ROLL'
+          : (this.state.phase === 'PICK_TOKEN' ? `Available moves: ${this.state.movable.length}` : 'Please wait...');
       },
 
-      renderPods() {
-        const activeColor = this.getCurrentPlayer().color;
-        const playerMap = {};
-        this.state.players.forEach(p => { playerMap[p.color] = p; });
+      renderActivePlayerCards() {
+        const strip = document.getElementById('active-players-strip');
+        strip.className = `active-players-strip cols-${this.state.players.length}`;
+        strip.innerHTML = '';
 
-        BoardLayout.COLORS.forEach(color => {
-          const pod = document.getElementById(`pod-${color}`);
-          const nameEl = document.getElementById(`pod-name-${color}`);
-          const scoreEl = document.getElementById(`pod-score-${color}`);
-          const tagEl = document.getElementById(`pod-tag-${color}`);
-          const p = playerMap[color];
+        const cur = this.currentPlayer();
+        this.state.players.forEach(p => {
+          const isTurn = p.color === cur.color;
+          const doneCount = p.tokens.filter(s => s === 56).length;
+          const card = document.createElement('div');
+          card.className = `player-slot-card ${isTurn ? 'is-turn' : ''}`;
+          if (isTurn) card.style.borderColor = BoardSpec.HEX[p.color];
 
-          pod.classList.remove('participating', 'active-turn');
-          pod.style.borderColor = 'rgba(255,255,255,0.08)';
-          pod.style.boxShadow = 'none';
+          const pipsHTML = p.tokens.map(step => {
+            const cls = step === 56 ? 'done' : (step >= 0 ? 'active-field' : '');
+            return `<span class="token-mini-pip ${cls}"></span>`;
+          }).join('');
 
-          if (!p) {
-            nameEl.textContent = color.toUpperCase();
-            scoreEl.textContent = 'Not in match';
-            tagEl.textContent = '';
-          } else {
-            pod.classList.add('participating');
-            nameEl.textContent = p.name;
-            const homeCount = p.tokens.filter(s => s === 56).length;
-            scoreEl.textContent = `Home: ${homeCount}/4`;
-            tagEl.textContent = p.isAI ? '🤖' : '👤';
-
-            if (color === activeColor) {
-              pod.classList.add('active-turn');
-              const hex = BoardLayout.COLOR_HEX[color];
-              pod.style.borderColor = hex;
-              pod.style.boxShadow = `0 0 16px ${hex}55`;
-            }
-          }
+          card.innerHTML = `
+            <div class="slot-left">
+              <div class="slot-avatar" style="background:${BoardSpec.HEX[p.color]};">${p.name.charAt(0).toUpperCase()}</div>
+              <div style="min-width:0;">
+                <div class="slot-name">${p.name}</div>
+                <div class="slot-pips">${pipsHTML}</div>
+              </div>
+            </div>
+            <div style="text-align:right; flex-shrink:0;">
+              <div style="font-size:0.72rem; font-weight:800; color:${BoardSpec.HEX[p.color]};">${p.color.toUpperCase()}</div>
+              <div style="font-size:0.7rem; color:var(--text-muted); font-weight:700;">${doneCount}/4 Done</div>
+            </div>
+          `;
+          strip.appendChild(card);
         });
       },
 
-      renderDiceFace(val) {
-        const activePips = this.DICE_PIPS[val] || [4];
+      renderDice(val) {
+        const active = this.PIPS[val] || [4];
         for (let i = 0; i < 9; i++) {
-          const pip = document.getElementById(`pip-${i}`);
-          const show = activePips.includes(i);
-          pip.classList.toggle('show', show);
-          pip.classList.toggle('ace', show && (val === 1 || val === 6));
+          const el = document.getElementById(`dp-${i}`);
+          const on = active.includes(i);
+          el.classList.toggle('on', on);
+          el.classList.toggle('red-dot', on && (val === 1 || val === 6));
         }
       },
 
       renderTokens() {
-        const layer = document.getElementById('tokens-layer');
+        const layer = document.getElementById('tokens-overlay');
         layer.innerHTML = '';
+        const cur = this.currentPlayer();
 
-        const currentPlayer = this.getCurrentPlayer();
-
-        // Group tokens sharing identical board coordinates so they neatly fan out without overlap
-        const occupancy = {};
+        const groups = {};
         this.state.players.forEach(p => {
           p.tokens.forEach((step, idx) => {
-            const [r, c] = BoardLayout.getGridCoord(p.color, step, idx);
+            const [r, c] = BoardSpec.coordFor(p.color, step, idx);
             const key = `${r.toFixed(1)},${c.toFixed(1)}`;
-            if (!occupancy[key]) occupancy[key] = [];
-            occupancy[key].push({ player: p, idx, step, r, c });
+            if (!groups[key]) groups[key] = [];
+            groups[key].push({ p, idx, step, r, c });
           });
         });
 
-        Object.values(occupancy).forEach(group => {
-          group.forEach((item, stackIdx) => {
-            const { player, idx, step, r, c } = item;
+        Object.values(groups).forEach(list => {
+          list.forEach((item, i) => {
+            const { p, idx, step, r, c } = item;
             const el = document.createElement('div');
-            el.className = `token ${player.color}`;
+            el.className = `game-token ${p.color}`;
+            if (step === 56) el.classList.add('finished-piece');
 
-            if (step === 56) {
-              el.classList.add('finished-token');
+            const movableNow =
+              !p.isAI &&
+              p.color === cur.color &&
+              this.state.phase === 'PICK_TOKEN' &&
+              this.state.movable.includes(idx);
+
+            if (movableNow) el.classList.add('can-move');
+
+            let dx = 0, dy = 0;
+            if (list.length > 1 && step !== -1) {
+              const ang = (i / list.length) * Math.PI * 2;
+              dx = Math.cos(ang) * 1.1;
+              dy = Math.sin(ang) * 1.1;
             }
 
-            const isSelectable =
-              !player.isAI &&
-              player.color === currentPlayer.color &&
-              this.state.phase === 'SELECT_TOKEN' &&
-              this.state.validTokenIndices.includes(idx);
-
-            if (isSelectable) {
-              el.classList.add('selectable');
-            }
-
-            // Slight offset if multiple tokens occupy the same cell
-            let offsetX = 0;
-            let offsetY = 0;
-            if (group.length > 1 && step !== -1) {
-              const angle = (stackIdx / group.length) * Math.PI * 2;
-              offsetX = Math.cos(angle) * 1.15;
-              offsetY = Math.sin(angle) * 1.15;
-            }
-
-            const leftPct = ((c + 0.5) / 15) * 100 + offsetX;
-            const topPct = ((r + 0.5) / 15) * 100 + offsetY;
-
-            el.style.left = `${leftPct}%`;
-            el.style.top = `${topPct}%`;
-            el.style.zIndex = isSelectable ? 30 : 10 + stackIdx;
-
-            el.onclick = () => this.handleTokenClick(player.color, idx);
+            el.style.left = `${((c + 0.5) / 15) * 100 + dx}%`;
+            el.style.top = `${((r + 0.5) / 15) * 100 + dy}%`;
+            el.style.zIndex = movableNow ? 30 : 10 + i;
+            el.onclick = () => this.onTokenPressed(p.color, idx);
             layer.appendChild(el);
           });
         });
       },
 
-      sleep(ms) {
-        return new Promise(resolve => setTimeout(resolve, ms));
+      wait(ms) {
+        return new Promise(r => setTimeout(r, ms));
       }
     };
 
-    /* ==========================================================================
-       6. TACTICAL AI ENGINE (EASY / MEDIUM / HARD)
-       ========================================================================== */
-    const AIEngine = {
-      chooseBestToken(state, aiPlayer, validIndices, diceVal) {
-        if (validIndices.length === 1) return validIndices[0];
-        if (aiPlayer.difficulty === 'easy') {
-          return validIndices[Math.floor(Math.random() * validIndices.length)];
+    const BotBrain = {
+      pickToken(state, bot, legal, diceVal) {
+        if (legal.length === 1) return legal[0];
+        if (bot.difficulty === 'easy') {
+          return legal[Math.floor(Math.random() * legal.length)];
         }
 
-        let bestIdx = validIndices[0];
-        let bestScore = -9999;
+        let best = legal[0];
+        let bestScore = -1e6;
 
-        validIndices.forEach(idx => {
-          const curStep = aiPlayer.tokens[idx];
+        legal.forEach(idx => {
+          const cur = bot.tokens[idx];
           let score = 0;
-
-          if (curStep === -1 && diceVal === 6) {
-            score += 45; // Deploying a new token is valuable
+          if (cur === -1 && diceVal === 6) {
+            score += 48;
           } else {
-            const nextStep = curStep + diceVal;
-            score += nextStep * 0.6; // Progress weight
-
-            if (nextStep === 56) score += 120; // Reaching center
-            if (nextStep >= 51 && curStep < 51) score += 65; // Entering safe home lane
-
-            if (nextStep >= 0 && nextStep <= 50) {
-              const nextTrack = BoardLayout.getGlobalTrackIndex(aiPlayer.color, nextStep);
-              if (BoardLayout.SAFE_TRACK_INDICES.has(nextTrack)) {
-                score += 40; // Landing on a star safe square
-              }
-
-              // Check capture opportunity
-              for (const opp of state.players) {
-                if (opp.color === aiPlayer.color) continue;
-                opp.tokens.forEach(oppStep => {
-                  if (oppStep >= 0 && oppStep <= 50) {
-                    const oppTrack = BoardLayout.getGlobalTrackIndex(opp.color, oppStep);
-                    if (oppTrack === nextTrack && !BoardLayout.SAFE_TRACK_INDICES.has(nextTrack)) {
-                      score += aiPlayer.difficulty === 'hard' ? 110 : 75;
+            const nxt = cur + diceVal;
+            score += nxt * 0.65;
+            if (nxt === 56) score += 130;
+            if (nxt >= 51 && cur < 51) score += 70;
+            if (nxt >= 0 && nxt <= 50) {
+              const tIdx = BoardSpec.globalTrackIdx(bot.color, nxt);
+              if (BoardSpec.SAFE_CELLS.has(tIdx)) score += 38;
+              state.players.forEach(opp => {
+                if (opp.color === bot.color) return;
+                opp.tokens.forEach(oStep => {
+                  if (oStep >= 0 && oStep <= 50) {
+                    const oTrack = BoardSpec.globalTrackIdx(opp.color, oStep);
+                    if (oTrack === tIdx && !BoardSpec.SAFE_CELLS.has(tIdx)) {
+                      score += bot.difficulty === 'hard' ? 115 : 80;
                     }
                   }
                 });
-              }
-            }
-
-            // Hard mode: avoid leaving a safe square unless capturing/finishing
-            if (aiPlayer.difficulty === 'hard' && curStep >= 0 && curStep <= 50) {
-              const curTrack = BoardLayout.getGlobalTrackIndex(aiPlayer.color, curStep);
-              if (BoardLayout.SAFE_TRACK_INDICES.has(curTrack)) {
-                score -= 22;
-              }
+              });
             }
           }
-
           if (score > bestScore) {
             bestScore = score;
-            bestIdx = idx;
+            best = idx;
           }
         });
-
-        return bestIdx;
+        return best;
       }
     };
 
-    /* ==========================================================================
-       7. UI CONTROLLER & BOOT LOADER
-       ========================================================================== */
-    const UI = {
-      confirmCallback: null,
+    /* ==================== WINNER CELEBRATION & RESULTS ==================== */
+    const CelebrationFX = {
+      raf: null,
+      particles: [],
+      start() {
+        const canvas = document.getElementById('celebration-canvas');
+        if (!canvas || !AudioStudio.settings.animations) return;
+        canvas.classList.add('active');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const ctx = canvas.getContext('2d');
+        const palette = ['#ef4444', '#10b981', '#3b82f6', '#eab308', '#a855f7', '#06b6d4'];
 
-      showScreen(id) {
-        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-        const target = document.getElementById(id);
-        if (target) target.classList.add('active');
-        if (id === 'screen-home') {
-          this.refreshResumeBanner();
+        this.particles = Array.from({ length: 85 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height,
+          r: 4 + Math.random() * 5,
+          vx: (Math.random() - 0.5) * 2.4,
+          vy: 2.2 + Math.random() * 3.2,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          rot: Math.random() * Math.PI * 2
+        }));
+
+        const tick = () => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          this.particles.forEach(pt => {
+            pt.x += pt.vx;
+            pt.y += pt.vy;
+            pt.rot += 0.08;
+            if (pt.y > canvas.height + 20) {
+              pt.y = -15;
+              pt.x = Math.random() * canvas.width;
+            }
+            ctx.save();
+            ctx.translate(pt.x, pt.y);
+            ctx.rotate(pt.rot);
+            ctx.fillStyle = pt.color;
+            ctx.fillRect(-pt.r, -pt.r / 2, pt.r * 2, pt.r);
+            ctx.restore();
+          });
+          this.raf = requestAnimationFrame(tick);
+        };
+        tick();
+      },
+      stop() {
+        if (this.raf) cancelAnimationFrame(this.raf);
+        this.raf = null;
+        const canvas = document.getElementById('celebration-canvas');
+        if (canvas) canvas.classList.remove('active');
+      }
+    };
+
+    const ResultsScreen = {
+      renderWinnerAndResults(rec) {
+        document.getElementById('winner-headline').textContent = `${rec.winnerName} Wins!`;
+        document.getElementById('winner-color-pill').textContent = `${rec.winnerColor.toUpperCase()} • 1ST PLACE`;
+        document.getElementById('winner-color-pill').style.color = BoardSpec.HEX[rec.winnerColor];
+
+        const list = document.getElementById('winner-standings-list');
+        list.innerHTML = '';
+        rec.standings.forEach((row, i) => {
+          const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '🏅';
+          const el = document.createElement('div');
+          el.className = 'rank-row';
+          el.innerHTML = `
+            <div style="display:flex; align-items:center; gap:9px;">
+              <span style="font-size:1.25rem;">${medal}</span>
+              <div>
+                <div style="font-weight:800; font-size:0.9rem;">${row.name} <span style="color:${BoardSpec.HEX[row.color]}; font-size:0.75rem;">(${row.color.toUpperCase()})</span></div>
+                <div style="font-size:0.74rem; color:var(--text-muted);">${row.placeLabel} • Done: ${row.completedTokens}/4</div>
+              </div>
+            </div>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--text-secondary);">Captures: ${row.captures}</div>
+          `;
+          list.appendChild(el);
+        });
+
+        this.renderMatchResultsPage(rec);
+        UI.showScreen('screen-winner');
+        CelebrationFX.start();
+      },
+
+      renderMatchResultsPage(rec) {
+        const box = document.getElementById('results-content-box');
+        if (!rec) {
+          box.innerHTML = '<p style="color:var(--text-secondary);">No completed match yet.</p>';
+        } else {
+          const mins = Math.floor(rec.durationSec / 60);
+          const secs = rec.durationSec % 60;
+          box.innerHTML = `
+            <div class="display-font" style="font-size:1.2rem; font-weight:800;">Winner: ${rec.winnerName}</div>
+            <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">Duration: ${mins}m ${secs}s • ${rec.dateText}</div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              ${rec.standings.map(s => `
+                <div class="rank-row">
+                  <div>
+                    <div style="font-weight:800; font-size:0.88rem;">${s.name} (${s.color.toUpperCase()})</div>
+                    <div style="font-size:0.74rem; color:var(--text-muted);">${s.placeLabel}</div>
+                  </div>
+                  <div style="text-align:right; font-size:0.78rem; font-weight:700;">
+                    <div>Done: ${s.completedTokens}/4</div>
+                    <div style="color:var(--text-muted);">Rolls: ${s.rolls} • Hits: ${s.captures}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+
+        const histBox = document.getElementById('match-history-list');
+        const history = Store.read(Store.KEYS.HISTORY, []);
+        if (!history.length) {
+          histBox.innerHTML = '<div style="font-size:0.82rem; color:var(--text-muted);">Completed matches will appear here.</div>';
+        } else {
+          histBox.innerHTML = history.map(h => `
+            <div class="rank-row">
+              <div>
+                <div style="font-weight:700; font-size:0.86rem;">🏆 ${h.winnerName} (${h.winnerColor.toUpperCase()})</div>
+                <div style="font-size:0.72rem; color:var(--text-muted);">${h.dateText}</div>
+              </div>
+              <span class="role-badge">${h.mode.toUpperCase()}</span>
+            </div>
+          `).join('');
         }
       },
 
-      refreshResumeBanner() {
-        const saved = StorageManager.get(StorageManager.KEYS.SAVE_STATE);
-        const banner = document.getElementById('resume-match-card');
-        if (saved && saved.players && saved.phase !== 'GAME_OVER') {
-          banner.style.display = 'flex';
-          const names = saved.players.map(p => p.name).join(' vs ');
-          document.getElementById('resume-match-desc').textContent = names;
-        } else {
-          banner.style.display = 'none';
+      openLatest() {
+        CelebrationFX.stop();
+        const hist = Store.read(Store.KEYS.HISTORY, []);
+        this.renderMatchResultsPage(GameEngine.lastResultRecord || hist[0] || null);
+        UI.showScreen('screen-results');
+      }
+    };
+
+    /* ==================== CUSTOMER SUPPORT ==================== */
+    const SupportManager = {
+      submitTicket() {
+        AudioStudio.play('click');
+        const category = document.getElementById('support-category').value;
+        const name = (document.getElementById('support-name').value || ProfileManager.name || 'Player').trim();
+        const desc = (document.getElementById('support-desc').value || '').trim();
+        const fb = document.getElementById('support-feedback');
+
+        if (desc.length < 5) {
+          fb.style.color = '#ef4444';
+          fb.textContent = 'Please enter a short description of your issue.';
+          return;
         }
+
+        const notes = Store.read(Store.KEYS.TICKETS, []);
+        notes.unshift({ category, name, desc, time: new Date().toLocaleString() });
+        Store.write(Store.KEYS.TICKETS, notes.slice(0, 20));
+
+        document.getElementById('support-desc').value = '';
+        fb.style.color = '#10b981';
+        fb.textContent = 'Saved locally on your device. Live helpdesk server is not connected yet.';
+      }
+    };
+
+    /* ==================== UI NAVIGATION & BOOT ==================== */
+    const UI = {
+      showScreen(id) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        const el = document.getElementById(id);
+        if (el) el.classList.add('active');
+        if (id === 'screen-home') {
+          this.refreshResumeStrip();
+          ProfileManager.render();
+        } else if (id === 'screen-results') {
+          const hist = Store.read(Store.KEYS.HISTORY, []);
+          ResultsScreen.renderMatchResultsPage(GameEngine.lastResultRecord || hist[0] || null);
+        }
+      },
+
+      refreshResumeStrip() {
+        const saved = Store.read(Store.KEYS.MATCH);
+        const strip = document.getElementById('home-resume-strip');
+        if (saved && saved.players && saved.phase !== 'FINISHED') {
+          strip.classList.add('visible');
+          document.getElementById('home-resume-summary').textContent =
+            saved.players.map(p => p.name).join(' vs ');
+        } else {
+          strip.classList.remove('visible');
+        }
+      },
+
+      openProfileModal() {
+        AudioStudio.play('click');
+        document.getElementById('profile-name-input').value = ProfileManager.name;
+        document.getElementById('modal-profile').classList.add('active');
+      },
+
+      closeProfileModal() {
+        document.getElementById('modal-profile').classList.remove('active');
       },
 
       openPauseModal() {
-        AudioManager.play('click');
-        GameEngine.isPaused = true;
+        AudioStudio.play('click');
+        GameEngine.paused = true;
         clearTimeout(GameEngine.aiTimer);
         document.getElementById('modal-pause').classList.add('active');
       },
 
-      closePauseModal() {
-        AudioManager.play('click');
+      closePause() {
         document.getElementById('modal-pause').classList.remove('active');
-        GameEngine.isPaused = false;
-        GameEngine.scheduleAIIfNeeded();
       },
 
-      confirmAction(message, onConfirm) {
-        document.getElementById('confirm-message').textContent = message;
-        this.confirmCallback = onConfirm;
-        document.getElementById('confirm-yes-btn').onclick = () => {
-          this.closeConfirm();
-          if (this.confirmCallback) this.confirmCallback();
-        };
-        document.getElementById('modal-confirm').classList.add('active');
-      },
-
-      closeConfirm() {
-        document.getElementById('modal-confirm').classList.remove('active');
-      },
-
-      openGuestModal() {
-        AudioManager.play('click');
-        document.getElementById('guest-edit-input').value = GuestManager.profile ? GuestManager.profile.name : '';
-        document.getElementById('modal-guest').classList.add('active');
-      },
-
-      closeGuestModal() {
-        document.getElementById('modal-guest').classList.remove('active');
-      },
-
-      showWinnerScreen(winner, matchState) {
-        const badge = document.getElementById('winner-color-badge');
-        badge.textContent = `${winner.color.toUpperCase()} CHAMPION`;
-        badge.style.background = `${BoardLayout.COLOR_HEX[winner.color]}33`;
-        badge.style.color = BoardLayout.COLOR_HEX[winner.color];
-
-        document.getElementById('winner-name-display').textContent = `${winner.name} Wins!`;
-
-        const durationSec = Math.max(1, Math.round((Date.now() - matchState.startedAt) / 1000));
-        const mins = Math.floor(durationSec / 60);
-        const secs = durationSec % 60;
-
-        document.getElementById('winner-stats-grid').innerHTML = `
-          <div class="stat-box">
-            <div class="stat-val">${winner.stats.rolls}</div>
-            <div class="stat-lbl">Dice Rolls</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">${winner.stats.sixes}</div>
-            <div class="stat-lbl">Sixes Rolled</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">${winner.stats.captures}</div>
-            <div class="stat-lbl">Tokens Captured</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-val">${mins}m ${secs}s</div>
-            <div class="stat-lbl">Match Duration</div>
-          </div>
-        `;
-
-        this.showScreen('screen-winner');
-      }
-    };
-
-    const BootManager = {
-      start() {
-        const bar = document.getElementById('loader-bar');
-        const txt = document.getElementById('loader-text');
-        const retry = document.getElementById('loader-retry');
-        retry.style.display = 'none';
-
-        try {
-          GuestManager.init();
-          SettingsManager.init();
-          BoardLayout.buildBoardDOM();
-
-          let pct = 0;
-          const timer = setInterval(() => {
-            pct += 25;
-            bar.style.width = `${Math.min(pct, 100)}%`;
-            if (pct >= 100) {
-              clearInterval(timer);
-              txt.textContent = 'Ready!';
-              setTimeout(() => {
-                UI.showScreen('screen-home');
-              }, 240);
-            }
-          }, 140);
-        } catch (err) {
-          txt.textContent = 'Failed to initialize game assets.';
-          retry.style.display = 'inline-flex';
-        }
+      resumeFromPause() {
+        AudioStudio.play('click');
+        this.closePause();
+        GameEngine.paused = false;
+        GameEngine.queueAI();
       }
     };
 
     window.addEventListener('DOMContentLoaded', () => {
-      BootManager.start();
+      ThemeManager.init();
+      ProfileManager.init();
+      AudioStudio.init();
+      BoardSpec.buildCells();
+      UI.refreshResumeStrip();
+
+      const bar = document.getElementById('splash-progress');
+      const status = document.getElementById('splash-status');
+      let pct = 0;
+
+      const timer = setInterval(() => {
+        pct += 25;
+        bar.style.width = `${Math.min(pct, 100)}%`;
+        if (pct === 50) status.textContent = 'Setting up colorful tokens & dice...';
+        if (pct >= 100) {
+          clearInterval(timer);
+          status.textContent = 'Ready to play!';
+          setTimeout(() => UI.showScreen('screen-home'), 220);
+        }
+      }, 150);
     });
   </script>
 </body>
