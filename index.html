@@ -382,7 +382,7 @@
       padding: 13px 26px;
     }
 
-    /* ==================== 4. 5 SUPER HEROES SHOP GRID ==================== */
+    /* ==================== 4. 10 SUPER HEROES SHOP GRID ==================== */
     .shop-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
@@ -572,6 +572,39 @@
       from { transform: scale(0.7); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
+
+    /* ULTRA VISUAL PASS: richer jungle depth, glass UI and mobile-safe layout */
+    #game-container canvas { image-rendering: auto; }
+    .overlay-screen { background: radial-gradient(ellipse at 50% 30%, rgba(28,91,52,.58), rgba(2,12,8,.94) 72%); }
+    .game-title { text-shadow: 0 4px 0 #263b25, 0 0 28px rgba(255,205,65,.38); }
+    .stat-card, .skin-card, .rules-box { backdrop-filter: blur(12px); }
+    .skin-card { position:relative; overflow:hidden; background:linear-gradient(145deg,rgba(27,75,43,.96),rgba(7,27,18,.96)); }
+    .skin-card:before { content:""; position:absolute; inset:0 0 auto; height:3px; background:linear-gradient(90deg,transparent,#ffe082,#00e676,transparent); opacity:.8; }
+    .skin-avatar { border:2px solid rgba(255,255,255,.28); box-shadow:0 0 20px rgba(0,230,118,.18), inset 0 -5px 10px rgba(0,0,0,.4); }
+    .glow-btn { text-shadow:0 1px rgba(255,255,255,.25); }
+    .mystery-panel { width:min(560px,94vw); padding:24px; border:2px solid rgba(255,213,79,.65); border-radius:26px; background:linear-gradient(145deg,rgba(23,75,43,.96),rgba(4,18,12,.97)); box-shadow:0 0 45px rgba(255,193,7,.22); }
+    .mystery-crate { font-size:clamp(64px,12vw,104px); filter:drop-shadow(0 12px 22px rgba(255,193,7,.35)); animation:crateFloat 2s ease-in-out infinite; }
+    .mystery-result { min-height:48px; margin:14px 0; color:#ffe082; font-weight:800; font-size:16px; }
+    @keyframes crateFloat { 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-9px) rotate(2deg)} }
+    @media (max-width:640px) {
+      #hud { padding:9px 8px; gap:5px; }
+      .hud-row { gap:5px; }
+      .hud-pill { padding:5px 8px; gap:5px; border-width:1px; }
+      .hud-icon { font-size:16px; }
+      .hud-label { font-size:8px; }
+      .hud-val { font-size:16px; }
+      .hud-actions { gap:5px; }
+      .icon-btn { width:36px; height:36px; font-size:15px; }
+      #powerup-hud { top:105px; left:8px; }
+      .shop-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .skin-card { padding:11px 7px; }
+      .skin-power { font-size:10px; }
+      .glow-btn { font-size:17px; padding:12px 20px; }
+      .stats-strip { gap:7px; }
+      .stat-card { min-width:105px; padding:8px 12px; }
+      .rules-box { grid-template-columns:1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -650,12 +683,13 @@
 
     <div class="btn-row">
       <button class="glow-btn" id="btn-play">▶ START RUN</button>
-      <button class="glow-btn gold" id="btn-open-shop">🦸 5 SUPER HEROES</button>
+      <button class="glow-btn gold" id="btn-open-shop">🦸 10 SUPER HEROES</button>
+      <button class="glow-btn gold" id="btn-open-mystery">🎁 MYSTERY BOX</button>
       <button class="glow-btn blue" id="btn-open-rules">📜 RULES & OUT</button>
     </div>
   </div>
 
-  <!-- ==================== 5 SUPER HEROES SHOP ==================== -->
+  <!-- ==================== 10 SUPER HEROES SHOP ==================== -->
   <div id="shop-screen" class="overlay-screen hidden">
     <div class="game-title" style="font-size: clamp(32px, 5.5vw, 52px);">SUPER JUNGLE HEROES</div>
     <div class="subtitle">Your Bank: <span id="shop-coins" style="color:#ffd54f;">0</span> 🪙 • Each Hero Has Special Power!</div>
@@ -663,6 +697,20 @@
     <div class="shop-grid" id="shop-grid"></div>
 
     <button class="glow-btn blue" id="btn-close-shop">⬅ BACK TO MENU</button>
+  </div>
+
+
+  <div id="mystery-screen" class="overlay-screen hidden">
+    <div class="mystery-panel">
+      <div class="game-title" style="font-size:clamp(32px,6vw,54px)">MYSTERY BOX</div>
+      <div class="subtitle">One surprise reward • 300 coins per box</div>
+      <div class="mystery-crate">🎁</div>
+      <div class="mystery-result" id="mystery-result">A rare jungle reward is waiting inside!</div>
+      <div class="btn-row">
+        <button class="glow-btn gold" id="btn-open-box">🔓 OPEN BOX • 300 🪙</button>
+        <button class="glow-btn blue" id="btn-close-mystery">⬅ BACK</button>
+      </div>
+    </div>
   </div>
 
   <!-- ==================== RULES & OUT SYSTEM SCREEN ==================== -->
@@ -692,7 +740,7 @@
 
       <div class="rule-item gold">
         <h4>⚡ 4. Coins, Power-Ups &amp; 5 Heroes</h4>
-        <p>Collect Gold Coins to unlock <b>5 Super Heroes</b> (Ninja, Sun Chief, Cyber Bot, Dragon King), each granting permanent passive abilities like <b>Extra Shield</b> or <b>Longer Magnet</b>!</p>
+        <p>Collect Gold Coins to unlock <b>10 Super Heroes</b> (Ninja, Sun Chief, Cyber Bot, Dragon King), each granting permanent passive abilities like <b>Extra Shield</b> or <b>Longer Magnet</b>!</p>
       </div>
     </div>
 
@@ -918,22 +966,38 @@
         price: 750,
         powerDesc: '1.5x Permanent Score + Free Shield!',
         shirt: 0xd90429, pants: 0x2b2d42, hat: 0xffbe0b, skin: 0xf4a261, aura: 0xff0055,
-        bonusShield: 10, magnetBonus: 5, scoreMult: 1.5
-      }
+        bonusShield: 10, magnetBonus: 5, scoreMult: 1.5, bonusCoins: 0, jumpBoost: 0, laneSpeed: 16
+      },
+      { id:'blazerunner', name:'Blaze Runner', icon:'🔥', price:950, powerDesc:'1.6x score + bonus coins', shirt:0xf94144, pants:0x3d1c1c, hat:0xff7b00, skin:0xd9a066, aura:0xff5d00, bonusShield:0, magnetBonus:4, scoreMult:1.6, bonusCoins:1, jumpBoost:0, laneSpeed:17 },
+      { id:'forestguardian', name:'Forest Guardian', icon:'🌿', price:1200, powerDesc:'Extra shield + coin bonus', shirt:0x386641, pants:0x1b4332, hat:0x6a994e, skin:0xb87950, aura:0x80ed99, bonusShield:14, magnetBonus:0, scoreMult:1.25, bonusCoins:1, jumpBoost:0, laneSpeed:16 },
+      { id:'thunderdash', name:'Thunder Dash', icon:'⚡', price:1550, powerDesc:'Mega jump + ultra-fast lane shift', shirt:0x4361ee, pants:0x14213d, hat:0x4cc9f0, skin:0xc68642, aura:0x4cc9f0, bonusShield:0, magnetBonus:3, scoreMult:1.45, bonusCoins:0, jumpBoost:2.8, laneSpeed:24 },
+      { id:'crystalmage', name:'Crystal Mage', icon:'💎', price:1900, powerDesc:'Long magnet + 1.55x score', shirt:0x9b5de5, pants:0x3c096c, hat:0xf15bb5, skin:0xe0ac69, aura:0x00bbf9, bonusShield:0, magnetBonus:18, scoreMult:1.55, bonusCoins:0, jumpBoost:0, laneSpeed:17 },
+      { id:'phoenix', name:'Phoenix Legend', icon:'🪽', price:2600, powerDesc:'Shield + magnet + 1.8x score', shirt:0xff8500, pants:0x6a040f, hat:0xffba08, skin:0xf1c27d, aura:0xff006e, bonusShield:12, magnetBonus:12, scoreMult:1.8, bonusCoins:1, jumpBoost:1.2, laneSpeed:19 }
     ];
 
+    function safeStoredNumber(key, fallback=0) {
+      try { const n = Number(localStorage.getItem(key)); return Number.isFinite(n) && n >= 0 ? n : fallback; } catch(e) { return fallback; }
+    }
+    function safeStoredArray(key, fallback) {
+      try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return Array.isArray(v) ? v : fallback; } catch(e) { return fallback; }
+    }
     let saveData = {
-      highScore: parseInt(localStorage.getItem('jr3d_ultra_hs') || '0', 10),
-      totalCoins: parseInt(localStorage.getItem('jr3d_ultra_coins') || '0', 10),
-      unlocked: JSON.parse(localStorage.getItem('jr3d_ultra_unlocked') || '["explorer"]'),
-      selected: localStorage.getItem('jr3d_ultra_selected') || 'explorer'
+      highScore: safeStoredNumber('jr3d_ultra_hs'),
+      totalCoins: safeStoredNumber('jr3d_ultra_coins'),
+      unlocked: [...new Set(['explorer', ...safeStoredArray('jr3d_ultra_unlocked', ['explorer'])])],
+      selected: localStorage.getItem('jr3d_ultra_selected') || 'explorer',
+      pendingShield: safeStoredNumber('jr3d_ultra_pending_shield')
     };
+    if (!SUPER_HEROES.some(h => h.id === saveData.selected) || !saveData.unlocked.includes(saveData.selected)) saveData.selected = 'explorer';
 
     function persistSave() {
-      localStorage.setItem('jr3d_ultra_hs', saveData.highScore);
-      localStorage.setItem('jr3d_ultra_coins', saveData.totalCoins);
-      localStorage.setItem('jr3d_ultra_unlocked', JSON.stringify(saveData.unlocked));
-      localStorage.setItem('jr3d_ultra_selected', saveData.selected);
+      try {
+        localStorage.setItem('jr3d_ultra_hs', saveData.highScore);
+        localStorage.setItem('jr3d_ultra_coins', saveData.totalCoins);
+        localStorage.setItem('jr3d_ultra_unlocked', JSON.stringify(saveData.unlocked));
+        localStorage.setItem('jr3d_ultra_selected', saveData.selected);
+        localStorage.setItem('jr3d_ultra_pending_shield', saveData.pendingShield || 0);
+      } catch (e) { console.warn('Save storage unavailable in this browser.', e); }
     }
 
     function getActiveHero() {
@@ -948,15 +1012,16 @@
 
     // Rich Sunset-Emerald Atmospheric Fog
     scene.background = new THREE.Color(0x164232);
-    scene.fog = new THREE.FogExp2(0x1a4d3a, 0.0135);
+    scene.fog = new THREE.FogExp2(0x1a4d3a, 0.0108);
 
-    const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 190);
+    const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.1, 260);
     camera.position.set(0, 5.4, 9.6);
     camera.lookAt(0, 1.8, -8);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    const isMobileDevice = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || window.innerWidth < 760;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobileDevice ? 1.45 : 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -971,8 +1036,8 @@
     const dirLight = new THREE.DirectionalLight(0xffe082, 1.5);
     dirLight.position.set(18, 34, 20);
     dirLight.castShadow = true;
-    dirLight.shadow.mapSize.width = 2048;
-    dirLight.shadow.mapSize.height = 2048;
+    dirLight.shadow.mapSize.width = isMobileDevice ? 1024 : 2048;
+    dirLight.shadow.mapSize.height = isMobileDevice ? 1024 : 2048;
     dirLight.shadow.camera.near = 2;
     dirLight.shadow.camera.far = 100;
     const d = 25;
@@ -1108,6 +1173,36 @@
         cone.position.y = 4.5 + i * 1.45;
         cone.castShadow = true;
         group.add(cone);
+      }
+
+      // Layered tropical canopy: broadleaf crowns add depth beyond the original pine-like trees.
+      const leafPalette = [0x1b5e20, 0x2e7d32, 0x43a047, 0x558b2f];
+      for (let i = 0; i < 5; i++) {
+        const leaf = new THREE.Mesh(
+          new THREE.SphereGeometry(1.05 + Math.random() * 0.65, 9, 7),
+          new THREE.MeshStandardMaterial({ color: leafPalette[i % leafPalette.length], roughness: 0.92 })
+        );
+        leaf.position.set((Math.random() - 0.5) * 3.6, 4.2 + Math.random() * 2.8, (Math.random() - 0.5) * 2.2);
+        leaf.scale.y = 0.72;
+        leaf.castShadow = true;
+        group.add(leaf);
+      }
+      // Ferns and mossy rocks around the forest floor.
+      for (let i = 0; i < 3; i++) {
+        const fern = new THREE.Mesh(
+          new THREE.ConeGeometry(0.55 + Math.random() * 0.35, 1.25 + Math.random() * 0.7, 6),
+          new THREE.MeshStandardMaterial({ color: i % 2 ? 0x2d6a4f : 0x74a857, roughness: 1 })
+        );
+        fern.position.set((Math.random() - 0.5) * 3.8, 0.55, (Math.random() - 0.5) * 2.5);
+        fern.rotation.z = (Math.random() - 0.5) * 0.7;
+        group.add(fern);
+      }
+      if (Math.random() < 0.58) {
+        const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55 + Math.random() * 0.65, 0), new THREE.MeshStandardMaterial({ color: 0x52645a, roughness: 1 }));
+        rock.position.set((Math.random() - 0.5) * 4.2, 0.28, (Math.random() - 0.5) * 2.8);
+        rock.scale.y = 0.62;
+        rock.castShadow = true;
+        group.add(rock);
       }
 
       // Glowing Tiki Torch Pillar
@@ -1259,6 +1354,8 @@
     const coins = [];
     const powerups = [];
     const particles = [];
+    const burstGeometry = new THREE.BoxGeometry(0.18, 0.18, 0.18);
+    const burstMaterials = new Map();
 
     const logGeo = new THREE.CylinderGeometry(0.48, 0.48, 2.25, 12);
     const logMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.85 });
@@ -1289,10 +1386,11 @@
     }
 
     function spawnBurst(pos, colorHex, count = 16) {
-      const geo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
-      const mat = new THREE.MeshBasicMaterial({ color: colorHex });
+      const colorKey = Number(colorHex).toString(16);
+      if (!burstMaterials.has(colorKey)) burstMaterials.set(colorKey, new THREE.MeshBasicMaterial({ color: colorHex }));
+      const mat = burstMaterials.get(colorKey);
       for (let i = 0; i < count; i++) {
-        const m = new THREE.Mesh(geo, mat);
+        const m = new THREE.Mesh(burstGeometry, mat);
         m.position.copy(pos);
         scene.add(m);
         particles.push({
@@ -1550,7 +1648,7 @@
         isJumping = true;
         isSliding = false;
         slideTimer = 0;
-        velY = hero.id === 'ninja' ? 19.2 : 17.6;
+        velY = 17.6 + (hero.jumpBoost || 0) + (hero.id === 'ninja' ? 1.6 : 0);
         audio.jump();
       }
     }
@@ -1607,6 +1705,7 @@
     const rulesScreen = document.getElementById('rules-screen');
     const pauseScreen = document.getElementById('pause-screen');
     const gameoverScreen = document.getElementById('gameover-screen');
+    const mysteryScreen = document.getElementById('mystery-screen');
 
     function refreshMenuStats() {
       const hero = getActiveHero();
@@ -1668,6 +1767,7 @@
       rulesScreen.classList.add('hidden');
       pauseScreen.classList.add('hidden');
       gameoverScreen.classList.add('hidden');
+      mysteryScreen.classList.add('hidden');
     }
 
     function startNewRun() {
@@ -1694,9 +1794,11 @@
       // Apply Hero Starting Special Powers!
       activePowers = {
         magnet: hero.magnetBonus || 0,
-        shield: hero.bonusShield || 0,
+        shield: (hero.bonusShield || 0) + (saveData.pendingShield || 0),
         double: 0
       };
+      saveData.pendingShield = 0;
+      persistSave();
 
       playerGroup.position.set(0, 0, 0);
       playerGroup.scale.set(1, 1, 1);
@@ -1817,6 +1919,40 @@
       e.target.textContent = audio.musicEnabled ? '🎵' : '🔇';
     });
 
+
+    document.getElementById('btn-open-mystery').addEventListener('click', () => {
+      document.getElementById('mystery-result').textContent = 'A rare jungle reward is waiting inside!';
+      hideAllOverlays();
+      mysteryScreen.classList.remove('hidden');
+    });
+    document.getElementById('btn-close-mystery').addEventListener('click', () => {
+      hideAllOverlays(); startScreen.classList.remove('hidden'); refreshMenuStats();
+    });
+    document.getElementById('btn-open-box').addEventListener('click', () => {
+      const result = document.getElementById('mystery-result');
+      if (saveData.totalCoins < 300) { result.textContent = 'Not enough coins! Collect more coins in a run.'; audio.crash(); return; }
+      saveData.totalCoins -= 300;
+      const locked = SUPER_HEROES.filter(h => !saveData.unlocked.includes(h.id));
+      const roll = Math.random();
+      if (locked.length && roll < 0.48) {
+        const hero = locked[Math.floor(Math.random() * locked.length)];
+        saveData.unlocked.push(hero.id);
+        result.textContent = `🎉 UNLOCKED: ${hero.icon} ${hero.name}! Select it in Heroes Shop.`;
+        audio.powerup();
+      } else if (roll < 0.82) {
+        const prize = 180 + Math.floor(Math.random() * 321);
+        saveData.totalCoins += prize;
+        result.textContent = `🪙 COIN JACKPOT! You won ${prize} coins.`;
+        audio.coin();
+      } else {
+        result.textContent = '🛡️ JUNGLE LUCK! Your next run starts with a bonus shield.';
+        saveData.pendingShield = (saveData.pendingShield || 0) + 10;
+        audio.powerup();
+      }
+      persistSave(); refreshMenuStats();
+      document.getElementById('shop-coins').textContent = saveData.totalCoins;
+    });
+
     // =========================================================================
     // 9. CINEMATIC LOADING SEQUENCE (0% -> 100%)
     // =========================================================================
@@ -1887,7 +2023,7 @@
       playerGroup.rotation.y = 0;
 
       const hero = getActiveHero();
-      runSpeed = Math.min(50, 24 + runTime * 0.36);
+      runSpeed = Math.min(38, 22 + runTime * 0.18);
 
       // Distance & Score Calculation
       distanceMeters += runSpeed * dt * 0.6;
@@ -1934,7 +2070,7 @@
       }
 
       // Smooth Horizontal Lane Shift
-      const laneLerpSpeed = hero.id === 'ninja' ? 21 : 16;
+      const laneLerpSpeed = hero.laneSpeed || (hero.id === 'ninja' ? 21 : 16);
       const targetX = LANES[currentLane];
       playerGroup.position.x += (targetX - playerGroup.position.x) * Math.min(1, dt * laneLerpSpeed);
 
@@ -2048,7 +2184,7 @@
         );
 
         if (dist < 1.38) {
-          runCoins += 1;
+          runCoins += 1 + (hero.bonusCoins || 0);
           score += 15 * mult;
           audio.coin();
           spawnBurst(c.mesh.position, 0xffd60a, 6);
@@ -2113,6 +2249,7 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, (window.innerWidth < 760 ? 1.45 : 2)));
     });
 
     requestAnimationFrame(animate);
