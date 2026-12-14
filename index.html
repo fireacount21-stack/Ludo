@@ -505,7 +505,7 @@
                   <input type="text" id="sender-name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 outline-none" required />
                 </div>
                 <div>
-                  <label class="block text-xs font-bold text-slate-700 mb-1">Verified Mobile Number *</label>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number *</label>
                   <input type="tel" id="sender-mobile" readonly class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-sm font-mono cursor-not-allowed" />
                 </div>
               </div>
@@ -1039,9 +1039,9 @@
               <input type="email" id="prof-edit-email" readonly class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 text-sm cursor-not-allowed" />
             </div>
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Verified Mobile Number (OTP Verified)</label>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number</label>
               <div class="flex gap-2">
-                <input type="text" id="prof-edit-mobile" readonly class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-mono text-sm cursor-not-allowed" />
+                <input type="text" id="prof-edit-mobile" inputmode="numeric" maxlength="10" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 font-mono text-sm cursor-not-allowed" />
                 <button type="button" onclick="openProfileCompletionModal(true)" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold text-navy-900 hover:bg-slate-50 shrink-0">
                   Change
                 </button>
@@ -1108,7 +1108,7 @@
       </div>
       <h2 class="text-xl font-extrabold text-navy-900">Sign in to ECOM DELIVERY</h2>
       <p class="text-xs sm:text-sm text-slate-500 mt-1.5 leading-relaxed">
-        Parcel booking requires verified customer authentication. Sign in securely with your Google account to manage shipments and generate AWB labels.
+        Continue securely with your Google account to create your customer ID, manage shipments and book parcels.
       </p>
 
       <div class="mt-6">
@@ -1129,51 +1129,32 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL 2: PROFILE COMPLETION & MOBILE OTP VERIFICATION ==================== -->
+  <!-- ==================== MODAL 2: CUSTOMER PROFILE COMPLETION ==================== -->
   <div id="profile-otp-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100">
       <div class="flex items-center justify-between mb-3">
-        <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-[11px] font-bold">Mandatory Verification</span>
+        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold">Customer Profile</span>
         <button id="close-otp-modal-btn" onclick="closeProfileOtpModal()" class="hidden text-slate-400 hover:text-slate-700">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-      <h2 class="text-xl font-extrabold text-navy-900">Complete Customer Profile</h2>
-      <p class="text-xs text-slate-500 mt-1">Verify your mobile number via OTP before booking parcels. Your Google email is linked as your verified notification identity.</p>
-
+      <h2 class="text-xl font-extrabold text-navy-900">Complete Your Profile</h2>
+      <p class="text-xs text-slate-500 mt-1">Your account is created securely with Google. Add your name and mobile number to continue booking. No mobile OTP is required.</p>
       <div class="mt-4 space-y-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Verified Google Email</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Google Email</label>
           <input type="email" id="otp-modal-email" readonly class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-xs font-medium" />
         </div>
-
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
-          <input type="text" id="otp-modal-name" placeholder="Enter your full legal name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 outline-none" />
+          <input type="text" id="otp-modal-name" autocomplete="name" placeholder="Enter your full name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-brand-600 outline-none" />
         </div>
-
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Indian Mobile Number (+91) *</label>
-          <div class="flex gap-2">
-            <input type="tel" id="otp-modal-mobile" maxlength="10" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm focus:border-brand-600 outline-none" />
-            <button type="button" id="send-mobile-otp-btn" onclick="requestMobileOtp()" class="px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold shrink-0 transition">
-              Send OTP
-            </button>
-          </div>
-          <!-- Invisible reCAPTCHA container for Firebase Phone Auth if enabled -->
-          <div id="recaptcha-container"></div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mobile Number (+91) *</label>
+          <input type="tel" id="otp-modal-mobile" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="10-digit mobile number" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-sm focus:border-brand-600 outline-none" />
+          <p class="text-[11px] text-slate-500 mt-1">Required for pickup and delivery contact. SMS OTP verification is not used.</p>
         </div>
-
-        <div id="otp-verification-step" class="hidden space-y-3 pt-2 border-t border-slate-100">
-          <div class="flex items-center justify-between">
-            <label class="block text-xs font-bold text-slate-700">Enter 6-Digit Verification OTP *</label>
-            <span id="otp-demo-hint" class="text-[11px] font-mono text-brand-600 font-bold"></span>
-          </div>
-          <input type="text" id="otp-modal-code" maxlength="6" placeholder="••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-brand-400 font-mono text-center text-lg tracking-widest font-bold outline-none" />
-          <button type="button" onclick="verifyMobileOtpAndSave()" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm transition">
-            Verify OTP & Save Profile
-          </button>
-        </div>
+        <button type="button" onclick="saveCustomerProfile()" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-extrabold text-sm transition">Save Profile & Continue</button>
       </div>
     </div>
   </div>
@@ -1385,9 +1366,7 @@
       GoogleAuthProvider,
       signInWithPopup,
       onAuthStateChanged,
-      signOut,
-      RecaptchaVerifier,
-      linkWithPhoneNumber
+      signOut
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
     import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-functions.js";
     import {
@@ -1450,8 +1429,6 @@
     let selectedDeliveryType = 'NORMAL';
     let pendingPostBookingNavigation = false;
     let currentLabelShipment = null;
-    let phoneConfirmationResult = null;
-    let recaptchaVerifier = null;
     const pinLookupTokens = { sender: 0, receiver: 0, addr: 0 };
 
     // Owner configurable system settings (loaded from Firestore `systemSettings/global` if present)
@@ -1565,7 +1542,6 @@
           email: user.email,
           fullName: user.displayName || '',
           mobileNumber: '',
-          mobileVerified: false,
           role: 'CUSTOMER',
           notifications: { emailAlerts: true, otpAlerts: true },
           createdAt: serverTimestamp(),
@@ -1588,7 +1564,6 @@
         userProfile &&
         userProfile.fullName &&
         userProfile.fullName.trim().length >= 2 &&
-        userProfile.mobileVerified === true &&
         /^[6-9]\d{9}$/.test(userProfile.mobileNumber)
       );
     }
@@ -1624,19 +1599,15 @@
       navigateTo('home');
     };
 
-    // ==================== MOBILE OTP VERIFICATION FLOW ====================
+    // ==================== CUSTOMER PROFILE COMPLETION (GOOGLE AUTH ONLY) ====================
     window.openProfileCompletionModal = (allowClose = false) => {
       if (!currentUser) return;
       document.getElementById('otp-modal-email').value = currentUser.email || '';
       document.getElementById('otp-modal-name').value = userProfile?.fullName || currentUser.displayName || '';
       document.getElementById('otp-modal-mobile').value = userProfile?.mobileNumber || '';
-      document.getElementById('otp-verification-step').classList.add('hidden');
-      document.getElementById('otp-modal-code').value = '';
-
       const closeBtn = document.getElementById('close-otp-modal-btn');
       if (allowClose) closeBtn.classList.remove('hidden');
       else closeBtn.classList.add('hidden');
-
       document.getElementById('profile-otp-modal').classList.remove('hidden');
     };
 
@@ -1644,76 +1615,41 @@
       document.getElementById('profile-otp-modal').classList.add('hidden');
     };
 
-    window.requestMobileOtp = async () => {
+    window.saveCustomerProfile = async () => {
+      if (!currentUser) return showToast('Please continue with Google first.', 'error');
       const nameVal = document.getElementById('otp-modal-name').value.trim();
-      const mobVal = document.getElementById('otp-modal-mobile').value.trim();
+      const mobileNumber = document.getElementById('otp-modal-mobile').value.replace(/\D/g, '').slice(0, 10);
       if (nameVal.length < 2) return showToast('Please enter your full name.', 'error');
-      if (!/^[6-9]\d{9}$/.test(mobVal)) return showToast('Enter a valid 10-digit Indian mobile number.', 'error');
-      if (!currentUser) return showToast('Please sign in again before verifying your number.', 'error');
+      if (!/^[6-9]\d{9}$/.test(mobileNumber)) return showToast('Enter a valid 10-digit Indian mobile number.', 'error');
 
-      const btn = document.getElementById('send-mobile-otp-btn');
-      btn.disabled = true;
-      btn.textContent = 'Sending…';
+      const saveBtn = document.querySelector('#profile-otp-modal button[onclick="saveCustomerProfile()"]');
+      if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving Profile…'; }
       try {
-        if (!recaptchaVerifier) {
-          recaptchaVerifier = new RecaptchaVerifier(auth, 'recaptcha-container', { size: 'invisible' });
-        }
-        phoneConfirmationResult = await linkWithPhoneNumber(currentUser, `+91${mobVal}`, recaptchaVerifier);
-        document.getElementById('otp-verification-step').classList.remove('hidden');
-        document.getElementById('otp-demo-hint').textContent = 'SMS verification code sent';
-        showToast(`Verification SMS sent to +91 ${mobVal}.`, 'success');
-      } catch (err) {
-        console.error('Phone verification request failed:', err);
-        if (recaptchaVerifier) {
-          try { await recaptchaVerifier.clear(); } catch (_) {}
-          recaptchaVerifier = null;
-        }
-        phoneConfirmationResult = null;
-        const message = err.code === 'auth/operation-not-allowed'
-          ? 'Phone Authentication is not enabled in Firebase yet.'
-          : (err.code === 'auth/too-many-requests' ? 'Too many attempts. Please try again later.' : 'Could not send SMS OTP. Check Firebase Phone Auth and authorized domain settings.');
-        showToast(message, 'error');
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Send OTP';
-      }
-    };
-
-    window.verifyMobileOtpAndSave = async () => {
-      const nameVal = document.getElementById('otp-modal-name').value.trim();
-      const enteredOtp = document.getElementById('otp-modal-code').value.trim();
-      if (!phoneConfirmationResult) return showToast('Request a real SMS verification code first.', 'error');
-      if (!/^\d{6}$/.test(enteredOtp)) return showToast('Enter the 6-digit SMS code.', 'error');
-      if (nameVal.length < 2) return showToast('Please enter your full name.', 'error');
-
-      try {
-        const credentialResult = await phoneConfirmationResult.confirm(enteredOtp);
-        const verifiedUser = credentialResult.user;
-        const verifiedPhone = verifiedUser.phoneNumber || '';
-        const mobileNumber = verifiedPhone.startsWith('+91') ? verifiedPhone.slice(3) : verifiedPhone;
-        if (!/^[6-9]\d{9}$/.test(mobileNumber)) throw new Error('The verified phone number is not a valid Indian mobile number.');
-
-        await setDoc(doc(db, 'users', verifiedUser.uid), {
-          uid: verifiedUser.uid,
-          email: verifiedUser.email || currentUser.email,
+        const profileData = {
+          uid: currentUser.uid,
+          email: currentUser.email || '',
           fullName: nameVal,
           mobileNumber,
-          mobileVerified: true,
           role: 'CUSTOMER',
+          notifications: userProfile?.notifications || { emailAlerts: true, otpAlerts: true },
           updatedAt: serverTimestamp()
-        }, { merge: true });
-
-        currentUser = verifiedUser;
-        userProfile = { ...userProfile, uid: verifiedUser.uid, email: verifiedUser.email || currentUser.email, fullName: nameVal, mobileNumber, mobileVerified: true };
-        phoneConfirmationResult = null;
-        document.getElementById('otp-demo-hint').textContent = '';
+        };
+        if (!userProfile?.createdAt) profileData.createdAt = serverTimestamp();
+        await setDoc(doc(db, 'users', currentUser.uid), profileData, { merge: true });
+        userProfile = { ...(userProfile || {}), ...profileData, uid: currentUser.uid, email: currentUser.email || '' };
         document.getElementById('header-user-name').textContent = nameVal;
         updateProfileViewUI();
         closeProfileOtpModal();
-        showToast('Mobile number verified by Firebase Phone Authentication.', 'success');
+        showToast('Google account profile saved. You can now book parcels.', 'success');
+        if (pendingPostBookingNavigation) {
+          pendingPostBookingNavigation = false;
+          openBookingScreen();
+        }
       } catch (err) {
-        console.error('Phone verification failed:', err);
-        showToast(err.code === 'auth/invalid-verification-code' ? 'Incorrect SMS code. Please try again.' : (err.message || 'Phone verification failed.'), 'error');
+        console.error('Customer profile save failed:', err);
+        showToast('Could not save your profile. Please check your connection and try again.', 'error');
+      } finally {
+        if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save Profile & Continue'; }
       }
     };
 
@@ -1776,7 +1712,7 @@
       document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
       document.getElementById('view-book').classList.remove('hidden');
 
-      // Pre-fill verified sender identity
+      // Pre-fill customer sender details
       document.getElementById('sender-name').value = userProfile.fullName || '';
       document.getElementById('sender-mobile').value = userProfile.mobileNumber || '';
       document.getElementById('sender-email').value = currentUser.email || '';
@@ -2744,7 +2680,7 @@
       document.getElementById('prof-avatar').src = currentUser.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(userProfile.fullName || 'User')}&background=0B1936&color=fff`;
       document.getElementById('prof-display-name').textContent = userProfile.fullName || currentUser.displayName || 'Customer';
       document.getElementById('prof-email').textContent = currentUser.email || '';
-      document.getElementById('prof-mobile').textContent = userProfile.mobileNumber ? `+91 ${userProfile.mobileNumber}` : 'Not Verified';
+      document.getElementById('prof-mobile').textContent = userProfile.mobileNumber ? `+91 ${userProfile.mobileNumber}` : 'Not Added';
 
       document.getElementById('prof-edit-name').value = userProfile.fullName || '';
       document.getElementById('prof-edit-email').value = currentUser.email || '';
@@ -2768,8 +2704,13 @@
     window.saveProfilePreferences = async () => {
       if (!currentUser) return;
       const newName = document.getElementById('prof-edit-name').value.trim();
+      const newMobile = document.getElementById('prof-edit-mobile').value.replace(/\D/g, '').slice(0, 10);
       if (newName.length < 2) {
         showToast('Enter a valid full name.', 'error');
+        return;
+      }
+      if (!/^[6-9]\d{9}$/.test(newMobile)) {
+        showToast('Enter a valid 10-digit Indian mobile number.', 'error');
         return;
       }
       const prefs = {
@@ -2779,10 +2720,12 @@
       try {
         await updateDoc(doc(db, 'users', currentUser.uid), {
           fullName: newName,
+          mobileNumber: newMobile,
           notifications: prefs,
           updatedAt: serverTimestamp()
         });
         userProfile.fullName = newName;
+        userProfile.mobileNumber = newMobile;
         userProfile.notifications = prefs;
         document.getElementById('header-user-name').textContent = newName;
         updateProfileViewUI();
